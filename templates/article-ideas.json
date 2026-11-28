@@ -4361,6 +4361,78 @@
       "area": "文京区",
       "angle": "文京区本駒込のオフィス複合施設。1998年竣工(要裏取り)",
       "status": "done"
+    },
+    {
+      "id": 482,
+      "category": "office",
+      "title": "大阪府咲洲庁舎（さきしまコスモタワー）",
+      "slug": "osaka-sakishima-cosmo-tower",
+      "area": "大阪市住之江区",
+      "angle": "1995年竣工・地上55階・高さ256m。旧WTCコスモタワーが2010年に大阪府庁舎に転用された関西超高層の歴史的建物",
+      "status": "done"
+    },
+    {
+      "id": 483,
+      "category": "office",
+      "title": "東京ミッドタウン・タワー",
+      "slug": "tokyo-midtown-tower",
+      "area": "港区",
+      "angle": "2007年竣工・地上54階・高さ248m。三井不動産が旧防衛庁跡地を再開発したSOM設計の複合タワー。竣工時東京最高層",
+      "status": "done"
+    },
+    {
+      "id": 484,
+      "category": "office",
+      "title": "神戸市役所1号館",
+      "slug": "kobe-city-hall",
+      "area": "神戸市中央区",
+      "angle": "1989年竣工・地上30階・高さ125m。阪神・淡路大震災で軽微な損傷にとどまり復旧拠点として機能した神戸市庁舎",
+      "status": "done"
+    },
+    {
+      "id": 485,
+      "category": "office",
+      "title": "日本橋野村三井タワー",
+      "slug": "nihonbashi-nomura-mitsui-tower",
+      "area": "中央区",
+      "angle": "2026年竣工・地上52階・高さ約284m。三井不動産・野村不動産共同開発の日本橋複合タワー",
+      "status": "done"
+    },
+    {
+      "id": 486,
+      "category": "residence",
+      "title": "としまエコミューゼタウン",
+      "slug": "toshima-ecomuse-town",
+      "area": "豊島区",
+      "angle": "2015年竣工・地上49階・高さ189m。豊島区役所と分譲マンションの合築という日本初のスキーム。設計：日本設計、外観監修：隈研吾",
+      "status": "done"
+    },
+    {
+      "id": 487,
+      "category": "bridge",
+      "title": "若戸大橋",
+      "slug": "wakato-bridge",
+      "area": "北九州市",
+      "angle": "1962年9月開通・主径間367m・全長約2,100m。日本初の本格的長大吊橋として洞海湾に架かり、2022年に国指定重要文化財に指定",
+      "status": "done"
+    },
+    {
+      "id": 488,
+      "category": "office",
+      "title": "沖縄コンベンションセンター",
+      "slug": "okinawa-convention-center",
+      "area": "宜野湾市",
+      "angle": "1987年竣工・延床面積7,464㎡。沖縄本土復帰10周年記念事業。大谷幸夫の基本計画によるシェル屋根が特徴。BCS賞・公共建築賞受賞",
+      "status": "done"
+    },
+    {
+      "id": 489,
+      "category": "bridge",
+      "title": "因島大橋",
+      "slug": "innoshima-bridge",
+      "area": "広島県尾道市",
+      "angle": "1983年12月開通・主径間770m・全長約1,270m。西瀬戸自動車道で最初に完成した橋梁。上下二層構造で自動車道と自転車道が共存",
+      "status": "done"
     }
   ]
 }
