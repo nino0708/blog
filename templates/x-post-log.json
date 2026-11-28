@@ -1058,5 +1058,30 @@
     "slug": "kasumigaseki-building",
     "postedAt": "2026-11-27",
     "type": "quiz"
+  },
+  {
+    "slug": "toshima-ecomuse-town",
+    "postedAt": "2026-11-29",
+    "type": "intro"
+  },
+  {
+    "slug": "kobe-city-hall",
+    "postedAt": "2026-11-29",
+    "type": "intro"
+  },
+  {
+    "slug": "wakato-bridge",
+    "postedAt": "2026-11-29",
+    "type": "intro"
+  },
+  {
+    "slug": "okinawa-convention-center",
+    "postedAt": "2026-11-29",
+    "type": "intro"
+  },
+  {
+    "slug": "innoshima-bridge",
+    "postedAt": "2026-11-29",
+    "type": "quiz"
   }
 ]
