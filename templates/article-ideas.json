@@ -4433,6 +4433,51 @@
       "area": "広島県尾道市",
       "angle": "1983年12月開通・主径間770m・全長約1,270m。西瀬戸自動車道で最初に完成した橋梁。上下二層構造で自動車道と自転車道が共存",
       "status": "done"
+    },
+    {
+      "id": 490,
+      "category": "office",
+      "title": "さっぽろ創世スクエア",
+      "slug": "sapporo-sosei-square",
+      "area": "札幌市中央区",
+      "angle": "2018年竣工・地上27階・高さ131m・劇場・図書館・HTB新スタジオ・オフィスが同居する再開発複合ビル",
+      "status": "done"
+    },
+    {
+      "id": 491,
+      "category": "office",
+      "title": "アーバンネット札幌リンクタワー",
+      "slug": "urban-net-sapporo-link-tower",
+      "area": "札幌市中央区",
+      "angle": "2026年竣工・地上26階・高さ111m・NTT都市開発・ハイアット セントリック 札幌が入るホテル複合タワー",
+      "status": "done"
+    },
+    {
+      "id": 492,
+      "category": "office",
+      "title": "仙台ファーストタワー",
+      "slug": "sendai-first-tower",
+      "area": "仙台市青葉区",
+      "angle": "2007年竣工・地上24階・高さ99.9m・仙台一番町の南端に立つオフィスタワー",
+      "status": "done"
+    },
+    {
+      "id": 493,
+      "category": "residence",
+      "title": "THE COURT 神宮外苑",
+      "slug": "the-court-jingu-gaien",
+      "area": "渋谷区",
+      "angle": "2020年竣工・地上23階・409戸・三井不動産レジデンシャルと野村不動産による神宮外苑近くのタワーマンション",
+      "status": "done"
+    },
+    {
+      "id": 494,
+      "category": "residence",
+      "title": "SKYZ TOWER & GARDEN",
+      "slug": "skyz-tower-garden-toyosu",
+      "area": "江東区",
+      "angle": "2015年竣工・地上44階・高さ154.9m・6社共同の1110戸タワーマンション・豊洲公園隣接",
+      "status": "done"
     }
   ]
 }
