@@ -62,27 +62,32 @@
   {
     "slug": "marunouchi-nijubashi-building",
     "postedAt": "2026-09-21",
-    "type": "intro"
+    "type": "intro",
+    "last_posted": "2026-11-29"
   },
   {
     "slug": "pacific-century-place-marunouchi",
     "postedAt": "2026-09-21",
-    "type": "intro"
+    "type": "intro",
+    "last_posted": "2026-11-29"
   },
   {
     "slug": "bunkyo-civic-center",
     "postedAt": "2026-09-21",
-    "type": "intro"
+    "type": "intro",
+    "last_posted": "2026-11-29"
   },
   {
     "slug": "shirokane-the-sky",
     "postedAt": "2026-09-21",
-    "type": "intro"
+    "type": "intro",
+    "last_posted": "2026-11-29"
   },
   {
     "slug": "shibuya-solasta",
     "postedAt": "2026-09-21",
-    "type": "quiz"
+    "type": "quiz",
+    "last_posted": "2026-11-29"
   },
   {
     "slug": "shibuya-fukuras",
