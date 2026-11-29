@@ -1,21 +1,19 @@
 ---
 title: "Urban Net Sapporo Link Tower"
-area: "Chuo Ward, Sapporo"
-summary: "Completed June 2026, 26 floors, 111 m tall. An office-hotel complex by NTT Urban Development on the former HBC Hokkaido Broadcasting site, home to Hyatt Centric Sapporo in its upper floors."
+area: "Chuo City, Sapporo"
+summary: "A 26-story, 111-meter office and hotel tower completed in 2026 on the former HBC Broadcasting site in central Sapporo. Developed by NTT Urban Development, its upper floors house Hyatt Centric Sapporo, which opened in October 2026."
 developer: "NTT Urban Development"
-tags: ["Chuo Ward Sapporo", "Skyscraper", "Redevelopment", "Hotel", "Hokkaido"]
+tags: ["Sapporo", "Office", "Hotel", "Redevelopment"]
 ---
 
-## A New Tower Rises on the Former Broadcasting Company's Land
+## A New 111-Metre Tower on the Former HBC Headquarters Site
 
-A six-minute walk from Odori Station at Kita 1 Nishi 5, Urban Net Sapporo Link Tower completed in June 2026 on a site that Hokkaido Broadcasting (HBC) used as its main campus for decades. The building stands 26 floors above grade and two below, reaching approximately 111 metres with a total floor area of roughly 60,900 square metres. NTT Urban Development led the project.
+Urban Net Sapporo Link Tower stands 111 metres and 26 stories above Kita 1-jo Nishi 4-chome in Chuo City, Sapporo — midway between JR Sapporo Station and Odori subway station. The site previously held the headquarters of Hokkaido Broadcasting (HBC), and NTT Urban Development acquired the land to build this mixed-use tower combining offices in the mid-rise floors with a luxury hotel in the upper storeys. Construction was carried out by Taisei Corporation. Floors 17 through 26 accommodate Hyatt Centric Sapporo, a 216-room hotel that opened on 3 October 2026, adding an internationally branded hospitality option to Sapporo's city-centre accommodation market. The glass curtain wall rises cleanly above Kita Ichijo-dori, catching the northern light and reflecting the wide Hokkaido sky.
 
-The tower's completion followed an unusually turbulent construction history. The original handover date was February 2024, but the general contractor Taisei Corporation discovered precision defects in the steel-frame erection that required partial demolition and reconstruction of upper structural elements. The remediation pushed the completion date back by some two years and four months, drawing wide attention across the construction industry and renewing debate about quality management on high-rise projects.
+## A Troubled Construction Story
 
-## Offices, a Global Hotel Brand, and a Startup Hub in One Complex
-
-Urban Net Sapporo Link Tower is organised into a North Block and a South Block. The upper floors of the North Block house Hyatt Centric Sapporo, bringing an international hotel brand to the Odori corridor and broadening the area's appeal for both business travellers and tourists. The lower floors of the South Block contain "HooK," a facility dedicated to supporting startups and researchers with co-working and event space. Dining and retail tenants completed the building's mix when the grand opening was held in October 2026.
+The building's path to completion was far from straightforward. Originally scheduled for handover in February 2024, the project encountered a serious structural defect during construction: steel-frame work by Taisei Corporation was found to be non-compliant, requiring the affected steelwork to be dismantled and rebuilt from scratch. The resulting rework pushed the completion date back by more than 28 months, to June 2026. The incident attracted wide coverage in the construction industry and prompted fresh scrutiny of quality management processes on high-rise projects. The tower that ultimately emerged retained the original programme of office and hotel use, standing as a testament to the resilience of the development team.
 
 ## Summary
 
-Urban Net Sapporo Link Tower rose on the former HBC site in June 2026, delivering a 26-floor, 111-metre office-hotel complex to central Sapporo. Its delayed but ultimately completed construction stands as a reminder of the technical demands modern skyscrapers place on their builders. Combine a visit with nearby [Sapporo Sosei Square](/buildings/sapporo-sosei-square/) and [Sapporo TV Tower](/buildings/sapporo-tv-tower/) to trace how Sapporo's skyline is evolving block by block.
+Completed in 2026, Urban Net Sapporo Link Tower is a 26-story, 111-metre tower developed by NTT Urban Development on the former HBC site in central Sapporo. Its upper floors house Hyatt Centric Sapporo, offering 216 rooms with views over the city and the Ishikari Plain beyond. Despite the delays caused by structural rework during construction, the building opened as planned and now forms a fresh addition to Sapporo's evolving skyline — a good landmark to look for when exploring the blocks between Sapporo Station and Odori Park.

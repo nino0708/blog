@@ -1,22 +1,19 @@
 ---
 title: "Sapporo Sosei Square"
-area: "Chuo Ward, Sapporo"
-summary: "Completed in 2018, 27 floors, 131 m tall. A mixed-use tower at Kita 1 Nishi 1 that stacks a theater, public library branch, HTB television studios, and offices in a single redevelopment project designed by Nikken Sekkei."
-developer: "Sapporo Sosei 1.1.1 District Urban Redevelopment Association"
-architect: "Nikken Sekkei"
-tags: ["Chuo Ward Sapporo", "Skyscraper", "Redevelopment", "Mixed Use", "Hokkaido"]
+area: "Chuo City, Sapporo"
+summary: "A 27-story, 131-meter mixed-use tower completed in 2018 at the heart of Sapporo. The redevelopment bundles a performing arts theatre, an HTB broadcasting studio, and office floors into a single landmark building."
+architect: "Nikken Sekkei · Hokkaido Nikken Sekkei JV"
+tags: ["Sapporo", "Office", "Cultural Facility", "Redevelopment"]
 ---
 
-## A Cultural and Business Complex One Block North of Odori Park
+## A 131-Meter Tower Where Culture and Commerce Converge
 
-One block north of Odori Station on the Sapporo Municipal Subway stands a 131-metre tower that blends civic culture with commercial office space. Sapporo Sosei Square, completed in May 2018, rises 27 floors above grade and descends four levels below, with a total floor area exceeding 131,000 square metres. The design was entrusted to Nikken Sekkei, one of Japan's leading architectural firms.
+Completed in October 2018, Sapporo Sosei Square rises 131 meters and 27 stories above Kita 1-jo Nishi 1-chome in Chuo City, Sapporo — a site adjacent to the Odori subway station corridor. The building was designed by Nikken Sekkei and Hokkaido Nikken Sekkei in joint venture, and constructed by a consortium led by Taisei Corporation. The structure uses a vibration-control system combined with a composite frame of steel and reinforced concrete, responding to Hokkaido's demanding seismic and snow-load conditions. Floors 1 through 7 house the new headquarters and studios of Hokkaido Television Broadcasting (HTB), while floors 9 through 26 provide large-plate office space with generous ceiling heights of roughly 1,440 square metres per floor. The arrangement of broadcasting facilities in the lower block and office tenants in the tower above is a defining feature of the building's programme.
 
-Before redevelopment, the site at Kita 1 Nishi 1 was divided between a postal facility and premises belonging to HTB Hokkaido Television. The redevelopment plan merged three adjacent parcels — nicknamed the "1.1.1 district" — into a single project. A partnership of landholders including Meiji Yasuda Life Insurance, HTB, and the City of Sapporo formed the redevelopment association. Construction began in 2015, and the building opened to the public in October 2018.
+## Redevelopment Catalyst and the Performing Arts Theatre "hitaru"
 
-## Theater, Library, Broadcasting Studio, and Offices Under One Roof
-
-The lower floors host the Civic Exchange Plaza "SCARTS Court," a flexible venue used for concerts, theatrical performances, and public events throughout the year. HTB relocated its main studio into the building, with glass-walled viewing zones that let passers-by glimpse broadcast equipment from street level. A branch of the Hokkaido Prefectural Library occupies the mid-rise floors, giving residents a reason to stop in on a daily commute. Upper floors are dedicated to offices with panoramic views over Odori Park.
+Sapporo Sosei Square anchors the "Sapporo Sosei 1.1.1-ku, Kita 1 Nishi 1 District Type 1 Urban Redevelopment Project." The scheme is composed of a high-rise tower block and a low-rise block sharing the same precinct. The low-rise block opened on 7 October 2018 with a production of Aida, marking the debut of the Sapporo Cultural Arts Theatre, known as hitaru. The theatre, a city library, and a civic exchange plaza occupy the low-rise wing, creating a dense layer of public cultural amenity at street level. Before redevelopment, the site was occupied by ageing facilities that had long fallen out of step with the ambitions of central Sapporo. The transformation brought both entertainment venues and corporate floors into direct proximity, reinforcing the vitality of the Odori Park corridor from the east.
 
 ## Summary
 
-Sapporo Sosei Square was completed in 2018 as a 27-floor, 131-metre mixed-use tower at Kita 1 Nishi 1 in central Sapporo. It packs a theater, library, television studio, and offices into a single structure, making it far more than a standard skyscraper. When walking the Odori area, pair it with [Sapporo TV Tower](/buildings/sapporo-tv-tower/) and [JR Tower Sapporo](/buildings/jr-tower-sapporo/) for a complete picture of the district's skyline.
+Sapporo Sosei Square, completed in 2018, stands 131 metres tall across 27 floors and brings together a performing arts theatre, a broadcasting facility, and office space under one roof. Designed by Nikken Sekkei and built by a Taisei-led consortium, the project represents a mature model of mixed-use urban redevelopment in which public cultural infrastructure and private workspace reinforce each other. Standing at the eastern end of Odori Park, the tower is a vivid marker of twenty-first-century Sapporo — well worth a stop on any architectural walk through the city centre.

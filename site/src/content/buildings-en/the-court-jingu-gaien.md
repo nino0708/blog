@@ -1,22 +1,20 @@
 ---
 title: "THE COURT Jingu Gaien"
-area: "Shibuya Ward"
-summary: "Completed in 2020, 23 floors, 409 units. A residential tower near Jingu Gaien developed jointly by Mitsui Fudosan Residential and Nomura Real Estate, designed and built by Obayashi Corporation."
-developer: "Mitsui Fudosan Residential / Nomura Real Estate"
+area: "Shibuya City, Tokyo"
+summary: "A 23-story, 409-unit condominium tower completed in January 2020 in Jingumae 2-chome, Shibuya City. Jointly developed by Mitsui Fudosan Residential and Nomura Real Estate, it sits close to the wooded grounds of Meiji Jingu Gaien."
+developer: "Mitsui Fudosan Residential · Nomura Real Estate"
 architect: "Obayashi Corporation"
-tags: ["Shibuya Ward", "Tower Condominium", "Jingu Gaien", "Redevelopment"]
+tags: ["Shibuya", "Tower Condominium", "Jingu Gaien"]
 ---
 
-## A 23-Floor Residence Beside the Ginkgo Avenue of Jingu Gaien
+## A 23-Story Residential Tower Beside the Outer Gardens
 
-In Jingumae 2-chome, Shibuya Ward — a few minutes' walk from Gaienmae Station on the Tokyo Metro Ginza Line — THE COURT Jingu Gaien was completed in 2020. The building rises 23 floors above grade with one basement level, offering a total of 409 residential units. Mitsui Fudosan Residential and Nomura Real Estate developed the project jointly, with Obayashi Corporation responsible for both design and construction.
+THE COURT Jingu Gaien was completed in January 2020 at 2-chome, Jingumae, Shibuya City, Tokyo — a site that sits close to the ginkgo-lined promenade of Jingu Gaien, the outer gardens of Meiji Shrine. The reinforced-concrete tower rises 23 floors above ground with one basement level, accommodating 409 units in total. Mitsui Fudosan Residential and Nomura Real Estate developed the project jointly, while Obayashi Corporation handled both design and construction. The pairing of two major real estate developers reflects the scale of the undertaking and the value both companies placed on this location, which combines proximity to green open space with swift access to Omotesando and Aoyama-Itchome.
 
-Jingu Gaien is best known for its long avenue of ginkgo trees that blaze golden each autumn, lending the district a rare sense of urban greenery. The tower's location adjacent to this protected landscape meant that its height and massing were calibrated to complement rather than overpower the surroundings. At 23 floors the building makes a confident mark on the skyline without towering aggressively over the neighbouring streetscape of low-rise residences, embassies, and sports facilities.
+## Urban Residence at the Edge of a Green Landmark
 
-## A New Chapter for a Historic Neighbourhood
-
-The Jingumae area spans a range of characters — from the high-fashion streets of Omotesando to the quiet residential precincts surrounding the outer garden. THE COURT Jingu Gaien arrived as part of a broader pattern of residential densification occurring throughout inner Shibuya Ward, where older low-rise housing plots have gradually made way for mid- to high-rise condominium towers over the past two decades. Obayashi Corporation's exterior uses a curtain-wall-and-concrete composition that moderates solar gain while maintaining generous window openings on the upper floors.
+Jingu Gaien is one of the few large green open spaces in Tokyo's inner ring, ringed by sports facilities, the Meiji Memorial Picture Gallery, and the now-controversial plans for redevelopment that attracted public debate in the 2020s. THE COURT Jingu Gaien was conceived as a residential address that could draw on the rare quality of living beside a swathe of mature urban greenery. With 409 units spread across 23 floors, the building delivers a reasonable density without imposing a scale that would dominate its quieter residential surroundings. Completed in the year before the Tokyo Olympics, the tower became part of a broader wave of high-specification residential development that transformed several Shibuya sub-districts during the late 2010s and early 2020s.
 
 ## Summary
 
-THE COURT Jingu Gaien was completed in 2020 as a 23-floor, 409-unit residential tower in Jingumae, Shibuya Ward, developed by Mitsui Fudosan Residential and Nomura Real Estate and designed by Obayashi Corporation. Its location beside the ginkgo-lined grounds of Jingu Gaien gives it one of the most distinctive settings among recent residential towers in central Tokyo. When exploring the Omotesando and Gaien area, it makes a natural waypoint alongside [Shibuya Hikarie](/buildings/shibuya-hikarie/) and [Shibuya Scramble Square](/buildings/shibuya-scramble-square/).
+THE COURT Jingu Gaien, completed in January 2020, is a 23-story, 409-unit reinforced-concrete condominium tower in Jingumae, Shibuya, developed jointly by Mitsui Fudosan Residential and Nomura Real Estate and built by Obayashi Corporation. Its location beside the outer gardens of Meiji Shrine gives residents a rare green outlook in the heart of Tokyo. If you are exploring the quiet streets between Omotesando and Jingu Gaien in autumn, the building's white façade seen against the yellowing ginkgo trees makes a memorable scene worth pausing for.
