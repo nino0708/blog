@@ -4478,6 +4478,51 @@
       "area": "江東区",
       "angle": "2015年竣工・地上44階・高さ154.9m・6社共同の1110戸タワーマンション・豊洲公園隣接",
       "status": "done"
+    },
+    {
+      "id": 500,
+      "category": "office",
+      "title": "ラゾーナ川崎プラザ",
+      "slug": "lazona-kawasaki",
+      "area": "川崎市幸区",
+      "angle": "東芝川崎工場跡地にリカルド・ボフィルが設計した大型商業施設。川崎駅西口の顔",
+      "status": "done"
+    },
+    {
+      "id": 501,
+      "category": "office",
+      "title": "ダイバーシティ東京プラザ",
+      "slug": "divercity-tokyo-plaza",
+      "area": "江東区",
+      "angle": "お台場のガンダム像で有名な複合商業施設。2012年開業、三井不動産主導",
+      "status": "done"
+    },
+    {
+      "id": 502,
+      "category": "office",
+      "title": "金沢駅 鼓門・もてなしドーム",
+      "slug": "kanazawa-station",
+      "area": "金沢市",
+      "angle": "加賀宝生の鼓をモチーフにした2本の柱門と、3,019枚のガラスで覆うドーム",
+      "status": "done"
+    },
+    {
+      "id": 503,
+      "category": "office",
+      "title": "SAKURA MACHI Kumamoto（サクラマチ熊本）",
+      "slug": "sakuramachi-kumamoto",
+      "area": "熊本市中央区",
+      "angle": "九州最大級バスターミナルと複合商業・文化施設が一体化した熊本中心市街地の再開発",
+      "status": "done"
+    },
+    {
+      "id": 504,
+      "category": "office",
+      "title": "EXPOCITY（エキスポシティ）",
+      "slug": "expo-city-osaka",
+      "area": "吹田市",
+      "angle": "エキスポランド跡地に三井不動産が開発した大型複合施設。高さ123mの観覧車OSAKA WHEEL",
+      "status": "done"
     }
   ]
 }
