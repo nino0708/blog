@@ -1,9 +1,9 @@
 # Built Japan 画像ヘルスチェック
 
-- 実行: 2026-11-30 08:23 JST
-- 対象: 公開済み記事 1014 ページ（https://builtjapan.com）
-- 正常表示: 804 / 1014（79.3%）
-- **要対応: 210 件**（画像なし 210 / 壊れ 0 / ページ異常 0）
+- 実行: 2026-12-01 08:24 JST
+- 対象: 公開済み記事 1024 ページ（https://builtjapan.com）
+- 正常表示: 812 / 1024（79.3%）
+- **要対応: 212 件**（画像なし 212 / 壊れ 0 / ページ異常 0）
 
 ## 画像なし（heroImage未設定 → グレーのプレースホルダ）
 
@@ -31,6 +31,7 @@
 | [iidabashi-grand-bloom（JA）](https://builtjapan.com/buildings/iidabashi-grand-bloom/) | ヒーロー画像なし（プレースホルダ表示） |
 | [japan-national-stadium（JA）](https://builtjapan.com/buildings/japan-national-stadium/) | ヒーロー画像なし（プレースホルダ表示） |
 | [kabuto-one（JA）](https://builtjapan.com/buildings/kabuto-one/) | ヒーロー画像なし（プレースホルダ表示） |
+| [kanazawa-station（JA）](https://builtjapan.com/buildings/kanazawa-station/) | ヒーロー画像なし（プレースホルダ表示） |
 | [kanden-building（JA）](https://builtjapan.com/buildings/kanden-building/) | ヒーロー画像なし（プレースホルダ表示） |
 | [kita-osaka-extension（JA）](https://builtjapan.com/buildings/kita-osaka-extension/) | ヒーロー画像なし（プレースホルダ表示） |
 | [land-axis-tower-saitama（JA）](https://builtjapan.com/buildings/land-axis-tower-saitama/) | ヒーロー画像なし（プレースホルダ表示） |
@@ -136,6 +137,7 @@
 | [iidabashi-grand-bloom（EN）](https://builtjapan.com/en/buildings/iidabashi-grand-bloom/) | ヒーロー画像なし（プレースホルダ表示） |
 | [japan-national-stadium（EN）](https://builtjapan.com/en/buildings/japan-national-stadium/) | ヒーロー画像なし（プレースホルダ表示） |
 | [kabuto-one（EN）](https://builtjapan.com/en/buildings/kabuto-one/) | ヒーロー画像なし（プレースホルダ表示） |
+| [kanazawa-station（EN）](https://builtjapan.com/en/buildings/kanazawa-station/) | ヒーロー画像なし（プレースホルダ表示） |
 | [kanden-building（EN）](https://builtjapan.com/en/buildings/kanden-building/) | ヒーロー画像なし（プレースホルダ表示） |
 | [kita-osaka-extension（EN）](https://builtjapan.com/en/buildings/kita-osaka-extension/) | ヒーロー画像なし（プレースホルダ表示） |
 | [land-axis-tower-saitama（EN）](https://builtjapan.com/en/buildings/land-axis-tower-saitama/) | ヒーロー画像なし（プレースホルダ表示） |

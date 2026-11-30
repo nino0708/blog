@@ -564,14 +564,18 @@
     "reason": "記事mdが見つからない"
   },
   "skyz-tower-garden-toyosu": {
-    "attempts": 1,
+    "attempts": 2,
     "reason": "確信できる外観画像が見つからない"
   },
   "the-court-jingu-gaien": {
-    "attempts": 1,
+    "attempts": 2,
     "reason": "確信できる外観画像が見つからない"
   },
   "urban-net-sapporo-link-tower": {
+    "attempts": 2,
+    "reason": "確信できる外観画像が見つからない"
+  },
+  "kanazawa-station": {
     "attempts": 1,
     "reason": "確信できる外観画像が見つからない"
   }

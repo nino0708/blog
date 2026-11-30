@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-30T08:23:50.336240+09:00",
+  "checkedAt": "2026-12-01T08:24:58.504242+09:00",
   "pages": [
     {
       "url": "https://builtjapan.com/buildings/",
@@ -616,6 +616,76 @@
       "lang": "en",
       "state": "missing",
       "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/divercity-tokyo-plaza/",
+      "slug": "divercity-tokyo-plaza",
+      "lang": "ja",
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/DiverCity_Tokyo_Plaza_3.jpg/1280px-DiverCity_Tokyo_Plaza_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/divercity-tokyo-plaza/",
+      "slug": "divercity-tokyo-plaza",
+      "lang": "en",
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/DiverCity_Tokyo_Plaza_3.jpg/1280px-DiverCity_Tokyo_Plaza_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/expo-city-osaka/",
+      "slug": "expo-city-osaka",
+      "lang": "ja",
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/4/48/Expocity.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/expo-city-osaka/",
+      "slug": "expo-city-osaka",
+      "lang": "en",
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/4/48/Expocity.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/kanazawa-station/",
+      "slug": "kanazawa-station",
+      "lang": "ja",
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/kanazawa-station/",
+      "slug": "kanazawa-station",
+      "lang": "en",
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/lazona-kawasaki/",
+      "slug": "lazona-kawasaki",
+      "lang": "ja",
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Lazona_Kawasaki_Plaza_2022-10-18_%284%29.jpg/1280px-Lazona_Kawasaki_Plaza_2022-10-18_%284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/lazona-kawasaki/",
+      "slug": "lazona-kawasaki",
+      "lang": "en",
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Lazona_Kawasaki_Plaza_2022-10-18_%284%29.jpg/1280px-Lazona_Kawasaki_Plaza_2022-10-18_%284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/sakuramachi-kumamoto/",
+      "slug": "sakuramachi-kumamoto",
+      "lang": "ja",
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/SAKURA-MACHI-Kumamoto.jpg/1280px-SAKURA-MACHI-Kumamoto.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/sakuramachi-kumamoto/",
+      "slug": "sakuramachi-kumamoto",
+      "lang": "en",
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/SAKURA-MACHI-Kumamoto.jpg/1280px-SAKURA-MACHI-Kumamoto.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     },
     {
       "url": "https://builtjapan.com/buildings/sapporo-sosei-square/",
