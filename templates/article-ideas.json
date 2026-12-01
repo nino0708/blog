@@ -4523,6 +4523,51 @@
       "area": "吹田市",
       "angle": "エキスポランド跡地に三井不動産が開発した大型複合施設。高さ123mの観覧車OSAKA WHEEL",
       "status": "done"
+    },
+    {
+      "id": 505,
+      "category": "office",
+      "title": "阪急グランドビル",
+      "slug": "hankyu-grand-building",
+      "area": "大阪市北区",
+      "angle": "1977年竣工・地上32階、梅田ターミナルビルの先駆け",
+      "status": "done"
+    },
+    {
+      "id": 506,
+      "category": "residence",
+      "title": "URAWA THE TOWER",
+      "slug": "the-tower-urawa",
+      "area": "さいたま市浦和区",
+      "angle": "2026年竣工・地上27階、浦和駅前の複合再開発タワーマンション",
+      "status": "done"
+    },
+    {
+      "id": 507,
+      "category": "office",
+      "title": "ONE FUKUOKA BLDG.",
+      "slug": "one-fukuoka-bldg",
+      "area": "福岡市中央区",
+      "angle": "天神ビッグバン再開発の核、KPF設計の商業・オフィス・ホテル複合棟",
+      "status": "done"
+    },
+    {
+      "id": 508,
+      "category": "office",
+      "title": "神戸三宮阪急ビル",
+      "slug": "kobe-sannomiya-hankyu",
+      "area": "神戸市中央区",
+      "angle": "山麓電飾の眺望を守るため高さ120mに設定した三宮の複合タワー",
+      "status": "done"
+    },
+    {
+      "id": 509,
+      "category": "office",
+      "title": "エディオンピースウイング広島",
+      "slug": "edion-peace-wing-hiroshima",
+      "area": "広島市中区",
+      "angle": "2024年開業・28,520席、被爆地の中心に建つ専用サッカースタジアム",
+      "status": "done"
     }
   ]
 }
