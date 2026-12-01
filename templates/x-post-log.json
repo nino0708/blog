@@ -1088,5 +1088,30 @@
     "slug": "innoshima-bridge",
     "postedAt": "2026-11-30",
     "type": "quiz"
+  },
+  {
+    "slug": "2121-design-sight",
+    "postedAt": "2026-12-01",
+    "type": "intro"
+  },
+  {
+    "slug": "ajinomoto-stadium",
+    "postedAt": "2026-12-01",
+    "type": "intro"
+  },
+  {
+    "slug": "atc-osaka",
+    "postedAt": "2026-12-01",
+    "type": "intro"
+  },
+  {
+    "slug": "belluna-dome",
+    "postedAt": "2026-12-01",
+    "type": "intro"
+  },
+  {
+    "slug": "beppu-tower",
+    "postedAt": "2026-12-01",
+    "type": "quiz"
   }
 ]

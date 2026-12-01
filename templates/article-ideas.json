@@ -4568,6 +4568,15 @@
       "area": "広島市中区",
       "angle": "2024年開業・28,520席、被爆地の中心に建つ専用サッカースタジアム",
       "status": "done"
+    },
+    {
+      "id": 510,
+      "category": "office",
+      "title": "新横浜プリンスホテル",
+      "slug": "shin-yokohama-prince-hotel",
+      "area": "横浜市港北区",
+      "angle": "1992年竣工・地上42階・高さ約149m、新横浜駅直結の円筒形超高層ホテル",
+      "status": "done"
     }
   ]
 }
