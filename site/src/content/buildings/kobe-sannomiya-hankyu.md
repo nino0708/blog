@@ -11,7 +11,7 @@ developer: "阪急電鉄・阪急阪神不動産"
 tags: ["神戸市中央区", "三宮", "超高層ビル", "複合施設", "再開発", "神戸", "ホテル"]
 publishedAt: 2026-12-01
 summary: "2021年4月開業、地上29階・地下3階、高さ約120メートル。旧神戸阪急ビル東館（1936年）の跡地に阪急電鉄と阪急阪神不動産が建てた商業・オフィス・ホテル複合施設で、三宮の新たなランドマークとなっている。"
-heroImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/KOBE-SANNOMIYA_HANKYU_BUILDING.jpg/800px-KOBE-SANNOMIYA_HANKYU_BUILDING.jpg"
+heroImage: "https://upload.wikimedia.org/wikipedia/commons/d/df/KOBE-SANNOMIYA_HANKYU_BUILDING.jpg"
 heroImageCredit: "Tokumeigakarinoaoshima / CC0"
 heroImageLink: "https://commons.wikimedia.org/wiki/File:KOBE-SANNOMIYA_HANKYU_BUILDING.jpg"
 verified: true

@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-01T08:24:58.504242+09:00",
+  "checkedAt": "2026-12-02T08:21:41.411421+09:00",
   "pages": [
     {
       "url": "https://builtjapan.com/buildings/",
@@ -317,6 +317,13 @@
       "detail": "ヒーロー画像なし（プレースホルダ表示）"
     },
     {
+      "url": "https://builtjapan.com/buildings/page/45/",
+      "slug": "45",
+      "lang": "ja",
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
       "url": "https://builtjapan.com/en/buildings/page/2/",
       "slug": "2",
       "lang": "en",
@@ -613,6 +620,103 @@
     {
       "url": "https://builtjapan.com/en/buildings/page/44/",
       "slug": "44",
+      "lang": "en",
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/page/45/",
+      "slug": "45",
+      "lang": "en",
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/edion-peace-wing-hiroshima/",
+      "slug": "edion-peace-wing-hiroshima",
+      "lang": "ja",
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Edion-PeaceWing-Hiroshima-from-Sorazaya-Bridge.jpg/960px-Edion-PeaceWing-Hiroshima-from-Sorazaya-Bridge.jpg"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/edion-peace-wing-hiroshima/",
+      "slug": "edion-peace-wing-hiroshima",
+      "lang": "en",
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Edion-PeaceWing-Hiroshima-from-Sorazaya-Bridge.jpg/960px-Edion-PeaceWing-Hiroshima-from-Sorazaya-Bridge.jpg"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/hankyu-grand-building/",
+      "slug": "hankyu-grand-building",
+      "lang": "ja",
+      "state": "broken",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Hankyu_Grand_Bld.JPG/1200px-Hankyu_Grand_Bld.JPG",
+      "detail": "HTTP 400"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/hankyu-grand-building/",
+      "slug": "hankyu-grand-building",
+      "lang": "en",
+      "state": "broken",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Hankyu_Grand_Bld.JPG/1200px-Hankyu_Grand_Bld.JPG",
+      "detail": "HTTP 400"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/kobe-sannomiya-hankyu/",
+      "slug": "kobe-sannomiya-hankyu",
+      "lang": "ja",
+      "state": "broken",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/KOBE-SANNOMIYA_HANKYU_BUILDING.jpg/800px-KOBE-SANNOMIYA_HANKYU_BUILDING.jpg",
+      "detail": "HTTP 400"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/kobe-sannomiya-hankyu/",
+      "slug": "kobe-sannomiya-hankyu",
+      "lang": "en",
+      "state": "broken",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/KOBE-SANNOMIYA_HANKYU_BUILDING.jpg/800px-KOBE-SANNOMIYA_HANKYU_BUILDING.jpg",
+      "detail": "HTTP 400"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/one-fukuoka-bldg/",
+      "slug": "one-fukuoka-bldg",
+      "lang": "ja",
+      "state": "broken",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/One_Fukuoka_Bldg_the_low-angle_shot_of_the_NW_side_Tenjin_1-ch%C5%8Dme_Ch%C5%AB%C5%8D-ku_Fukuoka_20250429.jpg/800px-One_Fukuoka_Bldg_the_low-angle_shot_of_the_NW_side_Tenjin_1-ch%C5%8Dme_Ch%C5%AB%C5%8D-ku_Fukuoka_20250429.jpg",
+      "detail": "HTTP 400"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/one-fukuoka-bldg/",
+      "slug": "one-fukuoka-bldg",
+      "lang": "en",
+      "state": "broken",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/One_Fukuoka_Bldg_the_low-angle_shot_of_the_NW_side_Tenjin_1-ch%C5%8Dme_Ch%C5%AB%C5%8D-ku_Fukuoka_20250429.jpg/800px-One_Fukuoka_Bldg_the_low-angle_shot_of_the_NW_side_Tenjin_1-ch%C5%8Dme_Ch%C5%AB%C5%8D-ku_Fukuoka_20250429.jpg",
+      "detail": "HTTP 400"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/shin-yokohama-prince-hotel/",
+      "slug": "shin-yokohama-prince-hotel",
+      "lang": "ja",
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Shin_Yokohama_Prince_Hotel_2012.jpg/1280px-Shin_Yokohama_Prince_Hotel_2012.jpg"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/shin-yokohama-prince-hotel/",
+      "slug": "shin-yokohama-prince-hotel",
+      "lang": "en",
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Shin_Yokohama_Prince_Hotel_2012.jpg/1280px-Shin_Yokohama_Prince_Hotel_2012.jpg"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/the-tower-urawa/",
+      "slug": "the-tower-urawa",
+      "lang": "ja",
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/the-tower-urawa/",
+      "slug": "the-tower-urawa",
       "lang": "en",
       "state": "missing",
       "detail": "ヒーロー画像なし（プレースホルダ表示）"

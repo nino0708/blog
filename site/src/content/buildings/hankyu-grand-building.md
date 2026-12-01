@@ -14,7 +14,7 @@ architect: "竹中工務店"
 tags: ["北区", "超高層ビル", "大阪梅田", "オフィスビル"]
 publishedAt: 2026-12-01
 summary: "大阪・梅田の中心に立つ地上32階建て・高さ127mの超高層オフィスビル。1977年竣工。竹中工務店が設計・施工を手がけ、阪急電鉄の開発により梅田の都市機能を支え続けている。"
-heroImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Hankyu_Grand_Bld.JPG/1200px-Hankyu_Grand_Bld.JPG"
+heroImage: "https://upload.wikimedia.org/wikipedia/commons/2/29/Hankyu_Grand_Bld.JPG"
 heroImageCredit: "Mangos / CC BY-SA 3.0"
 heroImageLink: "https://commons.wikimedia.org/wiki/File:Hankyu_Grand_Bld.JPG"
 verified: true

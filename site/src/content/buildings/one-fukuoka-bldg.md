@@ -12,7 +12,7 @@ architect: "KPF（Kohn Pedersen Fox Associates）"
 tags: ["福岡市中央区", "天神", "天神ビッグバン", "複合施設", "超高層"]
 publishedAt: 2026-12-01
 summary: "2024年12月竣工、地上19階・地下4階、高さ約97メートル。福岡市「天神ビッグバン」再開発の核として西日本鉄道が開発し、KPFが設計した商業・オフィス・ホテル複合ビル。旧天神コア・天神ビブレ・旧福岡ビルの跡地に立つ。"
-heroImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/One_Fukuoka_Bldg_the_low-angle_shot_of_the_NW_side_Tenjin_1-ch%C5%8Dme_Ch%C5%AB%C5%8D-ku_Fukuoka_20250429.jpg/800px-One_Fukuoka_Bldg_the_low-angle_shot_of_the_NW_side_Tenjin_1-ch%C5%8Dme_Ch%C5%AB%C5%8D-ku_Fukuoka_20250429.jpg"
+heroImage: "https://upload.wikimedia.org/wikipedia/commons/3/37/One_Fukuoka_Bldg_the_low-angle_shot_of_the_NW_side_Tenjin_1-ch%C5%8Dme_Ch%C5%AB%C5%8D-ku_Fukuoka_20250429.jpg"
 heroImageCredit: "Hirho / CC BY-SA 4.0"
 heroImageLink: "https://commons.wikimedia.org/wiki/File:One_Fukuoka_Bldg_the_low-angle_shot_of_the_NW_side_Tenjin_1-ch%C5%8Dme_Ch%C5%AB%C5%8D-ku_Fukuoka_20250429.jpg"
 verified: true

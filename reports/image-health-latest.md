@@ -1,9 +1,9 @@
 # Built Japan 画像ヘルスチェック
 
-- 実行: 2026-12-01 08:24 JST
-- 対象: 公開済み記事 1024 ページ（https://builtjapan.com）
-- 正常表示: 812 / 1024（79.3%）
-- **要対応: 212 件**（画像なし 212 / 壊れ 0 / ページ異常 0）
+- 実行: 2026-12-02 08:21 JST
+- 対象: 公開済み記事 1038 ページ（https://builtjapan.com）
+- 正常表示: 816 / 1038（78.6%）
+- **要対応: 222 件**（画像なし 216 / 壊れ 6 / ページ異常 0）
 
 ## 画像なし（heroImage未設定 → グレーのプレースホルダ）
 
@@ -81,6 +81,7 @@
 | [42（JA）](https://builtjapan.com/buildings/page/42/) | ヒーロー画像なし（プレースホルダ表示） |
 | [43（JA）](https://builtjapan.com/buildings/page/43/) | ヒーロー画像なし（プレースホルダ表示） |
 | [44（JA）](https://builtjapan.com/buildings/page/44/) | ヒーロー画像なし（プレースホルダ表示） |
+| [45（JA）](https://builtjapan.com/buildings/page/45/) | ヒーロー画像なし（プレースホルダ表示） |
 | [5（JA）](https://builtjapan.com/buildings/page/5/) | ヒーロー画像なし（プレースホルダ表示） |
 | [6（JA）](https://builtjapan.com/buildings/page/6/) | ヒーロー画像なし（プレースホルダ表示） |
 | [7（JA）](https://builtjapan.com/buildings/page/7/) | ヒーロー画像なし（プレースホルダ表示） |
@@ -102,6 +103,7 @@
 | [sumitomo-toranomon-tower（JA）](https://builtjapan.com/buildings/sumitomo-toranomon-tower/) | ヒーロー画像なし（プレースホルダ表示） |
 | [the-court-jingu-gaien（JA）](https://builtjapan.com/buildings/the-court-jingu-gaien/) | ヒーロー画像なし（プレースホルダ表示） |
 | [the-parkhouse-gran-chidorigafuchi（JA）](https://builtjapan.com/buildings/the-parkhouse-gran-chidorigafuchi/) | ヒーロー画像なし（プレースホルダ表示） |
+| [the-tower-urawa（JA）](https://builtjapan.com/buildings/the-tower-urawa/) | ヒーロー画像なし（プレースホルダ表示） |
 | [toda-building（JA）](https://builtjapan.com/buildings/toda-building/) | ヒーロー画像なし（プレースホルダ表示） |
 | [tokyo-dome-hotel（JA）](https://builtjapan.com/buildings/tokyo-dome-hotel/) | ヒーロー画像なし（プレースホルダ表示） |
 | [tokyo-dome（JA）](https://builtjapan.com/buildings/tokyo-dome/) | ヒーロー画像なし（プレースホルダ表示） |
@@ -187,6 +189,7 @@
 | [42（EN）](https://builtjapan.com/en/buildings/page/42/) | ヒーロー画像なし（プレースホルダ表示） |
 | [43（EN）](https://builtjapan.com/en/buildings/page/43/) | ヒーロー画像なし（プレースホルダ表示） |
 | [44（EN）](https://builtjapan.com/en/buildings/page/44/) | ヒーロー画像なし（プレースホルダ表示） |
+| [45（EN）](https://builtjapan.com/en/buildings/page/45/) | ヒーロー画像なし（プレースホルダ表示） |
 | [5（EN）](https://builtjapan.com/en/buildings/page/5/) | ヒーロー画像なし（プレースホルダ表示） |
 | [6（EN）](https://builtjapan.com/en/buildings/page/6/) | ヒーロー画像なし（プレースホルダ表示） |
 | [7（EN）](https://builtjapan.com/en/buildings/page/7/) | ヒーロー画像なし（プレースホルダ表示） |
@@ -208,6 +211,7 @@
 | [sumitomo-toranomon-tower（EN）](https://builtjapan.com/en/buildings/sumitomo-toranomon-tower/) | ヒーロー画像なし（プレースホルダ表示） |
 | [the-court-jingu-gaien（EN）](https://builtjapan.com/en/buildings/the-court-jingu-gaien/) | ヒーロー画像なし（プレースホルダ表示） |
 | [the-parkhouse-gran-chidorigafuchi（EN）](https://builtjapan.com/en/buildings/the-parkhouse-gran-chidorigafuchi/) | ヒーロー画像なし（プレースホルダ表示） |
+| [the-tower-urawa（EN）](https://builtjapan.com/en/buildings/the-tower-urawa/) | ヒーロー画像なし（プレースホルダ表示） |
 | [toda-building（EN）](https://builtjapan.com/en/buildings/toda-building/) | ヒーロー画像なし（プレースホルダ表示） |
 | [tokyo-dome-hotel（EN）](https://builtjapan.com/en/buildings/tokyo-dome-hotel/) | ヒーロー画像なし（プレースホルダ表示） |
 | [tokyo-dome（EN）](https://builtjapan.com/en/buildings/tokyo-dome/) | ヒーロー画像なし（プレースホルダ表示） |
@@ -221,6 +225,17 @@
 | [yokohama-city-hall（EN）](https://builtjapan.com/en/buildings/yokohama-city-hall/) | ヒーロー画像なし（プレースホルダ表示） |
 | [yokohama-new-city-hall（EN）](https://builtjapan.com/en/buildings/yokohama-new-city-hall/) | ヒーロー画像なし（プレースホルダ表示） |
 | [yurakucho-itoshia（EN）](https://builtjapan.com/en/buildings/yurakucho-itoshia/) | ヒーロー画像なし（プレースホルダ表示） |
+
+## 画像が壊れている（srcはあるが取得できない）
+
+| 記事 | 詳細 |
+|---|---|
+| [hankyu-grand-building（JA）](https://builtjapan.com/buildings/hankyu-grand-building/) | HTTP 400<br>`https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Hankyu_Grand_Bld.JPG/1200px-Hankyu_Grand_Bld.JPG` |
+| [kobe-sannomiya-hankyu（JA）](https://builtjapan.com/buildings/kobe-sannomiya-hankyu/) | HTTP 400<br>`https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/KOBE-SANNOMIYA_HANKYU_BUILDING.jpg/800px-KOBE-SANNOMIYA_HANKYU_BUILDING.jpg` |
+| [one-fukuoka-bldg（JA）](https://builtjapan.com/buildings/one-fukuoka-bldg/) | HTTP 400<br>`https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/One_Fukuoka_Bldg_the_low-angle_shot_of_the_NW_side_Tenjin_1-ch%C5%8Dme_Ch%C5%AB%C5%8D-ku_Fukuoka_20250429.jpg/800px-One_Fukuoka_Bldg_the_low-angle_shot_of_the_NW_side_Tenjin_1-ch%C5%8Dme_Ch%C5%AB%C5%8D-ku_Fukuoka_20250429.jpg` |
+| [hankyu-grand-building（EN）](https://builtjapan.com/en/buildings/hankyu-grand-building/) | HTTP 400<br>`https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Hankyu_Grand_Bld.JPG/1200px-Hankyu_Grand_Bld.JPG` |
+| [kobe-sannomiya-hankyu（EN）](https://builtjapan.com/en/buildings/kobe-sannomiya-hankyu/) | HTTP 400<br>`https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/KOBE-SANNOMIYA_HANKYU_BUILDING.jpg/800px-KOBE-SANNOMIYA_HANKYU_BUILDING.jpg` |
+| [one-fukuoka-bldg（EN）](https://builtjapan.com/en/buildings/one-fukuoka-bldg/) | HTTP 400<br>`https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/One_Fukuoka_Bldg_the_low-angle_shot_of_the_NW_side_Tenjin_1-ch%C5%8Dme_Ch%C5%AB%C5%8D-ku_Fukuoka_20250429.jpg/800px-One_Fukuoka_Bldg_the_low-angle_shot_of_the_NW_side_Tenjin_1-ch%C5%8Dme_Ch%C5%AB%C5%8D-ku_Fukuoka_20250429.jpg` |
 
 ## 直し方
 
