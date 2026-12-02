@@ -4577,6 +4577,51 @@
       "area": "横浜市港北区",
       "angle": "1992年竣工・地上42階・高さ約149m、新横浜駅直結の円筒形超高層ホテル",
       "status": "done"
+    },
+    {
+      "id": 511,
+      "category": "office",
+      "title": "コレド日本橋",
+      "slug": "coredo-nihonbashi",
+      "area": "中央区",
+      "angle": "KPFとの共同設計によるガラスファサード、三井不動産コレドシリーズ再開発の起点",
+      "status": "done"
+    },
+    {
+      "id": 512,
+      "category": "office",
+      "title": "キラリトギンザ",
+      "slug": "kirarito-ginza",
+      "area": "中央区",
+      "angle": "ひし形ガラスタイルが光を乱反射する銀座一丁目の角地複合商業ビル",
+      "status": "done"
+    },
+    {
+      "id": 513,
+      "category": "residence",
+      "title": "パークタワー芝浦ベイワード オーシャンウイング",
+      "slug": "park-tower-shibaura-bayward-ocean-wing",
+      "area": "港区",
+      "angle": "三井不動産レジデンシャル、芝浦ウォーターフロント再開発を体現する29階タワーマンション",
+      "status": "done"
+    },
+    {
+      "id": 514,
+      "category": "office",
+      "title": "アクアシティお台場",
+      "slug": "aqua-city-odaiba",
+      "area": "港区",
+      "angle": "2000年開業・延床94,000㎡、レインボーブリッジを望む湾岸複合商業施設",
+      "status": "done"
+    },
+    {
+      "id": 515,
+      "category": "office",
+      "title": "代官山T-SITE",
+      "slug": "daikanyama-t-site",
+      "area": "渋谷区",
+      "angle": "クライン・ダイサム設計・蔦屋書店核の白いルーバー文化複合体、2011年開業",
+      "status": "done"
     }
   ]
 }
