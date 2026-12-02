@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-02T08:21:41.411421+09:00",
+  "checkedAt": "2026-12-03T08:20:15.288857+09:00",
   "pages": [
     {
       "url": "https://builtjapan.com/buildings/",
@@ -649,49 +649,43 @@
       "url": "https://builtjapan.com/buildings/hankyu-grand-building/",
       "slug": "hankyu-grand-building",
       "lang": "ja",
-      "state": "broken",
-      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Hankyu_Grand_Bld.JPG/1200px-Hankyu_Grand_Bld.JPG",
-      "detail": "HTTP 400"
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/2/29/Hankyu_Grand_Bld.JPG"
     },
     {
       "url": "https://builtjapan.com/en/buildings/hankyu-grand-building/",
       "slug": "hankyu-grand-building",
       "lang": "en",
-      "state": "broken",
-      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Hankyu_Grand_Bld.JPG/1200px-Hankyu_Grand_Bld.JPG",
-      "detail": "HTTP 400"
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/2/29/Hankyu_Grand_Bld.JPG"
     },
     {
       "url": "https://builtjapan.com/buildings/kobe-sannomiya-hankyu/",
       "slug": "kobe-sannomiya-hankyu",
       "lang": "ja",
-      "state": "broken",
-      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/KOBE-SANNOMIYA_HANKYU_BUILDING.jpg/800px-KOBE-SANNOMIYA_HANKYU_BUILDING.jpg",
-      "detail": "HTTP 400"
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/d/df/KOBE-SANNOMIYA_HANKYU_BUILDING.jpg"
     },
     {
       "url": "https://builtjapan.com/en/buildings/kobe-sannomiya-hankyu/",
       "slug": "kobe-sannomiya-hankyu",
       "lang": "en",
-      "state": "broken",
-      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/KOBE-SANNOMIYA_HANKYU_BUILDING.jpg/800px-KOBE-SANNOMIYA_HANKYU_BUILDING.jpg",
-      "detail": "HTTP 400"
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/d/df/KOBE-SANNOMIYA_HANKYU_BUILDING.jpg"
     },
     {
       "url": "https://builtjapan.com/buildings/one-fukuoka-bldg/",
       "slug": "one-fukuoka-bldg",
       "lang": "ja",
-      "state": "broken",
-      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/One_Fukuoka_Bldg_the_low-angle_shot_of_the_NW_side_Tenjin_1-ch%C5%8Dme_Ch%C5%AB%C5%8D-ku_Fukuoka_20250429.jpg/800px-One_Fukuoka_Bldg_the_low-angle_shot_of_the_NW_side_Tenjin_1-ch%C5%8Dme_Ch%C5%AB%C5%8D-ku_Fukuoka_20250429.jpg",
-      "detail": "HTTP 400"
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/3/37/One_Fukuoka_Bldg_the_low-angle_shot_of_the_NW_side_Tenjin_1-ch%C5%8Dme_Ch%C5%AB%C5%8D-ku_Fukuoka_20250429.jpg"
     },
     {
       "url": "https://builtjapan.com/en/buildings/one-fukuoka-bldg/",
       "slug": "one-fukuoka-bldg",
       "lang": "en",
-      "state": "broken",
-      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/One_Fukuoka_Bldg_the_low-angle_shot_of_the_NW_side_Tenjin_1-ch%C5%8Dme_Ch%C5%AB%C5%8D-ku_Fukuoka_20250429.jpg/800px-One_Fukuoka_Bldg_the_low-angle_shot_of_the_NW_side_Tenjin_1-ch%C5%8Dme_Ch%C5%AB%C5%8D-ku_Fukuoka_20250429.jpg",
-      "detail": "HTTP 400"
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/3/37/One_Fukuoka_Bldg_the_low-angle_shot_of_the_NW_side_Tenjin_1-ch%C5%8Dme_Ch%C5%AB%C5%8D-ku_Fukuoka_20250429.jpg"
     },
     {
       "url": "https://builtjapan.com/buildings/shin-yokohama-prince-hotel/",
@@ -1524,14 +1518,14 @@
       "slug": "kanda-square",
       "lang": "ja",
       "state": "ok",
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/KANDA_SQUARE-2.jpg/1280px-KANDA_SQUARE-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/KANDA_SQUARE-5.jpg/1280px-KANDA_SQUARE-5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     },
     {
       "url": "https://builtjapan.com/en/buildings/kanda-square/",
       "slug": "kanda-square",
       "lang": "en",
       "state": "ok",
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/KANDA_SQUARE-2.jpg/1280px-KANDA_SQUARE-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/KANDA_SQUARE-5.jpg/1280px-KANDA_SQUARE-5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     },
     {
       "url": "https://builtjapan.com/buildings/osaki-bright-tower/",
@@ -1944,14 +1938,14 @@
       "slug": "meiko-triton",
       "lang": "ja",
       "state": "ok",
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Meiko_Triton_20171008A.jpg/1280px-Meiko_Triton_20171008A.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Meiko_Triton_20170925A.jpg/1280px-Meiko_Triton_20170925A.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     },
     {
       "url": "https://builtjapan.com/en/buildings/meiko-triton/",
       "slug": "meiko-triton",
       "lang": "en",
       "state": "ok",
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Meiko_Triton_20171008A.jpg/1280px-Meiko_Triton_20171008A.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Meiko_Triton_20170925A.jpg/1280px-Meiko_Triton_20170925A.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     },
     {
       "url": "https://builtjapan.com/buildings/saitama-super-arena/",
