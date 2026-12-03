@@ -4577,6 +4577,51 @@
       "area": "横浜市港北区",
       "angle": "1992年竣工・地上42階・高さ約149m、新横浜駅直結の円筒形超高層ホテル",
       "status": "done"
+    },
+    {
+      "id": 511,
+      "category": "office",
+      "title": "東京体育館",
+      "slug": "tokyo-metropolitan-gymnasium",
+      "area": "渋谷区",
+      "angle": "1990年竣工・槇文彦設計のステンレス楕円ドーム。東京2020卓球会場",
+      "status": "done"
+    },
+    {
+      "id": 512,
+      "category": "office",
+      "title": "日本武道館",
+      "slug": "nippon-budokan",
+      "area": "千代田区",
+      "angle": "1964年東京五輪柔道会場・山田守設計の八角形ドーム",
+      "status": "done"
+    },
+    {
+      "id": 513,
+      "category": "office",
+      "title": "大和ハウス プレミストドーム",
+      "slug": "sapporo-dome",
+      "area": "豊平区",
+      "angle": "2001年開業・世界初ホヴァリングサッカーステージ・2002年W杯会場",
+      "status": "done"
+    },
+    {
+      "id": 514,
+      "category": "office",
+      "title": "キューアンドエースタジアムみやぎ",
+      "slug": "miyagi-stadium",
+      "area": "利府町",
+      "angle": "2000年開場・49133人収容・三日月型大屋根・2002年W杯会場",
+      "status": "done"
+    },
+    {
+      "id": 515,
+      "category": "office",
+      "title": "みんなの森 ぎふメディアコスモス",
+      "slug": "gifu-media-cosmos",
+      "area": "岐阜市",
+      "angle": "2015年開館・伊東豊雄設計・木製格子屋根と11個のグローブ",
+      "status": "done"
     }
   ]
 }
