@@ -589,7 +589,25 @@
     "reason": "記事mdが見つからない"
   },
   "the-tower-urawa": {
-    "attempts": 2,
+    "attempts": 3,
+    "reason": "確信できる外観画像が見つからない",
+    "gaveUp": true
+  },
+  "46": {
+    "attempts": 3,
+    "gaveUp": true,
+    "reason": "記事mdが見つからない"
+  },
+  "gifu-media-cosmos": {
+    "attempts": 1,
+    "reason": "確信できる外観画像が見つからない"
+  },
+  "miyagi-stadium": {
+    "attempts": 1,
+    "reason": "確信できる外観画像が見つからない"
+  },
+  "sapporo-dome": {
+    "attempts": 1,
     "reason": "確信できる外観画像が見つからない"
   }
 }

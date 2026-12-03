@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-03T08:20:15.288857+09:00",
+  "checkedAt": "2026-12-04T08:21:39.112901+09:00",
   "pages": [
     {
       "url": "https://builtjapan.com/buildings/",
@@ -324,6 +324,13 @@
       "detail": "ヒーロー画像なし（プレースホルダ表示）"
     },
     {
+      "url": "https://builtjapan.com/buildings/page/46/",
+      "slug": "46",
+      "lang": "ja",
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
       "url": "https://builtjapan.com/en/buildings/page/2/",
       "slug": "2",
       "lang": "en",
@@ -630,6 +637,83 @@
       "lang": "en",
       "state": "missing",
       "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/page/46/",
+      "slug": "46",
+      "lang": "en",
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/gifu-media-cosmos/",
+      "slug": "gifu-media-cosmos",
+      "lang": "ja",
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/gifu-media-cosmos/",
+      "slug": "gifu-media-cosmos",
+      "lang": "en",
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/miyagi-stadium/",
+      "slug": "miyagi-stadium",
+      "lang": "ja",
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/miyagi-stadium/",
+      "slug": "miyagi-stadium",
+      "lang": "en",
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/nippon-budokan/",
+      "slug": "nippon-budokan",
+      "lang": "ja",
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Nippon_Budokan_2018.jpg/1280px-Nippon_Budokan_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/nippon-budokan/",
+      "slug": "nippon-budokan",
+      "lang": "en",
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Nippon_Budokan_2018.jpg/1280px-Nippon_Budokan_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/sapporo-dome/",
+      "slug": "sapporo-dome",
+      "lang": "ja",
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/sapporo-dome/",
+      "slug": "sapporo-dome",
+      "lang": "en",
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/tokyo-metropolitan-gymnasium/",
+      "slug": "tokyo-metropolitan-gymnasium",
+      "lang": "ja",
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Tokyo_Metropolitan_Gymnasium_2008.jpg/1280px-Tokyo_Metropolitan_Gymnasium_2008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/tokyo-metropolitan-gymnasium/",
+      "slug": "tokyo-metropolitan-gymnasium",
+      "lang": "en",
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Tokyo_Metropolitan_Gymnasium_2008.jpg/1280px-Tokyo_Metropolitan_Gymnasium_2008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     },
     {
       "url": "https://builtjapan.com/buildings/edion-peace-wing-hiroshima/",
