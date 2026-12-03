@@ -1113,5 +1113,30 @@
     "slug": "beppu-tower",
     "postedAt": "2026-12-01",
     "type": "quiz"
+  },
+  {
+    "slug": "marunouchi-nijubashi-building",
+    "postedAt": "2026-12-03",
+    "type": "intro"
+  },
+  {
+    "slug": "pacific-century-place-marunouchi",
+    "postedAt": "2026-12-03",
+    "type": "intro"
+  },
+  {
+    "slug": "bunkyo-civic-center",
+    "postedAt": "2026-12-03",
+    "type": "intro"
+  },
+  {
+    "slug": "shirokane-the-sky",
+    "postedAt": "2026-12-03",
+    "type": "intro"
+  },
+  {
+    "slug": "shibuya-solasta",
+    "postedAt": "2026-12-03",
+    "type": "quiz"
   }
 ]
