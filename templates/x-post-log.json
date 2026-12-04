@@ -1138,5 +1138,30 @@
     "slug": "shibuya-solasta",
     "postedAt": "2026-12-03",
     "type": "quiz"
+  },
+  {
+    "slug": "bunkyo-green-court",
+    "postedAt": "2026-12-04",
+    "type": "intro"
+  },
+  {
+    "slug": "kudan-kaikan-terrace",
+    "postedAt": "2026-12-04",
+    "type": "intro"
+  },
+  {
+    "slug": "marunouchi-oazo",
+    "postedAt": "2026-12-04",
+    "type": "intro"
+  },
+  {
+    "slug": "mark-is-minatomirai",
+    "postedAt": "2026-12-04",
+    "type": "intro"
+  },
+  {
+    "slug": "kanazawa-station",
+    "postedAt": "2026-12-04",
+    "type": "quiz"
   }
 ]
