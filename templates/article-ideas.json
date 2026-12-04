@@ -4622,6 +4622,51 @@
       "area": "岐阜市",
       "angle": "2015年開館・伊東豊雄設計・木製格子屋根と11個のグローブ",
       "status": "done"
+    },
+    {
+      "id": 516,
+      "category": "office",
+      "title": "東京芸術劇場",
+      "slug": "tokyo-geijutsu-gekijo",
+      "area": "豊島区",
+      "angle": "1990年開館・芦原義信設計・池袋西口の複合文化施設。地上9階地下4階、延床49,739㎡。世界最大級の回転式パイプオルガン",
+      "status": "done"
+    },
+    {
+      "id": 517,
+      "category": "office",
+      "title": "目黒区総合庁舎（旧千代田生命保険本社ビル）",
+      "slug": "meguro-ward-office",
+      "area": "目黒区",
+      "angle": "1966年竣工・村野藤吾設計・生命保険会社本社として建設され2003年から目黒区庁舎に転用。BCS賞受賞",
+      "status": "done"
+    },
+    {
+      "id": 518,
+      "category": "office",
+      "title": "渋谷区役所新庁舎",
+      "slug": "shibuya-ward-office-2019",
+      "area": "渋谷区",
+      "angle": "2019年竣工・日本設計、ホシノアーキテクツ設計・延床42,000㎡・緑グラデーション外壁の区庁舎と公会堂の複合棟",
+      "status": "done"
+    },
+    {
+      "id": 519,
+      "category": "residence",
+      "title": "グランドメゾン品川シーサイドの杜",
+      "slug": "grandmaison-shinagawa-seaside",
+      "area": "品川区",
+      "angle": "2019年竣工・地上19階・687戸・積水ハウス＋長谷工コーポレーション・品川シーサイドエリアの大規模タワーマンション",
+      "status": "done"
+    },
+    {
+      "id": 520,
+      "category": "office",
+      "title": "BLUE FRONT SHIBAURA TOWER S",
+      "slug": "blue-front-shibaura-tower-s",
+      "area": "港区",
+      "angle": "2025年竣工・地上43階・高さ229m・延床267,425㎡・槇文彦構想・野村不動産×JR東日本。フェアモント東京入居",
+      "status": "done"
     }
   ]
 }
