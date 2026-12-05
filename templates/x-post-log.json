@@ -1138,5 +1138,30 @@
     "slug": "shibuya-solasta",
     "postedAt": "2026-12-03",
     "type": "quiz"
+  },
+  {
+    "slug": "bunkyo-green-court",
+    "postedAt": "2026-12-05",
+    "type": "intro"
+  },
+  {
+    "slug": "divercity-tokyo-plaza",
+    "postedAt": "2026-12-05",
+    "type": "intro"
+  },
+  {
+    "slug": "land-axis-tower-saitama",
+    "postedAt": "2026-12-05",
+    "type": "intro"
+  },
+  {
+    "slug": "marunouchi-oazo",
+    "postedAt": "2026-12-05",
+    "type": "intro"
+  },
+  {
+    "slug": "mark-is-minatomirai",
+    "postedAt": "2026-12-05",
+    "type": "quiz"
   }
 ]
