@@ -1,9 +1,9 @@
 # Built Japan 画像ヘルスチェック
 
-- 実行: 2026-12-05 08:21 JST
-- 対象: 公開済み記事 1050 ページ（https://builtjapan.com）
-- 正常表示: 826 / 1050（78.7%）
-- **要対応: 224 件**（画像なし 224 / 壊れ 0 / ページ異常 0）
+- 実行: 2026-12-06 08:23 JST
+- 対象: 公開済み記事 1060 ページ（https://builtjapan.com）
+- 正常表示: 834 / 1060（78.7%）
+- **要対応: 226 件**（画像なし 226 / 壊れ 0 / ページ異常 0）
 
 ## 画像なし（heroImage未設定 → グレーのプレースホルダ）
 
@@ -115,6 +115,7 @@
 | [tornare-nihonbashi-hamacho（JA）](https://builtjapan.com/buildings/tornare-nihonbashi-hamacho/) | ヒーロー画像なし（プレースホルダ表示） |
 | [toyosu-foresia（JA）](https://builtjapan.com/buildings/toyosu-foresia/) | ヒーロー画像なし（プレースホルダ表示） |
 | [tv-asahi-headquarters（JA）](https://builtjapan.com/buildings/tv-asahi-headquarters/) | ヒーロー画像なし（プレースホルダ表示） |
+| [umeda-garden-residence（JA）](https://builtjapan.com/buildings/umeda-garden-residence/) | ヒーロー画像なし（プレースホルダ表示） |
 | [urban-net-sapporo-link-tower（JA）](https://builtjapan.com/buildings/urban-net-sapporo-link-tower/) | ヒーロー画像なし（プレースホルダ表示） |
 | [utsunomiya-lrt（JA）](https://builtjapan.com/buildings/utsunomiya-lrt/) | ヒーロー画像なし（プレースホルダ表示） |
 | [yodobashi-akihabara（JA）](https://builtjapan.com/buildings/yodobashi-akihabara/) | ヒーロー画像なし（プレースホルダ表示） |
@@ -227,6 +228,7 @@
 | [tornare-nihonbashi-hamacho（EN）](https://builtjapan.com/en/buildings/tornare-nihonbashi-hamacho/) | ヒーロー画像なし（プレースホルダ表示） |
 | [toyosu-foresia（EN）](https://builtjapan.com/en/buildings/toyosu-foresia/) | ヒーロー画像なし（プレースホルダ表示） |
 | [tv-asahi-headquarters（EN）](https://builtjapan.com/en/buildings/tv-asahi-headquarters/) | ヒーロー画像なし（プレースホルダ表示） |
+| [umeda-garden-residence（EN）](https://builtjapan.com/en/buildings/umeda-garden-residence/) | ヒーロー画像なし（プレースホルダ表示） |
 | [urban-net-sapporo-link-tower（EN）](https://builtjapan.com/en/buildings/urban-net-sapporo-link-tower/) | ヒーロー画像なし（プレースホルダ表示） |
 | [utsunomiya-lrt（EN）](https://builtjapan.com/en/buildings/utsunomiya-lrt/) | ヒーロー画像なし（プレースホルダ表示） |
 | [yodobashi-akihabara（EN）](https://builtjapan.com/en/buildings/yodobashi-akihabara/) | ヒーロー画像なし（プレースホルダ表示） |
