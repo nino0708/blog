@@ -4622,6 +4622,51 @@
       "area": "岐阜市",
       "angle": "2015年開館・伊東豊雄設計・木製格子屋根と11個のグローブ",
       "status": "done"
+    },
+    {
+      "id": 516,
+      "category": "office",
+      "title": "関西電力本店ビル（関電ビルディング）",
+      "slug": "kanden-building-nakanoshima",
+      "area": "大阪市北区",
+      "angle": "2004年竣工・195m・41F・中之島3丁目の関電本社ビル",
+      "status": "done"
+    },
+    {
+      "id": 517,
+      "category": "residence",
+      "title": "梅田ガーデンレジデンス",
+      "slug": "umeda-garden-residence",
+      "area": "大阪市北区",
+      "angle": "2022年竣工・193m・56F・住友不動産・分譲＋ラ・トゥール複合タワー",
+      "status": "done"
+    },
+    {
+      "id": 518,
+      "category": "residence",
+      "title": "大阪ひびきの街 ザ・サンクタスタワー",
+      "slug": "osaka-hibikino-machi-sanctus-tower",
+      "area": "大阪市西区",
+      "angle": "2015年竣工・190m・53F・874戸・西大橋駅徒歩5分",
+      "status": "done"
+    },
+    {
+      "id": 519,
+      "category": "residence",
+      "title": "シティタワーグラン天王寺",
+      "slug": "city-tower-grand-tennoji",
+      "area": "大阪市阿倍野区",
+      "angle": "2007年竣工・162m・43F・246戸・JR西日本不動産開発",
+      "status": "done"
+    },
+    {
+      "id": 520,
+      "category": "residence",
+      "title": "ブランズタワー梅田ノース",
+      "slug": "branz-tower-umeda-north",
+      "area": "大阪市北区",
+      "angle": "2020年竣工・168m・50F・653戸・東急不動産ほか3社共同・旧東洋ホテル跡地",
+      "status": "done"
     }
   ]
 }
