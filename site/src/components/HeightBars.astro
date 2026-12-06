@@ -94,15 +94,22 @@ for (let m = 100; m <= max; m += 100) ticks.push(m);
     background: var(--fig-fill);
   }
   .is-compact .hbars-bar { width: 46%; max-width: 40px; }
+  /* 地面の線(図の幅いっぱい) */
+  .hbars-list::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: var(--name-h);
+    border-top: 1px solid var(--text-muted);
+  }
+  /* 名前は縦書き。長い名前は列を増やして折り返す(幅は中身なり、棒の下で中央寄せ) */
   .hbars-name {
-    height: var(--name-h); width: 100%;
-    border-top: 1px solid var(--text-muted); padding-top: 6px;
+    display: block; height: var(--name-h); max-width: 100%; padding-top: 6px;
     writing-mode: vertical-rl; text-orientation: mixed;
-    display: flex; align-items: center;
-    font-size: 12px; line-height: 1.35; overflow: hidden;
+    /* 縦書きは自前配信の明朝で描く(端末の標準ゴシックには縦書きの字送りが崩れるものがある) */
+    font-family: var(--font-serif); font-weight: 600;
+    font-size: 12px; line-height: 1.3; overflow: hidden;
   }
   .is-compact .hbars-name {
-    writing-mode: horizontal-tb; display: block; text-align: center;
+    writing-mode: horizontal-tb; width: 100%; max-width: none; text-align: center;
+    font-family: var(--font-sans); font-weight: 400;
     font-size: 11px; line-height: 1.4; padding: 5px 2px 0;
     overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
   }
