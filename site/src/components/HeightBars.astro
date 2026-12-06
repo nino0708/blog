@@ -1,0 +1,113 @@
+---
+// 建物の高さを同じ縮尺の棒で並べる図(トップの「高さくらべ」と、記事の資料欄の高さ比較)。
+// 数値は buildings-registry.json / 記事の front matter の heightM だけを使う(呼び出し側が渡す)。
+// - 横線は100mごとの目盛り
+// - current の建物(記事の主役)だけ朱で塗る
+// - compact: 記事の資料欄用(数本を幅いっぱいに。名前は横書き)。それ以外は名前を縦書きにして横に並べ、
+//   画面に収まらない分は図の中だけ横にスクロールする(ページ全体ははみ出さない)
+interface Item {
+  title: string;
+  heightM: number;
+  href?: string;
+  current?: boolean;
+}
+interface Props {
+  items: Item[];
+  compact?: boolean;
+  /** 図の説明(読み上げ用の見出し) */
+  label: string;
+  caption?: string;
+}
+const { items, compact = false, label, caption } = Astro.props;
+const max = Math.max(...items.map((i) => i.heightM));
+const ticks: number[] = [];
+for (let m = 100; m <= max; m += 100) ticks.push(m);
+---
+<figure class:list={['hbars', { 'is-compact': compact }]} aria-label={label}>
+  <div class="hbars-scroll">
+    <div class="hbars-plot" style={`--max:${max};--n:${items.length}`}>
+      <div class="hbars-grid" aria-hidden="true">
+        {ticks.map((m) => <span style={`--y:${m}`}>{m}m</span>)}
+      </div>
+      <ol class="hbars-list">
+        {items.map((i) => {
+          const body = (
+            <>
+              <span class="hbars-m">{i.heightM}</span>
+              <span class="hbars-bar" style={`--h:${i.heightM}`}></span>
+              <span class="hbars-name">{i.title}</span>
+            </>
+          );
+          return (
+            <li class:list={{ 'is-current': i.current }} aria-label={`${i.title} ${i.heightM}m`}>
+              {i.href && !i.current ? <a class="hbars-col" href={i.href}>{body}</a> : <span class="hbars-col">{body}</span>}
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .hbars {
+    --plot: 300px; --name-h: 12.5em; --col: 38px; --gap: 8px; --head: 18px;
+    margin: 0;
+  }
+  .hbars.is-compact { --plot: 150px; --name-h: 3.4em; --gap: 10px; --head: 16px; }
+  .hbars-scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
+  .hbars-plot {
+    position: relative; font-size: 12px;
+    min-width: calc(var(--n) * (var(--col) + var(--gap)) + 36px);
+    padding-left: 36px;
+  }
+  .is-compact .hbars-plot { min-width: 0; padding-left: 32px; }
+
+  /* 100mごとの横線 */
+  .hbars-grid span {
+    position: absolute; left: 0; right: 0;
+    bottom: calc(var(--name-h) + var(--plot) * var(--y) / var(--max));
+    border-top: 1px solid var(--line);
+    font-family: var(--font-mono); font-size: 10px; line-height: 1; color: var(--text-muted);
+    padding-top: 2px;
+  }
+
+  .hbars-list {
+    position: relative; list-style: none; margin: 0; padding: 0;
+    display: flex; align-items: stretch; gap: var(--gap);
+    height: calc(var(--plot) + var(--name-h) + var(--head));
+  }
+  .hbars-list li { flex: 0 0 var(--col); display: flex; }
+  .is-compact .hbars-list li { flex: 1 1 0; min-width: 0; }
+  .hbars-col {
+    flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+    color: var(--text); text-decoration: none; min-width: 0;
+  }
+  a.hbars-col:hover { text-decoration: none; }
+  a.hbars-col:hover .hbars-bar { background: var(--brand); }
+  a.hbars-col:hover .hbars-name { color: var(--brand); }
+  .hbars-m { font-family: var(--font-mono); font-size: 10px; line-height: 1; color: var(--text-muted); margin-bottom: 4px; }
+  .hbars-bar {
+    display: block; width: 62%; min-height: 1px;
+    height: calc(var(--plot) * var(--h) / var(--max));
+    background: var(--fig-fill);
+  }
+  .is-compact .hbars-bar { width: 46%; max-width: 40px; }
+  .hbars-name {
+    height: var(--name-h); width: 100%;
+    border-top: 1px solid var(--text-muted); padding-top: 6px;
+    writing-mode: vertical-rl; text-orientation: mixed;
+    display: flex; align-items: center;
+    font-size: 12px; line-height: 1.35; overflow: hidden;
+  }
+  .is-compact .hbars-name {
+    writing-mode: horizontal-tb; display: block; text-align: center;
+    font-size: 11px; line-height: 1.4; padding: 5px 2px 0;
+    overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+  }
+  .is-current .hbars-bar { background: var(--accent); }
+  .is-current .hbars-name { font-weight: 700; }
+  .is-current .hbars-m { color: var(--accent-text); font-weight: 500; }
+  figcaption { margin-top: 8px; font-size: 0.78rem; color: var(--text-muted); }
+</style>

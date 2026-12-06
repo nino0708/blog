@@ -1,7 +1,7 @@
 ---
 // 拡張カテゴリ(高速道路・鉄道・観光)の記事詳細。日本語/英語ページで共用。
 // ビル記事(BuildingArticle)と違い buildingType や諸元(高さ・階数)を持たないため、
-// 見た目を揃えつつスペック表を省いた構成にしている。本文はデフォルトスロットで受け取る。
+// 見た目を揃え、資料欄はカテゴリとエリアだけにしている。本文はデフォルトスロットで受け取る。
 import AffiliateLinks from './AffiliateLinks.astro';
 import { localizePath, useT, type Lang } from '../i18n/ui';
 
@@ -59,16 +59,18 @@ const mapsHref = `https://www.google.com/maps/search/?api=1&query=${q}`;
   </ol>
 </nav>
 <article class="article">
-  <div class="taglist">
-    <span class="badge category">{categoryLabel}</span>
-    {!verified && <span class="badge unverified">{t('badge.unverified')}</span>}
-  </div>
-  <h1>{title}</h1>
-  {summary && <p class="lead">{summary}</p>}
+  <header class="article-head">
+    <div class="taglist">
+      <span class="badge category">{categoryLabel}</span>
+      {!verified && <span class="badge unverified">{t('badge.unverified')}</span>}
+    </div>
+    <h1>{title}</h1>
+    {summary && <p class="lead">{summary}</p>}
+  </header>
 
   {heroImage && (
     <figure class="hero-figure">
-      <img src={heroImage} alt={title} loading="lazy" />
+      <img src={heroImage} alt={title} loading="eager" fetchpriority="high" />
       {heroImageCredit && (
         <figcaption>
           {t('photo.by')}: {heroImageLink
@@ -79,91 +81,89 @@ const mapsHref = `https://www.google.com/maps/search/?api=1&query=${q}`;
     </figure>
   )}
 
-  {toc.length >= 2 && (
-    <nav class="toc" aria-label={t('toc.title')}>
-      <p class="toc-title">{t('toc.title')}</p>
-      <ol>
-        {toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
-      </ol>
-    </nav>
-  )}
+  <div class="article-layout">
+    <aside class="article-aside">
+      <section>
+        <h2 class="aside-title">{t('aside.facts')}</h2>
+        <dl class="spec">
+          <div><dt>{t('spec.category')}</dt><dd><a href={listPath}>{categoryLabel}</a></dd></div>
+          {area && <div><dt>{t('spec.area')}</dt><dd>{area}</dd></div>}
+        </dl>
+      </section>
 
-  <slot />
+      {toc.length >= 2 && (
+        <nav class="toc" aria-label={t('toc.title')}>
+          <h2 class="aside-title">{t('toc.title')}</h2>
+          <ol>
+            {toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+          </ol>
+        </nav>
+      )}
+    </aside>
 
-  {(newer || older) && (
-    <nav class="post-pager" aria-label={t('pager.label')}>
-      {older ? <a class="post-pager-older" href={older.href}><span>{t('pager.older')}</span><b>{older.title}</b></a> : <span></span>}
-      {newer ? <a class="post-pager-newer" href={newer.href}><span>{t('pager.newer')}</span><b>{newer.title}</b></a> : <span></span>}
-    </nav>
-  )}
+    <div class="article-main">
+      <div class="prose">
+        <slot />
+      </div>
 
-  {related.length > 0 && (
-    <nav class="related" aria-label={t('related.title')}>
-      <h2>{t('related.title')}</h2>
-      <ul class="related-list">
-        {related.map((r) => (
-          <li><a href={r.href}>{r.title}<span class="related-area">{r.area}</span></a></li>
-        ))}
-      </ul>
-    </nav>
-  )}
+      {(newer || older) && (
+        <nav class="post-pager" aria-label={t('pager.label')}>
+          {older ? <a class="post-pager-older" href={older.href}><span>{t('pager.older')}</span><b>{older.title}</b></a> : <span></span>}
+          {newer ? <a class="post-pager-newer" href={newer.href}><span>{t('pager.newer')}</span><b>{newer.title}</b></a> : <span></span>}
+        </nav>
+      )}
 
-  <AffiliateLinks lang={lang} title={title} area={area ?? ''} booksKeyword={booksKeyword} />
+      {related.length > 0 && (
+        <nav class="related" aria-label={t('related.title')}>
+          <h2>{t('related.title')}</h2>
+          <ul class="related-list">
+            {related.map((r) => (
+              <li><a href={r.href}>{r.title}<span class="related-area">{r.area}</span></a></li>
+            ))}
+          </ul>
+        </nav>
+      )}
 
-  {tags.length > 0 && (
-    <div class="taglist" style="margin-top:28px">
-      {tags.map((tag) => (
-        linkable.has(tag)
-          ? <a class="tag" href={`${tagBase}${encodeURIComponent(tag)}/`}>#{tag}</a>
-          : <span class="tag">#{tag}</span>
-      ))}
+      <section class="map-section" aria-label={t('map.title')}>
+        <h2>{t('map.title')}</h2>
+        <div class="map-embed">
+          <iframe
+            title={`${title} — ${t('map.title')}`}
+            src={mapEmbedSrc}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <p class="map-link">
+          <a href={mapsHref} target="_blank" rel="noopener nofollow">{t('map.open')} ↗</a>
+        </p>
+      </section>
+
+      <AffiliateLinks lang={lang} title={title} area={area ?? ''} booksKeyword={booksKeyword} />
+
+      {tags.length > 0 && (
+        <div class="taglist article-tags">
+          {tags.map((tag) => (
+            linkable.has(tag)
+              ? <a class="tag" href={`${tagBase}${encodeURIComponent(tag)}/`}>#{tag}</a>
+              : <span class="tag">#{tag}</span>
+          ))}
+        </div>
+      )}
+
+      {sources.length > 0 && (
+        <section class="article-sources">
+          <h2>{t('sources.title')}</h2>
+          <ul>{sources.map((s) => <li>{s.startsWith('http') ? <a href={s}>{s}</a> : s}</li>)}</ul>
+        </section>
+      )}
     </div>
-  )}
-
-  {sources.length > 0 && (
-    <section style="margin-top:24px">
-      <h2>{t('sources.title')}</h2>
-      <ul>{sources.map((s) => <li>{s.startsWith('http') ? <a href={s}>{s}</a> : s}</li>)}</ul>
-    </section>
-  )}
-
-  <section class="map-section" aria-label={t('map.title')}>
-    <h2>{t('map.title')}</h2>
-    <div class="map-embed">
-      <iframe
-        title={`${title} — ${t('map.title')}`}
-        src={mapEmbedSrc}
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
-        allowfullscreen
-      ></iframe>
-    </div>
-    <p class="map-link">
-      <a href={mapsHref} target="_blank" rel="noopener nofollow">{t('map.open')} ↗</a>
-    </p>
-  </section>
+  </div>
 </article>
 
 <style>
-  .map-section { margin-top: 32px; }
-  .map-embed {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    border-radius: 12px;
-    overflow: hidden;
-    border: 1px solid var(--line-soft);
-    background: var(--wash);
-  }
-  .map-embed iframe {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-  }
-  .map-link {
-    margin-top: 10px;
-    font-size: 0.9rem;
-  }
+  .map-embed { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: var(--fig-bg); }
+  .map-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .map-link { margin: 8px 0 0; font-size: 0.88rem; }
 </style>

@@ -1,0 +1,36 @@
+---
+// 記事一覧ページ(建物・橋・高速道路・交通網)の先頭: パンくず・見出し・説明・件数。
+// 1ページ目は説明文、2ページ目以降は「何ページ目か」を出す。
+import { useT, localizePath, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  label: string;
+  description: string;
+  /** この一覧の1ページ目のパス */
+  basePath: string;
+  page: number;
+  totalPages: number;
+  /** この一覧の全記事数 */
+  count: number;
+}
+const { lang, label, description, basePath, page, totalPages, count } = Astro.props;
+const t = useT(lang);
+const first = page === 1;
+const pageText = t('list.page').replace('%p', String(page)).replace('%t', String(totalPages));
+---
+<nav class="breadcrumb" aria-label={t('breadcrumb.label')}>
+  <ol>
+    <li><a href={localizePath(lang, '/')}>{t('breadcrumb.home')}</a></li>
+    {first ? <li aria-current="page">{label}</li> : <li><a href={basePath}>{label}</a></li>}
+    {!first && <li aria-current="page">{pageText}</li>}
+  </ol>
+</nav>
+<header class="list-head">
+  <h1>{label}</h1>
+  {first && <p class="list-lead">{description}</p>}
+  <p class="list-count">
+    {t('list.count').replace('%n', String(count))}
+    {totalPages > 1 && <span> · {pageText}</span>}
+  </p>
+</header>

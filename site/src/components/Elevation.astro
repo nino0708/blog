@@ -1,0 +1,81 @@
+---
+// 写真の無い建物のサムネイル: 高さ・階数のデータから描く立面図(縮尺つき)。
+// 形(平面・外観)は分からないので、建物は単純な四角で表し、分かっている数値だけを図にする。
+// - 縦の物差し(100mごと)と地面の線
+// - 建物の高さ = heightM(縮尺は 350m を上限に固定。超える塔はその高さに合わせる)
+// - 階数が分かれば5階(60階超は10階)ごとに線を引く
+// 高さが無い建物・橋・カテゴリ記事は文字だけの図版(.thumb-ph)を出す(数値を作らないため)。
+interface Props {
+  heightM?: number;
+  floors?: number;
+  /** office / residence / tower は立面図、それ以外は文字の図版 */
+  type?: string;
+  /** 文字の図版に出す種別名 */
+  label: string;
+  /** 文字の図版に出す補足(エリアなど) */
+  sub?: string;
+  /** トップの「最新の記事」など大きく出すとき。図を広く取り、目盛りの文字が大きくなりすぎないようにする */
+  large?: boolean;
+}
+const { heightM, floors, type = '', label, sub, large = false } = Astro.props;
+const drawable = Boolean(heightM) && ['office', 'residence', 'tower'].includes(type);
+
+const k = large ? 1.7 : 1; // 大きい図は座標系を広げる(文字の大きさは据え置き)
+const W = 160 * k * (large ? 1.18 : 1); // 大きい図は 3:2
+const H = 120 * k;
+const ground = H - 12;
+const top = 12;
+const scaleM = Math.max(350, heightM ?? 0);
+const ppm = (ground - top) / scaleM;
+const h = (heightM ?? 0) * ppm;
+const bw = (type === 'tower' ? 12 : type === 'residence' ? 26 : 34) * k;
+const bx = W * 0.6 - bw / 2;
+const by = ground - h;
+const ticks: number[] = [];
+for (let m = 100; m <= scaleM; m += 100) ticks.push(m);
+const step = floors && floors > 60 ? 10 : 5;
+const floorLines: number[] = [];
+if (drawable && floors && floors >= step * 2) {
+  for (let f = step; f < floors; f += step) floorLines.push(ground - (f / floors) * h);
+}
+// 高さの数字は建物の右肩に。右端からはみ出す場合は左肩に。
+const labelX = bx + bw + 4;
+const r = (n: number) => Math.round(n * 10) / 10;
+---
+{drawable ? (
+  <svg class="elev" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax meet" role="img" aria-label={`${label} ${heightM}m`}>
+    <line class="elev-ruler" x1="22" y1={ground} x2="22" y2={r(ground - scaleM * ppm)} />
+    {ticks.map((m) => (
+      <g>
+        <line class="elev-ruler" x1="18" y1={r(ground - m * ppm)} x2="22" y2={r(ground - m * ppm)} />
+        <text class="elev-tick" x="15" y={r(ground - m * ppm + 2.5)} text-anchor="end">{m}</text>
+      </g>
+    ))}
+    <rect class="elev-bldg" x={r(bx)} y={r(by)} width={bw} height={r(h)} />
+    {floorLines.map((y) => <line class="elev-floor" x1={r(bx)} y1={r(y)} x2={r(bx + bw)} y2={r(y)} />)}
+    <line class="elev-ground" x1="8" y1={ground} x2={W - 8} y2={ground} />
+    <text class="elev-label" x={r(labelX)} y={r(Math.max(by + 7, top + 7))}>{heightM}m</text>
+  </svg>
+) : (
+  <span class="thumb-ph" aria-hidden="true">
+    <span class="thumb-ph-label">{label}</span>
+    {sub && <span class="thumb-ph-sub">{sub}</span>}
+  </span>
+)}
+
+<style>
+  .elev { display: block; width: 100%; height: 100%; background: var(--fig-bg); }
+  .elev-ruler { stroke: var(--fig-line); stroke-width: 1; }
+  .elev-ground { stroke: var(--text-muted); stroke-width: 1; }
+  .elev-bldg { fill: var(--fig-fill); }
+  .elev-floor { stroke: var(--fig-bg); stroke-width: 0.6; opacity: 0.7; }
+  .elev-tick { fill: var(--text-muted); font-family: var(--font-mono); font-size: 7px; }
+  .elev-label { fill: var(--text); font-family: var(--font-mono); font-size: 9px; font-weight: 500; }
+  .thumb-ph {
+    display: grid; align-content: end; gap: 2px; width: 100%; height: 100%;
+    padding: 10px 12px; background: var(--fig-bg);
+    border-bottom: 2px solid var(--fig-line);
+  }
+  .thumb-ph-label { font-family: var(--font-serif); font-weight: 600; font-feature-settings: "palt" 1; font-size: 0.95rem; color: var(--text); line-height: 1.3; }
+  .thumb-ph-sub { font-family: var(--font-mono); font-size: 0.66rem; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+</style>

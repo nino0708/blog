@@ -7,7 +7,8 @@ import BuildingCard from './BuildingCard.astro';
 import CategoryView from './CategoryView.astro';
 import Pager from './Pager.astro';
 import AreaFilter from './AreaFilter.astro';
-import { useT, localizePath, type Lang } from '../i18n/ui';
+import ListHead from './ListHead.astro';
+import { type Lang } from '../i18n/ui';
 import { buildAreaFacets } from '../lib/area';
 import { PER_PAGE, type AnyPost } from '../lib/content';
 import { listPath, type ListDef } from '../lib/lists';
@@ -21,7 +22,6 @@ interface Props {
   posts: AnyPost[];
 }
 const { list, lang, page, totalPages, posts: all } = Astro.props;
-const t = useT(lang);
 const label = list.label(lang);
 const description = list.description(lang);
 const basePath = listPath(lang, list.key);
@@ -49,6 +49,7 @@ const title = first
       lang={lang}
       title={label}
       description={description}
+      count={all.length}
       posts={posts.map((p) => ({ slug: p.slug, data: { title: p.title, summary: p.summary, area: p.area }, heroImage: p.heroImage, href: p.href, areas: p.areas }))}
       areaFacets={areaFacets}
       perPage={PER_PAGE}
@@ -58,17 +59,11 @@ const title = first
     />
   ) : (
     <>
-      <div class="section-head section-head-sub">
-        {first
-          ? <p class="crumb"><a href={localizePath(lang, '/')}>{t('breadcrumb.home')}</a></p>
-          : <p class="crumb"><a href={basePath}>{label}</a></p>}
-        <h1>{label}</h1>
-        <p>{first ? description : lang === 'ja' ? `${page} / ${totalPages} ページ` : `Page ${page} / ${totalPages}`}</p>
-      </div>
+      <ListHead lang={lang} label={label} description={description} basePath={basePath} page={page} totalPages={totalPages} count={all.length} />
 
       {first && <AreaFilter lang={lang} facets={areaFacets!} total={all.length} perPage={PER_PAGE} />}
 
-      <section class="grid grid-2">
+      <section class="grid">
         {posts.map((p, i) => p.kind === 'building' && (
           <BuildingCard
             lang={lang}
@@ -78,6 +73,7 @@ const title = first
             area={p.area}
             completedYear={p.facts.completedYear}
             heightM={p.facts.heightM}
+            floorsAbove={p.facts.floorsAbove}
             summary={p.summary}
             verified={p.verified}
             heroImage={p.heroImage}

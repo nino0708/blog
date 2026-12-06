@@ -1,4 +1,5 @@
 ---
+import Elevation from './Elevation.astro';
 import { useT, buildingTypeLabel, buildCardMeta, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -9,6 +10,7 @@ interface Props {
   area: string;
   completedYear?: number;
   heightM?: number;
+  floorsAbove?: number;
   summary?: string;
   verified: boolean;
   heroImage?: string;
@@ -18,7 +20,7 @@ interface Props {
   areaExtra?: boolean;
 }
 const {
-  lang, url, title, buildingType, area, completedYear, heightM, summary, verified, heroImage,
+  lang, url, title, buildingType, area, completedYear, heightM, floorsAbove, summary, verified, heroImage,
   areas, areaExtra = false,
 } = Astro.props;
 const t = useT(lang);
@@ -27,22 +29,17 @@ const meta = buildCardMeta(lang, { area, completedYear, heightM });
 ---
 <article
   class:list={['card', { 'area-extra': areaExtra }]}
-
   data-areas={areas?.join(' ')}
   data-name={title.toLowerCase()}
   data-year={completedYear ?? ''}
   data-height={heightM ?? ''}
 >
   <a href={url}>
-    {heroImage
-      ? <div class="thumb thumb-img"><img src={heroImage} alt="" loading="lazy" /></div>
-      : (
-        <div class="thumb thumb-fallback">
-          <span class="thumb-type">{typeLabel}</span>
-          <span class="thumb-area">{area}</span>
-          {heightM && <span class="thumb-height">{heightM}m</span>}
-        </div>
-      )}
+    <div class="thumb">
+      {heroImage
+        ? <img src={heroImage} alt="" loading="lazy" />
+        : <Elevation heightM={heightM} floors={floorsAbove} type={buildingType} label={typeLabel} sub={area} />}
+    </div>
     <div class="body">
       <div class="taglist">
         <span class={`badge ${buildingType}`}>{typeLabel}</span>

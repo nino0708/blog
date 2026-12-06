@@ -1,14 +1,18 @@
 ---
-// トップ。検索と「目的から探す」を最初に置き、カテゴリ・高さトップ5・エリア・新着へつなぐ入口ページ。
+// トップ。雑誌の表紙のように「何のサイトか・検索・いちばん新しい記事」を1画面目に置き、
+// 続けて新着、実データから描いた高さくらべ、カテゴリとエリアの索引、調べる道具へつなぐ。
 // アクセス解析(reports/analytics-*.md)で入口になっているのはトップと建物マップなので、
-// 1画面目で「検索する」「地図で近くを探す」ができることを優先している。
+// 1画面目で「検索する」「最新の記事を読む」ができることを優先している。
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
 import SearchBox from '../../components/SearchBox.astro';
-import { useT, langPaths, localizePath, type Lang } from '../../i18n/ui';
+import Elevation from '../../components/Elevation.astro';
+import HeightBars from '../../components/HeightBars.astro';
+import { useT, langPaths, localizePath, buildCardMeta, buildingTypeLabel, type Lang } from '../../i18n/ui';
 import { getAllPosts, getBuildingPosts } from '../../lib/content';
 import { getBuildingRows } from '../../lib/buildings';
 import { areaLabel, cityKey } from '../../lib/area';
+import { CATEGORIES } from '../../lib/category';
 import { LISTS } from '../../lib/lists';
 import { readItems, toolItems } from '../../lib/nav';
 import popular from '../../data/popular.json';
@@ -23,40 +27,38 @@ const L = (p: string) => localizePath(lang, p);
 const ja = lang === 'ja';
 
 const allPosts = await getAllPosts(lang);
-const latest = allPosts.slice(0, 8);
+const [feature, ...rest] = allPosts;
+const latest = rest.slice(0, 8);
 const rows = await getBuildingRows(lang);
 const buildingPosts = await getBuildingPosts(lang);
 const postBySlug = new Map(buildingPosts.map((p) => [p.slug, p]));
 
+// 日付は日本時間の YYYY.MM.DD
+const fmtDate = (d: Date) => new Date(d.getTime() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '.');
+
+// いちばん新しい記事(表紙の右側)
+const fIsBuilding = feature.kind === 'building';
+const fLabel = fIsBuilding ? buildingTypeLabel(lang, feature.facts.buildingType, true) : CATEGORIES[feature.kind].label[lang];
+const fMeta = fIsBuilding
+  ? buildCardMeta(lang, { area: feature.area ?? '', completedYear: feature.facts.completedYear, heightM: feature.facts.heightM })
+  : (feature.area ?? '');
+
 // よく見られている記事(src/data/popular.json)。この言語に無い記事は飛ばす。
 const popularPosts = popular.buildings.map((s) => postBySlug.get(s)).filter((p) => p !== undefined).slice(0, 5);
 
-// 目的から探す(道具)
-const toolIcons: Record<string, string> = {
-  near: 'M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21zm0-9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
-  database: 'M4 5h16M4 10h16M4 15h10M4 20h7',
-  rankings: 'M5 20V11M12 20V4M19 20v-6',
-  stamps: 'M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z',
-};
-// 新着の下の「一覧をすべて見る」リンク。先頭はビル・マンション、続けて橋・高速道路・交通網・観光。
-const feedLists = readItems(lang);
-const tools = toolItems(lang).map((i) => ({ ...i, icon: toolIcons[i.href.split('/').filter(Boolean).pop() ?? ''] }));
+// 高さくらべ: 記事のある建物(橋を除く)を高い順に24棟。rows は高さ順に並んでいる。
+const skyline = rows
+  .filter((r) => r.heightM && r.buildingType !== 'bridge' && postBySlug.has(r.slug))
+  .slice(0, 24)
+  .map((r) => ({ title: r.title, heightM: r.heightM!, href: postBySlug.get(r.slug)!.href }));
 
-// カテゴリ: 記事数と、いちばん新しい写真つき記事の写真
+// カテゴリ: 記事数つきの索引
 const cats = await Promise.all(
   readItems(lang).map(async (i) => {
     const key = i.href.split('/').filter(Boolean).pop() as keyof typeof LISTS;
-    const posts = await LISTS[key].posts(lang);
-    return { ...i, count: posts.length, image: posts.find((p) => p.heroImage)?.heroImage };
+    return { ...i, count: (await LISTS[key].posts(lang)).length };
   }),
 );
-
-// 高さトップ5(この言語の記事がある建物のみ)
-const tallest = rows
-  .filter((r) => r.heightM && postBySlug.has(r.slug))
-  .slice(0, 5)
-  .map((r) => ({ ...r, href: postBySlug.get(r.slug)!.href }));
-const maxHeight = tallest[0]?.heightM ?? 1;
 
 // エリア: 収録数の多い市区(図鑑を ?city= で絞り込んで開く)
 const cityCounts = new Map<string, { n: number; label: string }>();
@@ -66,110 +68,119 @@ for (const r of rows) {
   c.n++;
   cityCounts.set(r.city, c);
 }
-const cities = [...cityCounts].sort((a, b) => b[1].n - a[1].n).slice(0, 10);
+const cities = [...cityCounts].sort((a, b) => b[1].n - a[1].n).slice(0, 12);
 
-const buildingCount = rows.length;
-const articleCount = allPosts.length;
+const metaLine = t('home.meta')
+  .replace('%b', String(rows.length))
+  .replace('%a', String(allPosts.length))
+  .replace('%d', fmtDate(feature.publishedAt));
 const [titleA, titleB] = t('home.title2').split('\n');
 ---
 <BaseLayout title="Built Japan" lang={lang} altPath={localizePath(ja ? 'en' : 'ja', '/')}>
-  <section class="home-hero">
-    <div class="home-hero-inner">
+  <section class="masthead">
+    <div class="masthead-intro">
+      <p class="kicker">{t('home.kicker')}</p>
       <h1>{titleA}<br />{titleB}</h1>
-      <p class="home-hero-desc">{t('home.desc2')}</p>
+      <p class="masthead-lead">{t('home.desc2')}</p>
       <SearchBox lang={lang} id="hero-search" class="hero-search" />
+      <p class="masthead-meta">{metaLine}</p>
       {popularPosts.length > 0 && (
-        <div class="hero-popular">
+        <p class="masthead-popular">
           <span>{t('home.popular')}</span>
           {popularPosts.map((p) => <a href={p.href}>{p.title}</a>)}
-        </div>
+        </p>
       )}
-      <ul class="hero-stats">
-        <li><span class="stat-num">{buildingCount}</span><span>{t('home.stat.buildings')}</span></li>
-        <li><span class="stat-num">{articleCount}</span><span>{t('home.stat.articles')}</span></li>
-        <li><span class="stat-num">JP / EN</span><span>{t('home.stat.bilingual')}</span></li>
-      </ul>
     </div>
-    <p class="hero-credit">{t('home.hero.credit')}: <a href="https://commons.wikimedia.org/wiki/File:Tokyo,_Japan_is_seen_from_a_U.S._Nighthawk_helicopter_(54883848249).jpg" target="_blank" rel="noopener">The White House</a>{t('home.hero.credit.suffix')}</p>
+
+    <a class="feature" href={feature.href}>
+      <p class="kicker">{t('home.feature')} · {fmtDate(feature.publishedAt)}</p>
+      <div class="feature-media">
+        {feature.heroImage
+          ? <img src={feature.heroImage} alt="" loading="eager" fetchpriority="high" />
+          : <Elevation heightM={fIsBuilding ? feature.facts.heightM : undefined} floors={fIsBuilding ? feature.facts.floorsAbove : undefined} type={fIsBuilding ? feature.facts.buildingType : feature.kind} label={fLabel} sub={feature.area} large />}
+      </div>
+      <div class="feature-body">
+        <span class={`badge ${fIsBuilding ? feature.facts.buildingType : 'category'}`}>{fLabel}</span>
+        <h2 class="feature-title">{feature.title}</h2>
+        {fMeta && <span class="feature-meta">{fMeta}</span>}
+        {feature.summary && <p class="feature-sum">{feature.summary}</p>}
+      </div>
+    </a>
   </section>
 
-  <section class="home-section">
+  <section>
+    <div class="section-head">
+      <h2>{t('home.section.feed')}</h2>
+      <a class="more-link" href={L('/buildings/')}>{t('home.feed.more')}</a>
+    </div>
+    <div class="grid">
+      {latest.map((post) => <PostCard lang={lang} post={post} />)}
+    </div>
+    <nav class="feed-more" aria-label={t('home.feed.more.label')}>
+      {readItems(lang).slice(1).map((i) => <a href={i.href}>{t('home.feed.more.other').replace('%s', i.label)}</a>)}
+    </nav>
+  </section>
+
+  {skyline.length > 2 && (
+    <section>
+      <div class="section-head">
+        <h2>{t('home.sky.title')}</h2>
+        <a class="more-link" href={L('/rankings/')}>{t('nav.rankings')} →</a>
+        <p>{t('home.sky.desc')}</p>
+      </div>
+      <HeightBars items={skyline} label={t('home.sky.title')} caption={t('home.sky.caption')} />
+    </section>
+  )}
+
+  <div class="cols-2">
+    <section>
+      <div class="section-head">
+        <h2>{t('home.cats.title')}</h2>
+      </div>
+      <ul class="index-list">
+        {cats.map((c) => (
+          <li>
+            <a href={c.href}>
+              <span class="il-name">{c.label}</span>
+              <span class="il-desc">{c.desc}</span>
+              <span class="il-count">{t('home.cats.count').replace('%n', String(c.count))}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>{t('home.areas.title')}</h2>
+        <a class="more-link" href={L('/database/')}>{t('nav.database')} →</a>
+        <p>{t('home.areas.desc')}</p>
+      </div>
+      <ul class="index-list is-compact">
+        {cities.map(([city, c]) => (
+          <li>
+            <a href={`${L('/database/')}?city=${encodeURIComponent(city)}`}>
+              <span class="il-name">{c.label}</span>
+              <span class="il-count">{c.n}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+
+  <section>
     <div class="section-head">
       <h2>{t('home.tools.title')}</h2>
       <p>{t('home.tools.desc')}</p>
     </div>
-    <div class="tool-grid">
-      {tools.map((i, n) => (
-        <a class:list={['tool-tile', { 'is-primary': n === 0 }]} href={i.href}>
-          <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d={i.icon} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    <nav class="tools" aria-label={t('home.tools.title')}>
+      {toolItems(lang).map((i) => (
+        <a href={i.href}>
           <b>{i.label}</b>
           <span>{i.desc}</span>
         </a>
       ))}
-    </div>
-  </section>
-
-  <section class="home-section">
-    <div class="section-head">
-      <h2>{t('home.section.feed')}</h2>
-    </div>
-    <div class="grid grid-feed">
-      {latest.map((post, i) => <PostCard lang={lang} post={post} priority={i === 0} />)}
-    </div>
-    <nav class="feed-more" aria-label={t('home.feed.more.label')}>
-      {feedLists.map((i, n) => (
-        <a href={i.href}>{n === 0 ? t('home.feed.more') : t('home.feed.more.other').replace('%s', i.label)}</a>
-      ))}
     </nav>
   </section>
-
-  <section class="home-section">
-    <div class="section-head">
-      <h2>{t('home.cats.title')}</h2>
-    </div>
-    <div class="cat-grid">
-      {cats.map((c) => (
-        <a class="cat-tile" href={c.href}>
-          {c.image ? <img src={c.image} alt="" loading="lazy" /> : <span class="cat-tile-ph" aria-hidden="true"></span>}
-          <span class="cat-tile-body">
-            <b>{c.label}</b>
-            <span>{c.desc}</span>
-            <em>{t('home.cats.count').replace('%n', String(c.count))}</em>
-          </span>
-        </a>
-      ))}
-    </div>
-  </section>
-
-  <div class="home-split">
-    <section class="home-section">
-      <div class="section-head">
-        <h2>{t('home.tall.title')}</h2>
-        <p>{t('home.tall.desc')}</p>
-      </div>
-      <ol class="tall-list">
-        {tallest.map((r, i) => (
-          <li>
-            <span class="tall-rank">{i + 1}</span>
-            <a href={r.href}>{r.title}</a>
-            <span class="tall-bar" style={`--w:${Math.round((r.heightM! / maxHeight) * 100)}%`}><span></span></span>
-            <span class="tall-m">{r.heightM}m</span>
-          </li>
-        ))}
-      </ol>
-      <a class="more-link" href={L('/rankings/')}>{t('nav.rankings')} →</a>
-    </section>
-
-    <section class="home-section">
-      <div class="section-head">
-        <h2>{t('home.areas.title')}</h2>
-        <p>{t('home.areas.desc')}</p>
-      </div>
-      <div class="area-links">
-        {cities.map(([city, c]) => (
-          <a href={`${L('/database/')}?city=${encodeURIComponent(city)}`}>{c.label}<span>{c.n}</span></a>
-        ))}
-      </div>
-    </section>
-  </div>
 </BaseLayout>

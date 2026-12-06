@@ -1,6 +1,8 @@
 ---
-// カテゴリ横断の「新着」カード。建物カード(BuildingCard)と同じ .card の見た目のまま、
+// カテゴリ横断の「新着」の項目。建物の項目(BuildingCard)と同じ .card の見た目のまま、
 // バッジをカテゴリ名にできる・建物固有の数値(竣工年/高さ)が無くても成立する点だけが違う。
+// 写真が無いときは、建物なら高さから描いた立面図、それ以外は種別名の図版を出す。
+import Elevation from './Elevation.astro';
 import { useT, buildCardMeta, buildingTypeLabel, type Lang } from '../i18n/ui';
 import { CATEGORIES } from '../lib/category';
 import type { AnyPost } from '../lib/content';
@@ -29,15 +31,11 @@ const meta = isBuilding
 ---
 <article class="card">
   <a href={post.href}>
-    {post.heroImage
-      ? <div class="thumb thumb-img"><img src={post.heroImage} alt="" loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} /></div>
-      : (
-        <div class="thumb thumb-fallback">
-          <span class="thumb-type">{badge}</span>
-          {post.area && <span class="thumb-area">{post.area}</span>}
-          {heightM && <span class="thumb-height">{heightM}m</span>}
-        </div>
-      )}
+    <div class="thumb">
+      {post.heroImage
+        ? <img src={post.heroImage} alt="" loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} />
+        : <Elevation heightM={heightM} floors={isBuilding ? post.facts.floorsAbove : undefined} type={isBuilding ? post.facts.buildingType : post.kind} label={badge} sub={post.area} />}
+    </div>
     <div class="body">
       <div class="taglist">
         <span class={`badge ${badgeClass}`}>{badge}</span>

@@ -132,8 +132,13 @@ body {
 a { color: var(--brand); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 img { max-width: 100%; }
-h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; letter-spacing: 0.02em; line-height: 1.4; }
+h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; letter-spacing: 0.02em; line-height: 1.4; word-break: auto-phrase; text-wrap: balance; }
 :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+/* 明朝の見出しは仮名を詰める(palt)。字間が空きすぎて間延びしないように */
+h1, h2, h3, .card-title, .cat-card-title, .feature-title, .hl-title, .il-name, .tools b,
+.menu-panel a b, .drawer-groups a b, .ss-title, .search-hit-title, .post-pager b, .related-list a, .rank-name {
+  font-feature-settings: "palt" 1;
+}
 .container { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
 .num, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: 0; }
 .visually-hidden {
@@ -525,9 +530,10 @@ html.drawer-open { overflow: hidden; }
 .masthead .hero-search .search-icon { left: 14px; }
 .masthead-meta { margin: 14px 0 0; font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted); }
 .masthead-meta b { color: var(--text); font-weight: 500; }
-.masthead-popular { margin: 18px 0 0; font-size: 0.86rem; line-height: 1.9; }
-.masthead-popular span { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); margin-right: 8px; }
-.masthead-popular a { margin-right: 14px; white-space: nowrap; }
+.masthead-popular { margin: 18px 0 0; font-size: 0.86rem; line-height: 1.7; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
+.masthead-popular span { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); }
+.masthead-popular a { white-space: nowrap; }
+:lang(en) .masthead h1 { font-size: clamp(1.9rem, 3.6vw, 2.6rem); letter-spacing: 0.01em; }
 
 .feature { display: block; color: var(--text); text-decoration: none; }
 .feature:hover { text-decoration: none; }
@@ -586,8 +592,10 @@ html.drawer-open { overflow: hidden; }
 }
 
 /* ---- 一覧ページの先頭 ---- */
-.list-head { padding: 8px 0 4px; }
-.list-count { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); margin: 4px 0 0; }
+.list-head { padding: 6px 0 18px; border-bottom: 2px solid var(--rule); margin-bottom: 4px; }
+.list-head h1 { font-size: clamp(1.9rem, 4.4vw, 2.8rem); margin: 8px 0 8px; letter-spacing: 0.04em; }
+.list-lead { color: var(--text-muted); margin: 0; max-width: 44em; }
+.list-count { font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted); margin: 10px 0 0; }
 
 /* ---- カテゴリ一覧(高速道路・交通網・観光) ---- */
 .cat-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; border-bottom: 1px solid var(--line); margin: 24px 0 0; }
