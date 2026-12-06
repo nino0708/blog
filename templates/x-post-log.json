@@ -1163,5 +1163,30 @@
     "slug": "mark-is-minatomirai",
     "postedAt": "2026-12-05",
     "type": "quiz"
+  },
+  {
+    "slug": "branz-tower-umeda-north",
+    "postedAt": "2026-12-06",
+    "type": "intro"
+  },
+  {
+    "slug": "city-tower-grand-tennoji",
+    "postedAt": "2026-12-06",
+    "type": "intro"
+  },
+  {
+    "slug": "edion-peace-wing-hiroshima",
+    "postedAt": "2026-12-06",
+    "type": "intro"
+  },
+  {
+    "slug": "expo-city-osaka",
+    "postedAt": "2026-12-06",
+    "type": "intro"
+  },
+  {
+    "slug": "gifu-media-cosmos",
+    "postedAt": "2026-12-06",
+    "type": "quiz"
   }
 ]
