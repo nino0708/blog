@@ -211,8 +211,8 @@ def keep_largest(rgba: Image.Image) -> tuple[Image.Image, dict]:
     solid = a > 128
     h, w = solid.shape
     lab, n = ndimage.label(solid)
-    if n == 0:
-        return rgba, {"score": 0.0, "coverage": 0.0}
+    if n == 0:  # 何も残らなかった
+        return rgba, {"coverage": 0.0, "share": 0.0, "fill": 0.0, "height": 0.0, "aspect": 0.0, "edge": "", "score": 0.0}
     sizes = ndimage.sum(solid, lab, range(1, n + 1))
     big = int(np.argmax(sizes)) + 1
     keep = ndimage.binary_dilation(lab == big, iterations=3)
@@ -401,7 +401,7 @@ def candidate_sheet(meta: dict, title: str, dest: Path) -> None:
             bg.paste(c, ((bg.width - c.width) // 2, bg.height - c.height), c)
             s.paste(bg, (i * cw + 5, 30))
         mark = "★" if meta["best"] and t["key"] == meta["best"]["key"] else ""
-        d.text((i * cw + 6, ch - 24), f"{mark}{t['score']:.2f} fill{t['fill']} h{t['height']} {t['edge']}", font=font(13, False), fill=INK)
+        d.text((i * cw + 6, ch - 24), f"{mark}{t.get('score', 0):.2f} fill{t.get('fill', 0)} h{t.get('height', 0)} {t.get('edge', '')}", font=font(13, False), fill=INK)
         d.text((i * cw + 6, ch - 4), t["file"][:34], font=font(12, False), fill=MUTED)
     dest.parent.mkdir(parents=True, exist_ok=True)
     s.save(dest, quality=82)
