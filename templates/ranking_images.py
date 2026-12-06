@@ -12,7 +12,8 @@
 写真の候補:
   - 記事の heroImage(front matter、無ければ公開中の記事ページ)
   - Commons の検索(英語名・日本語名)。ファイル名に建物名が入っているものだけ。内観・眺望・工事中・夜景・空撮などは除く
-  - templates/rankings/photo-picks.json で建物ごとに写真を指定できる(人が見て決めたもの。"none" は写真なし)
+  - templates/rankings/photo-picks.json で建物ごとに写真を指定・探し直しの検索語を足せる(人が見て決めたもの)
+  - templates/rankings/redo.txt があれば、そこに書いた建物だけ切り抜き直す(ほかは reuse-run.txt の回の結果を使う)
   使ってはいけない写真(generator/data/hero-image-block.json の files)は使わない。
 
 切り抜きの点数(高いほど良い): 背景除去のあと最大のまとまりだけを残し、
@@ -163,21 +164,32 @@ def impurity(fname: str, e: dict) -> int:
     return len(f)
 
 
-def candidates(e: dict, picks: dict, blocked: set) -> list[str]:
-    """写真の候補(Commons のファイル名)。指定があればそれだけ。建物が主役らしいものから並べる。"""
-    if e["slug"] in picks:
-        pick = picks[e["slug"]]
-        return [] if pick == "none" else [pick.removeprefix("File:").replace(" ", "_")]
+def candidates(e: dict, picks: dict, blocked: set) -> tuple[list[str], int]:
+    """写真の候補(Commons のファイル名)と、試す枚数。
+
+    photo-picks.json の指定:
+      "ファイル名"   その写真だけを使う / "none" 写真なし
+      {"queries": [...], "exclude": "正規表現", "max": 12}
+                     検索語を足して探し直す(ファイル名に建物名が無くてもよい。exclude に当たるものは除く)
+    """
+    pick = picks.get(e["slug"])
+    if isinstance(pick, str):
+        return ([] if pick == "none" else [pick.removeprefix("File:").replace(" ", "_")]), 1
+    custom = pick if isinstance(pick, dict) else None
+    extra = re.compile(custom["exclude"], re.I) if custom and custom.get("exclude") else None
     names = []
     hero = e.get("heroImage") or (live_hero(e["slug"]) if e.get("hasArticle") else None)
-    if commons_file(hero) and not excluded(commons_file(hero), e):
+    if commons_file(hero) and not excluded(commons_file(hero), e) and not (extra and extra.search(commons_file(hero))):
         names.append(commons_file(hero))
     ja = re.sub(r"（.*?）|\(.*?\)", "", e["title_ja"]).strip()
-    for q in (f'intitle:"{e["title_en"]}"', f'intitle:"{ja}"', e["title_en"]):
+    queries = custom["queries"] if custom else [f'intitle:"{e["title_en"]}"', f'intitle:"{ja}"', e["title_en"]]
+    for q in queries:
         res = api({"action": "query", "list": "search", "srnamespace": "6", "srlimit": "50", "srsearch": q})
         for hit in res.get("query", {}).get("search", []):
             name = hit["title"].removeprefix("File:").replace(" ", "_")
-            if re.search(r"\.(jpe?g|png)$", name, re.I) and not excluded(name, e) and name_ok(name, e):
+            if not re.search(r"\.(jpe?g|png)$", name, re.I) or excluded(name, e) or (extra and extra.search(name)):
+                continue
+            if custom or name_ok(name, e):
                 names.append(name)
     out = []
     for n in names:
@@ -185,10 +197,11 @@ def candidates(e: dict, picks: dict, blocked: set) -> list[str]:
             out.append(n)
     hero_name = out[0] if out and commons_file(hero) == out[0] else None
     rest = sorted((n for n in out if n != hero_name), key=lambda n: impurity(n, e))
-    return ([hero_name] if hero_name else []) + rest[: MAX_CANDIDATES * 2]
+    limit = int(custom.get("max", 12)) if custom else MAX_CANDIDATES
+    return ([hero_name] if hero_name else []) + rest[: limit * 2], limit
 
 
-def file_infos(names: list[str]) -> list[dict]:
+def file_infos(names: list[str], limit: int = MAX_CANDIDATES) -> list[dict]:
     """ファイルの URL(幅1600まで)・大きさ・作者・ライセンス。縦長で大きいものを先に並べる。"""
     if not names:
         return []
@@ -211,7 +224,7 @@ def file_infos(names: list[str]) -> list[dict]:
     order = {n: i for i, n in enumerate(names)}
     # 候補リストの順(記事の写真 → 建物が主役らしい順)を保ち、小さすぎる写真は後ろへ
     infos.sort(key=lambda i: (min(i["w"], i["h"]) < 600, order.get(i["file"], 999)))
-    return infos[:MAX_CANDIDATES]
+    return infos[:limit]
 
 
 # ---------------------------------------------------------------- 切り抜き
@@ -265,7 +278,8 @@ def keep_largest(rgba: Image.Image) -> tuple[Image.Image, dict]:
 def cut_slug(e: dict, picks: dict, blocked: set) -> dict:
     """1棟ぶん: 候補を集めて切り抜き、いちばん点数の高いものを CACHE に残す。"""
     slug = e["slug"]
-    infos = file_infos(candidates(e, picks, blocked))
+    names, limit = candidates(e, picks, blocked)
+    infos = file_infos(names, limit)
     tried = []
     for info in infos:
         try:
@@ -280,7 +294,8 @@ def cut_slug(e: dict, picks: dict, blocked: set) -> dict:
         tried.append({**info, **m, "key": key})
         print(f"    {m['score']:.2f}  {info['file']}  {m}")
     tried.sort(key=lambda t: -t["score"])
-    best = tried[0] if tried and (tried[0]["score"] > 0 or slug in picks) else None
+    pinned = isinstance(picks.get(slug), str)  # 人が写真を指定したときは点数にかかわらず使う
+    best = tried[0] if tried and (tried[0]["score"] > 0 or pinned) else None
     meta = {"slug": slug, "best": best, "tried": tried}
     (CACHE / f"{slug}.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
     return meta
@@ -451,6 +466,10 @@ def cmd_cut(shard: str) -> int:
     blocked = blocked_files()
     CACHE.mkdir(parents=True, exist_ok=True)
     entries = unique_entries(load_rankings())
+    redo = Path(__file__).resolve().parent / "rankings" / "redo.txt"
+    if redo.exists():  # 前回の結果を使い回し、ここに書いた建物だけ切り抜き直す
+        only = {l.strip() for l in redo.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")}
+        entries = [e for e in entries if e["slug"] in only]
     mine = [e for k, e in enumerate(entries) if k % n == i]
     print(f"cut: {len(mine)} / {len(entries)} 棟 (shard {shard})")
     for e in mine:
