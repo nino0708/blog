@@ -1,0 +1,18 @@
+{
+ "_comment": "建物ごとの写真の指定(2026-12 に _candidates を目で見て決めた)。文字列=その写真を使う / \"none\"=写真なし(確かな写真が無い) / {queries, exclude, max}=検索語を足して探し直す",
+ "shinjuku-park-tower": "Shinjuku_Park_Tower.jpg",
+ "nagoya-jrg-central-towers": "Nagoya_JR_Central_Towers_dk4008.jpg",
+ "toranomon-hills-mori-tower": "Toranomon_Hills.JPG",
+ "azabudai-hills-residence-a": "none",
+ "the-parkhouse-nishishinjuku-tower60": "Yodobashi_230610_(cropped).jpg",
+ "the-tokyo-towers": "THE_TOKYO_TOWERS_JPN_0246.jpg",
+ "umeda-garden-residence": "梅田ガーデン.jpg",
+ "elsa-tower-55": "Kawaguchi_elsa_tower_001_cropped.jpg",
+ "city-tower-musashi-kosugi": "CityTower_MusashiKosugi_202203.jpg",
+ "century-park-tower": "Century-Park-Tower-2.jpg",
+ "tokyo-tower": "Tokyo_Tower_2024.jpg",
+ "nagoya-tv-tower": "Nagoya_TV_Tower_3.JPG",
+ "nihonbashi-nomura-mitsui-tower": "Tokyo_Midtown_Nihonbashi.jpg",
+ "toranomon-hills-business-tower": "虎ノ門ヒルズビジネスタワー.jpg",
+ "jp-tower-osaka": "JP_Tower_Osaka_20230316.jpg"
+}
