@@ -7,3 +7,7 @@ dist/
 __pycache__/
 *.pyc
 reports/people-check/
+
+# ランキング画像づくりの出力と作業用キャッシュ(templates/ranking_images.py)
+/out/
+/.cache/

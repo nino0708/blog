@@ -1,0 +1,60 @@
+name: ランキング画像づくり
+
+# X のランキング投稿に添付する画像(建物だけを切り抜いた1080×1350)を作る。
+# Wikimedia は Claude Code のセッションからは取得できないため GitHub Actions で動かす。
+# 画像はリポジトリに入れず Artifacts(ranking-images)に置く(14日で消える)。
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "作るランキングの id(カンマ区切り。空なら全部)"
+        required: false
+        default: ""
+  push:
+    branches: ["claude/x-rankings-*"]
+    paths:
+      - templates/ranking_images.py
+      - templates/rankings/**
+      - .github/workflows/ranking-images.yml
+
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: 日本語フォントを入れる
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
+      - name: 依存を入れる
+        run: pip install "rembg[cpu]" pillow numpy
+      - name: 背景除去モデルのキャッシュ
+        uses: actions/cache@v4
+        with:
+          path: ~/.u2net
+          key: rembg-models-birefnet-general
+      - name: 画像を作る (templates/ranking_images.py)
+        env:
+          ONLY: ${{ github.event.inputs.only }}
+        run: python3 templates/ranking_images.py
+      - name: 確認用シートと出来の一覧をアップロード
+        uses: actions/upload-artifact@v4
+        with:
+          name: ranking-sheets
+          path: |
+            out/_sheets/
+            out/report.md
+            out/*/credits.md
+          retention-days: 14
+      - name: 画像をアップロード
+        uses: actions/upload-artifact@v4
+        with:
+          name: ranking-images
+          path: out/
+          retention-days: 14
