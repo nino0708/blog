@@ -1,4 +1,10 @@
 ---
+// フォントは自前配信(Google Fonts は読まない)。見出しの明朝・数値の等幅・ロゴの Inter。
+// 日本語は unicode-range で分割されているので、ページで使う文字の分だけが読み込まれる。
+import '@fontsource/shippori-mincho/600.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource/inter/800.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -85,9 +91,9 @@ const websiteLd = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0e1015" media="(prefers-color-scheme: dark)" />
-    <!-- JS有効を示すクラスを描画前に付与(スクロール演出の初期非表示はJS有効時のみ＝no-JSでも内容は必ず表示) -->
+    <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121315" media="(prefers-color-scheme: dark)" />
+    <!-- JS有効を示すクラスを描画前に付与(JSが無いと動かない部品は html.js のときだけ出す) -->
     <script is:inline>document.documentElement.classList.add('js');</script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
@@ -129,13 +135,6 @@ const websiteLd = {
     <!-- スタンプラリー(自己申告制)の共有ストア。記録は端末のlocalStorageのみでサーバー送信なし -->
     <script src="/stamp.js?v=1" defer></script>
 
-    <!-- 見出し用のディスプレイフォント(端正な日本語ゴシック)と、ロゴの文字(アイコン画像に合わせた Inter)。本文はOS標準のまま。 -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Inter:wght@800&display=swap"
-    />
 
     <script type="application/ld+json" set:html={JSON.stringify(websiteLd)} />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
@@ -155,29 +154,5 @@ const websiteLd = {
     </main>
     <Footer lang={lang} />
 
-    <!-- スクロール演出: [data-reveal] が視界に入ったら .is-in を付けてフェードアップ(追加のみ・描画ロジック非干渉) -->
-    <script is:inline>
-      (function () {
-        var els = document.querySelectorAll('[data-reveal]');
-        if (!els.length) return;
-        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reduce || !('IntersectionObserver' in window)) {
-          els.forEach(function (el) { el.classList.add('is-in'); });
-          return;
-        }
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (e) {
-            if (!e.isIntersecting) return;
-            var el = e.target;
-            // 同じ親の中での順番に応じて軽くずらして“流れる”演出に(最大240ms)
-            var sibs = el.parentElement ? [].indexOf.call(el.parentElement.children, el) : 0;
-            el.style.transitionDelay = Math.min(sibs % 12, 6) * 40 + 'ms';
-            el.classList.add('is-in');
-            io.unobserve(el);
-          });
-        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-        els.forEach(function (el) { io.observe(el); });
-      })();
-    </script>
   </body>
 </html>

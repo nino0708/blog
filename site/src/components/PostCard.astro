@@ -27,7 +27,7 @@ const meta = isBuilding
     })
   : (post.area ?? '');
 ---
-<article class="card" data-reveal>
+<article class="card">
   <a href={post.href}>
     {post.heroImage
       ? <div class="thumb thumb-img"><img src={post.heroImage} alt="" loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} /></div>
