@@ -4667,6 +4667,51 @@
       "area": "大阪市北区",
       "angle": "2020年竣工・168m・50F・653戸・東急不動産ほか3社共同・旧東洋ホテル跡地",
       "status": "done"
+    },
+    {
+      "id": 521,
+      "category": "residence",
+      "title": "エルザタワー55",
+      "slug": "elza-tower-kawaguchi",
+      "area": "川口市",
+      "angle": "1998年竣工・約186m・55F・650戸・大京開発・竹中設計施工・竣工時日本一高い住宅用建物・CFT構造",
+      "status": "done"
+    },
+    {
+      "id": 522,
+      "category": "residence",
+      "title": "芝浦アイランドグローブタワー",
+      "slug": "shibaura-island-grove-tower",
+      "area": "港区",
+      "angle": "2006年竣工・169m・49F・833戸・三井不動産レジデンシャルら6社共同・鹿島建設設計施工・芝浦アイランド再開発",
+      "status": "done"
+    },
+    {
+      "id": 523,
+      "category": "office",
+      "title": "新宿エルタワー",
+      "slug": "shinjuku-l-tower",
+      "area": "新宿区",
+      "angle": "1989年竣工・121m・31F・清水建設施工・西新宿超高層街区",
+      "status": "done"
+    },
+    {
+      "id": 524,
+      "category": "office",
+      "title": "パークスタワー（なんばパークス）",
+      "slug": "namba-parks-tower",
+      "area": "大阪市浪速区",
+      "angle": "2003年竣工・149m・30F・日建設計・竹中施工・旧大阪球場跡地",
+      "status": "done"
+    },
+    {
+      "id": 525,
+      "category": "residence",
+      "title": "パークタワー東雲",
+      "slug": "park-tower-shinonome",
+      "area": "江東区",
+      "angle": "2014年竣工・43F・585戸・三井不動産レジデンシャル・清水建設・東雲キャナルコート",
+      "status": "done"
     }
   ]
 }
