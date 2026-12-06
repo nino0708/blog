@@ -5,23 +5,35 @@
 入力は templates/x_rankings.py が書き出した templates/rankings/latest.json。
 数値はその JSON の値(= サイトのデータ)だけを使う。
 
-写真の選び方:
-  1. 記事の front matter の heroImage
-  2. 無ければ公開中の記事ページ(本番ビルドで自動補完された写真)の heroImage
+2段階で動く(GitHub Actions では cut を8並列で動かし、最後に compose):
+  cut --shard i/n   建物ごとに写真の候補を最大5枚集め、それぞれ背景を消して点数を付け、いちばん良いものを残す
+  compose           残した切り抜きから投稿用の画像・確認シート・出典一覧を作る
+
+写真の候補:
+  - 記事の heroImage(front matter、無ければ公開中の記事ページ)
+  - Commons の検索(英語名・日本語名)。ファイル名に建物名が入っているものだけ。内観・眺望・工事中・夜景・空撮などは除く
+  - templates/rankings/photo-picks.json で建物ごとに写真を指定できる(人が見て決めたもの。"none" は写真なし)
   使ってはいけない写真(generator/data/hero-image-block.json の files)は使わない。
+
+切り抜きの点数(高いほど良い): 背景除去のあと最大のまとまりだけを残し、
+  写真の縦に対する高さ・外形をどれだけ埋めているか(クレーンや街灯は低い)・左右や上の端で切れていないか、で決める。
+
 写真の作者とライセンスは Commons の API から取り、画像の下端と credits.md に書く(CC BY / BY-SA の表示義務)。
 切り抜きは「変更」にあたるので、表示に「背景を除去」と明記する。
 
-出力(out/ 以下。リポジトリには入れず GitHub Actions の Artifacts に置く):
+出力(out/ 以下。リポジトリには入れない):
   out/<ランキングid>/<ja|en>/01.jpg …   添付する順に番号を振る(countdown は最下位→1位)
   out/<ランキングid>/credits.md          写真の出典一覧
   out/_sheets/<ランキングid>-<ja|en>.jpg 一覧で確認するための縮小シート
-  out/report.md                          切り抜きの出来(建物が写真に占める割合など)。目で確認する
+  out/_candidates/<slug>.jpg             候補ごとの切り抜きと点数(写真を指定し直すときに見る)
+  out/report.md                          建物ごとに選ばれた写真と点数
 
 Wikimedia に届かない環境(Claude Code のセッション)では動かないので、GitHub Actions の
 「ランキング画像づくり」(.github/workflows/ranking-images.yml)で動かす。
-依存: pillow, numpy, rembg(背景除去。既定モデル birefnet-general。環境変数 REMBG_MODEL で変更可)
+依存: pillow, numpy, scipy, rembg(背景除去。既定モデル birefnet-general。環境変数 REMBG_MODEL で変更可)
 """
+import argparse
+import hashlib
 import html
 import io
 import json
@@ -29,6 +41,7 @@ import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -38,13 +51,16 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 RANKINGS = Path(__file__).resolve().parent / "rankings" / "latest.json"
+PICKS = Path(__file__).resolve().parent / "rankings" / "photo-picks.json"
 OUT = Path(os.environ.get("OUT_DIR", ROOT / "out"))
 CACHE = Path(os.environ.get("CACHE_DIR", ROOT / ".cache" / "ranking-images"))
 SITE = "https://builtjapan.com"
+API = "https://commons.wikimedia.org/w/api.php"
 UA = "BuiltJapanRankingImages/1.0 (+https://builtjapan.com/)"
 FONT = os.environ.get("FONT", "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc")
 FONT_REG = os.environ.get("FONT_REGULAR", "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc")
 DELAY = float(os.environ.get("DELAY", "1.0"))
+MAX_CANDIDATES = int(os.environ.get("MAX_CANDIDATES", "5"))
 
 W, H = 1080, 1350
 BG = (242, 241, 237)
@@ -53,25 +69,42 @@ MUTED = (95, 99, 106)
 ACCENT = (217, 65, 43)
 LINE = (190, 186, 178)
 
+# ファイル名にこれらが入る写真は候補にしない(建物の外観の全体ではない)
+EXCLUDE = re.compile(
+    r"(?<![a-z])(?:interior|inside|lobby|entrance|atrium|observ\w*|deck|construction|map|logo|plan|floor|model|"
+    r"sign|aerial|panorama|skyline|night|shop|restaurant|garden|view)(?![a-z])|from[ _]the|"
+    r"夜景|内部|ロビー|工事|建設中|展望|から見た|からの|から撮影|眺め|俯瞰|空撮",
+    re.I,
+)
+# 英語名のうち建物を見分けるのに役立たない語
+GENERIC = {"the", "tower", "towers", "building", "bldg", "bldg.", "hills", "center", "centre", "city", "park",
+           "of", "and", "no.", "no", "1", "tokyo", "osaka", "japan", "main", "office"}
+
 
 # ---------------------------------------------------------------- 取得
 def get(url: str, timeout: int = 60) -> bytes:
-    for attempt in range(4):
+    for attempt in range(5):
         req = urllib.request.Request(url, headers={"User-Agent": UA})
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return r.read()
         except urllib.error.HTTPError as e:
-            if e.code in (429, 503) and attempt < 3:
-                time.sleep(10 * (attempt + 1))
+            if e.code in (429, 503) and attempt < 4:
+                time.sleep(15 * (attempt + 1))
                 continue
             raise
 
 
+def api(params: dict) -> dict:
+    data = json.loads(get(f"{API}?{urllib.parse.urlencode({'format': 'json', **params})}"))
+    time.sleep(DELAY)
+    return data
+
+
 def commons_file(url: str) -> str | None:
     """upload.wikimedia.org の URL からファイル名を取り出す(thumb でも原寸でも)。"""
-    m = re.search(r"/wikipedia/commons/(?:thumb/)?[0-9a-f]/[0-9a-f]{2}/([^/]+)", url)
-    return urllib.parse.unquote(m.group(1)) if m else None
+    m = re.search(r"/wikipedia/commons/(?:thumb/)?[0-9a-f]/[0-9a-f]{2}/([^/?]+)", url or "")
+    return urllib.parse.unquote(m.group(1)).replace(" ", "_") if m else None
 
 
 def live_hero(slug: str) -> str | None:
@@ -88,77 +121,147 @@ def strip_html(s: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s or ""))).strip()
 
 
-def commons_info(name: str) -> dict:
-    q = urllib.parse.urlencode({
-        "action": "query", "format": "json", "titles": f"File:{name}",
-        "prop": "imageinfo", "iiprop": "url|extmetadata", "iiurlwidth": "1600",
-    })
-    data = json.loads(get(f"https://commons.wikimedia.org/w/api.php?{q}"))
-    page = next(iter(data["query"]["pages"].values()))
-    ii = (page.get("imageinfo") or [{}])[0]
-    meta = ii.get("extmetadata", {})
-    return {
-        "file": name,
-        "url": ii.get("thumburl") or ii.get("url"),
-        "page": ii.get("descriptionurl") or f"https://commons.wikimedia.org/wiki/File:{urllib.parse.quote(name)}",
-        "artist": strip_html(meta.get("Artist", {}).get("value", "")) or "unknown",
-        "license": strip_html(meta.get("LicenseShortName", {}).get("value", "")) or "see source",
-    }
+def norm(s: str) -> str:
+    return re.sub(r"[\s_\-・･()（）.,'’]", "", s or "").lower()
+
+
+def name_ok(fname: str, e: dict) -> bool:
+    """ファイル名に、その建物の名前(日本語名、または英語名の見分けに効く語)が入っているか。"""
+    f = norm(fname)
+    ja = norm(re.sub(r"（.*?）|\(.*?\)", "", e["title_ja"]))
+    if ja and ja in f:
+        return True
+    words = [w for w in re.split(r"[\s()（）]+", e["title_en"].lower()) if w and w not in GENERIC]
+    need = words[:3]
+    return bool(need) and all(norm(w) in f for w in need)
 
 
 def blocked_files() -> set:
     p = ROOT / "generator" / "data" / "hero-image-block.json"
     try:
-        return {f for f in json.loads(p.read_text(encoding="utf-8")).get("files", [])}
+        return {f.replace(" ", "_") for f in json.loads(p.read_text(encoding="utf-8")).get("files", [])}
     except FileNotFoundError:
         return set()
 
 
-def photo_for(e: dict, blocked: set) -> dict | None:
-    url = e.get("heroImage") or (live_hero(e["slug"]) if e.get("hasArticle") else None)
-    name = commons_file(url) if url else None
-    if not name or name in blocked or name.replace("_", " ") in blocked:
-        return None
-    info = commons_info(name)
-    time.sleep(DELAY)
-    if not info.get("url"):
-        return None
-    cached = CACHE / f"{e['slug']}.src"
-    if not cached.exists():
-        CACHE.mkdir(parents=True, exist_ok=True)
-        cached.write_bytes(get(info["url"]))
-        time.sleep(DELAY)
-    info["bytes"] = cached.read_bytes()
-    return info
+def candidates(e: dict, picks: dict, blocked: set) -> list[str]:
+    """写真の候補(Commons のファイル名)。指定があればそれだけ。"""
+    if e["slug"] in picks:
+        pick = picks[e["slug"]]
+        return [] if pick == "none" else [pick.removeprefix("File:").replace(" ", "_")]
+    names = []
+    hero = e.get("heroImage") or (live_hero(e["slug"]) if e.get("hasArticle") else None)
+    if commons_file(hero) and not EXCLUDE.search(commons_file(hero)):
+        names.append(commons_file(hero))
+    for q in (e["title_en"], re.sub(r"（.*?）", "", e["title_ja"])):
+        res = api({"action": "query", "list": "search", "srnamespace": "6", "srlimit": "25", "srsearch": q})
+        for hit in res.get("query", {}).get("search", []):
+            name = hit["title"].removeprefix("File:").replace(" ", "_")
+            if re.search(r"\.(jpe?g|png)$", name, re.I) and not EXCLUDE.search(name) and name_ok(name, e):
+                names.append(name)
+    out = []
+    for n in names:
+        if n not in out and n not in blocked:
+            out.append(n)
+    return out[: MAX_CANDIDATES * 2]
+
+
+def file_infos(names: list[str]) -> list[dict]:
+    """ファイルの URL(幅1600まで)・大きさ・作者・ライセンス。縦長で大きいものを先に並べる。"""
+    if not names:
+        return []
+    res = api({"action": "query", "titles": "|".join(f"File:{n}" for n in names), "prop": "imageinfo",
+               "iiprop": "url|size|extmetadata", "iiurlwidth": "1600"})
+    infos = []
+    for page in res.get("query", {}).get("pages", {}).values():
+        ii = (page.get("imageinfo") or [{}])[0]
+        if not ii.get("url"):
+            continue
+        meta = ii.get("extmetadata", {})
+        infos.append({
+            "file": page["title"].removeprefix("File:").replace(" ", "_"),
+            "url": ii.get("thumburl") or ii["url"],
+            "page": ii.get("descriptionurl"),
+            "w": ii.get("width", 0), "h": ii.get("height", 0),
+            "artist": strip_html(meta.get("Artist", {}).get("value", "")) or "unknown",
+            "license": strip_html(meta.get("LicenseShortName", {}).get("value", "")) or "see source",
+        })
+    order = {n: i for i, n in enumerate(names)}
+    # 記事の写真(先頭)を優先しつつ、縦長・大きいものを前に
+    infos.sort(key=lambda i: (order.get(i["file"], 99) > 0, -(i["h"] >= i["w"]), -(i["w"] * i["h"])))
+    return infos[:MAX_CANDIDATES]
 
 
 # ---------------------------------------------------------------- 切り抜き
 _session = None
 
 
-def cutout(slug: str, data: bytes) -> tuple[Image.Image, dict]:
-    """背景を消して建物だけにし、写っている範囲で切り詰める。出来の目安(占有率)も返す。"""
+def remove_bg(img: Image.Image) -> Image.Image:
     global _session
-    out_path = CACHE / f"{slug}.cut.png"
-    if out_path.exists():
-        img = Image.open(out_path).convert("RGBA")
-    else:
-        from rembg import new_session, remove  # 重いので必要になってから読む
-        if _session is None:
-            _session = new_session(os.environ.get("REMBG_MODEL", "birefnet-general"))
-        src = Image.open(io.BytesIO(data)).convert("RGB")
-        img = remove(src, session=_session, post_process_mask=True).convert("RGBA")
-        img.save(out_path)
-    a = np.asarray(img)[:, :, 3]
+    from rembg import new_session, remove  # 重いので必要になってから読む
+    if _session is None:
+        _session = new_session(os.environ.get("REMBG_MODEL", "birefnet-general"))
+    return remove(img, session=_session, post_process_mask=True).convert("RGBA")
+
+
+def keep_largest(rgba: Image.Image) -> tuple[Image.Image, dict]:
+    """最大のまとまりだけを残して切り詰め、出来の指標を返す。"""
+    from scipy import ndimage
+    a = np.asarray(rgba)[:, :, 3].astype(np.float32)
     solid = a > 128
-    coverage = float(solid.mean())
-    ys, xs = np.nonzero(a > 24)
-    if len(xs) == 0:
-        return img, {"coverage": 0.0, "touches": ""}
+    h, w = solid.shape
+    lab, n = ndimage.label(solid)
+    if n == 0:
+        return rgba, {"score": 0.0, "coverage": 0.0}
+    sizes = ndimage.sum(solid, lab, range(1, n + 1))
+    big = int(np.argmax(sizes)) + 1
+    keep = ndimage.binary_dilation(lab == big, iterations=3)
+    arr = np.asarray(rgba).copy()
+    arr[:, :, 3] = (a * keep).astype(np.uint8)
+    ys, xs = np.nonzero(lab == big)
     x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
-    h, w = a.shape
-    touches = "".join(s for s, cond in (("L", x0 <= 2), ("R", x1 >= w - 2), ("T", y0 <= 2)) if cond)
-    return img.crop((x0, y0, x1, y1)), {"coverage": round(coverage, 3), "touches": touches}
+    x0, x1, y0, y1 = int(x0), int(x1), int(y0), int(y1)
+    area = float(sizes[big - 1])
+    m = {
+        "coverage": round(area / (h * w), 3),
+        "share": round(area / float(solid.sum()), 3),          # 最大のまとまりが全体に占める割合
+        "fill": round(area / ((x1 - x0) * (y1 - y0)), 3),     # 外形をどれだけ埋めているか(クレーン・街灯は低い)
+        "height": round((y1 - y0) / h, 3),                    # 写真の縦に対する高さ
+        "aspect": round((y1 - y0) / max(1, x1 - x0), 2),
+        "edge": "".join(s for s, c in (("L", x0 <= w * 0.01), ("R", x1 >= w * 0.99), ("T", y0 <= h * 0.01)) if c),
+    }
+    s = 0.0
+    if m["coverage"] >= 0.03 and m["fill"] >= 0.35:
+        s = min(1.0, m["height"] / 0.6) * m["share"] * m["fill"] ** 0.5 * min(1.0, m["aspect"] / 1.2)
+        s *= 0.5 if ("L" in m["edge"] or "R" in m["edge"]) else 1.0
+        s *= 0.4 if "T" in m["edge"] else 1.0
+        s *= 0.7 if m["coverage"] > 0.6 else 1.0
+    m["score"] = round(float(s), 3)
+    return Image.fromarray(arr, "RGBA").crop((x0, y0, x1, y1)), m
+
+
+def cut_slug(e: dict, picks: dict, blocked: set) -> dict:
+    """1棟ぶん: 候補を集めて切り抜き、いちばん点数の高いものを CACHE に残す。"""
+    slug = e["slug"]
+    infos = file_infos(candidates(e, picks, blocked))
+    tried = []
+    for info in infos:
+        try:
+            src = Image.open(io.BytesIO(get(info["url"]))).convert("RGB")
+            time.sleep(DELAY)
+            cut, m = keep_largest(remove_bg(src))
+        except Exception as ex:  # 1枚の失敗で止めない
+            print(f"    ! {info['file']}: {type(ex).__name__}: {ex}")
+            continue
+        key = hashlib.md5(info["file"].encode()).hexdigest()[:10]
+        cut.save(CACHE / f"{slug}.{key}.png")
+        tried.append({**info, **m, "key": key})
+        print(f"    {m['score']:.2f}  {info['file']}  {m}")
+    tried.sort(key=lambda t: -t["score"])
+    best = tried[0] if tried and (tried[0]["score"] > 0 or slug in picks) else None
+    meta = {"slug": slug, "best": best, "tried": tried}
+    (CACHE / f"{slug}.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
+    return meta
 
 
 # ---------------------------------------------------------------- 描画
@@ -282,60 +385,113 @@ def sheet(paths: list[Path], dest: Path) -> None:
     s.save(dest, quality=85)
 
 
-# ---------------------------------------------------------------- 本体
-def main() -> int:
+def candidate_sheet(meta: dict, title: str, dest: Path) -> None:
+    """候補ごとの切り抜きを並べた確認用の1枚(点数とファイル名つき)。"""
+    tried = meta["tried"]
+    cw, ch = 260, 360
+    s = Image.new("RGB", (max(1, len(tried)) * cw, ch + 40), (255, 255, 255))
+    d = ImageDraw.Draw(s)
+    d.text((6, 4), f"{title} ({meta['slug']})", font=font(16), fill=INK)
+    for i, t in enumerate(tried):
+        p = CACHE / f"{meta['slug']}.{t['key']}.png"
+        if p.exists():
+            c = Image.open(p)
+            c.thumbnail((cw - 10, ch - 60))
+            bg = Image.new("RGB", (cw - 10, ch - 60), (225, 225, 225))
+            bg.paste(c, ((bg.width - c.width) // 2, bg.height - c.height), c)
+            s.paste(bg, (i * cw + 5, 30))
+        mark = "★" if meta["best"] and t["key"] == meta["best"]["key"] else ""
+        d.text((i * cw + 6, ch - 24), f"{mark}{t['score']:.2f} fill{t['fill']} h{t['height']} {t['edge']}", font=font(13, False), fill=INK)
+        d.text((i * cw + 6, ch - 4), t["file"][:34], font=font(12, False), fill=MUTED)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    s.save(dest, quality=82)
+
+
+def load_rankings() -> list:
     rankings = json.loads(RANKINGS.read_text(encoding="utf-8"))
     only = set(filter(None, os.environ.get("ONLY", "").split(",")))
-    blocked = blocked_files()
-    photos, cuts, report = {}, {}, []
+    return [rk for rk in rankings if not only or rk["id"] in only]
 
+
+def unique_entries(rankings: list) -> list:
+    seen, out = set(), []
     for rk in rankings:
-        if only and rk["id"] not in only:
-            continue
         for e in rk["entries"]:
-            slug = e["slug"]
-            if slug in photos:
-                continue
-            try:
-                photos[slug] = photo_for(e, blocked)
-            except Exception as ex:  # 1棟の失敗で全体を止めない
-                print(f"  ! {slug}: 写真を取れない {type(ex).__name__}: {ex}")
-                photos[slug] = None
-            if photos[slug]:
-                cuts[slug], q = cutout(slug, photos[slug]["bytes"])
-                report.append((slug, e["title_ja"], q["coverage"], q["touches"], photos[slug]["file"]))
-                print(f"  {slug}: 占有率 {q['coverage']:.2f} {q['touches']}")
-            else:
-                cuts[slug] = None
-                report.append((slug, e["title_ja"], None, "", "(写真なし)"))
-                print(f"  {slug}: 写真なし")
+            if e["slug"] not in seen:
+                seen.add(e["slug"])
+                out.append(e)
+    return out
+
+
+def cmd_cut(shard: str) -> int:
+    i, n = (int(x) for x in shard.split("/"))
+    picks = json.loads(PICKS.read_text(encoding="utf-8")) if PICKS.exists() else {}
+    blocked = blocked_files()
+    CACHE.mkdir(parents=True, exist_ok=True)
+    entries = unique_entries(load_rankings())
+    mine = [e for k, e in enumerate(entries) if k % n == i]
+    print(f"cut: {len(mine)} / {len(entries)} 棟 (shard {shard})")
+    for e in mine:
+        print(f"  {e['slug']}")
+        try:
+            cut_slug(e, picks, blocked)
+        except Exception as ex:  # 1棟の失敗で全体を止めない
+            print(f"  ! {e['slug']}: {type(ex).__name__}: {ex}")
+            (CACHE / f"{e['slug']}.json").write_text(json.dumps({"slug": e["slug"], "best": None, "tried": []}), encoding="utf-8")
+    return 0
+
+
+def cmd_compose() -> int:
+    rankings = load_rankings()
+    metas = {}
+    for e in unique_entries(rankings):
+        p = CACHE / f"{e['slug']}.json"
+        metas[e["slug"]] = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {"slug": e["slug"], "best": None, "tried": []}
+        candidate_sheet(metas[e["slug"]], e["title_ja"], OUT / "_candidates" / f"{e['slug']}.jpg")
+
+    def cut_of(slug):
+        b = metas[slug]["best"]
+        p = CACHE / f"{slug}.{b['key']}.png" if b else None
+        return Image.open(p).convert("RGBA") if p and p.exists() else None
 
     for rk in rankings:
-        if only and rk["id"] not in only:
-            continue
         entries = list(reversed(rk["entries"])) if rk["order"] == "countdown" else rk["entries"]
         for lang in ("ja", "en"):
             out_dir = OUT / rk["id"] / lang
             out_dir.mkdir(parents=True, exist_ok=True)
             paths = []
-            for i, e in enumerate(entries, 1):
-                p = out_dir / f"{i:02d}.jpg"
-                compose(rk, e, lang, cuts.get(e["slug"]), photos.get(e["slug"])).save(p, quality=90)
+            for k, e in enumerate(entries, 1):
+                p = out_dir / f"{k:02d}.jpg"
+                compose(rk, e, lang, cut_of(e["slug"]), metas[e["slug"]]["best"]).save(p, quality=90)
                 paths.append(p)
             sheet(paths, OUT / "_sheets" / f"{rk['id']}-{lang}.jpg")
         lines = [f"# {rk['title_ja']} 写真の出典", "", "| 画像 | 建物 | 作者 | ライセンス | 出典 |", "|---|---|---|---|---|"]
-        for i, e in enumerate(entries, 1):
-            c = photos.get(e["slug"])
-            lines.append(f"| {i:02d} | {e['title_ja']} | {c['artist'] if c else '-'} | {c['license'] if c else '-'} | {c['page'] if c else '写真なし'} |")
+        for k, e in enumerate(entries, 1):
+            c = metas[e["slug"]]["best"]
+            lines.append(f"| {k:02d} | {e['title_ja']} | {c['artist'] if c else '-'} | {c['license'] if c else '-'} | {c['page'] if c else '写真なし'} |")
         (OUT / rk["id"] / "credits.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    rep = ["# 切り抜きの出来", "", "占有率 = 切り抜いた建物が元写真に占める割合。極端に小さい(<0.05)・大きい(>0.7)、",
-           "または端(L/R/T)に接しているものは、ほかの建物や地面まで残っている可能性があるので目で確認する。", "",
-           "| slug | 建物 | 占有率 | 端 | 元写真 |", "|---|---|---|---|---|"]
-    rep += [f"| {s} | {t} | {'-' if c is None else c} | {tch} | {f} |" for s, t, c, tch, f in report]
+    rep = ["# 選ばれた写真と切り抜きの点数", "",
+           "点数 0 は「使える切り抜きが無い」。候補ごとの切り抜きは _candidates/<slug>.jpg で見られる。",
+           "写真を指定し直すときは templates/rankings/photo-picks.json に {\"slug\": \"ファイル名\"} を書く。", "",
+           "| slug | 建物 | 点数 | 候補数 | 選ばれた写真 |", "|---|---|---|---|---|"]
+    for e in unique_entries(rankings):
+        m = metas[e["slug"]]
+        b = m["best"]
+        rep.append(f"| {e['slug']} | {e['title_ja']} | {b['score'] if b else 0} | {len(m['tried'])} | {b['file'] if b else '(なし)'} |")
     (OUT / "report.md").write_text("\n".join(rep) + "\n", encoding="utf-8")
     print(f"完了: {OUT}")
     return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    c = sub.add_parser("cut", help="写真の候補を集めて切り抜く")
+    c.add_argument("--shard", default="0/1", help="i/n: 建物を n 個に分けた i 番目だけを処理する")
+    sub.add_parser("compose", help="切り抜きから投稿用の画像を作る")
+    args = ap.parse_args()
+    return cmd_cut(args.shard) if args.cmd == "cut" else cmd_compose()
 
 
 if __name__ == "__main__":

@@ -2,7 +2,9 @@ name: ランキング画像づくり
 
 # X のランキング投稿に添付する画像(建物だけを切り抜いた1080×1350)を作る。
 # Wikimedia は Claude Code のセッションからは取得できないため GitHub Actions で動かす。
-# 画像はリポジトリに入れず Artifacts(ranking-images)に置く(14日で消える)。
+# 1. cut: 建物を8つに分けて並列に、写真の候補を集めて切り抜く(背景除去が重いので分ける)
+# 2. compose: 切り抜きを集めて投稿用の画像を作る
+# 画像はリポジトリ(main)に入れず、Artifacts と出力専用ブランチ claude/rankimg-out-<run> に置く。
 on:
   workflow_dispatch:
     inputs:
@@ -17,10 +19,43 @@ on:
       - templates/rankings/**
       - .github/workflows/ranking-images.yml
 
+env:
+  ONLY: ${{ github.event.inputs.only }}
+
 jobs:
-  images:
+  cut:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: 依存を入れる
+        run: pip install "rembg[cpu]" pillow numpy scipy
+      - name: 背景除去モデルのキャッシュ
+        uses: actions/cache@v4
+        with:
+          path: ~/.u2net
+          key: rembg-models-birefnet-general
+      - name: 写真の候補を集めて切り抜く
+        run: python3 templates/ranking_images.py cut --shard ${{ matrix.shard }}/8
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cut-${{ matrix.shard }}
+          path: .cache/ranking-images/
+          retention-days: 3
+
+  compose:
+    needs: cut
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: write
     steps:
@@ -33,32 +68,14 @@ jobs:
       - name: 日本語フォントを入れる
         run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
       - name: 依存を入れる
-        run: pip install "rembg[cpu]" pillow numpy
-      - name: 背景除去モデルのキャッシュ
-        uses: actions/cache@v4
+        run: pip install pillow numpy
+      - uses: actions/download-artifact@v4
         with:
-          path: ~/.u2net
-          key: rembg-models-birefnet-general
-      # 取ってきた写真と切り抜きを使い回す(作り直しのたびに Wikimedia を叩かないように)
-      - name: 写真と切り抜きのキャッシュ
-        uses: actions/cache@v4
-        with:
-          path: .cache/ranking-images
-          key: ranking-photos-${{ hashFiles('templates/rankings/latest.json') }}
-          restore-keys: ranking-photos-
-      - name: 画像を作る (templates/ranking_images.py)
-        env:
-          ONLY: ${{ github.event.inputs.only }}
-        run: python3 templates/ranking_images.py
-      - name: 確認用シートと出来の一覧をアップロード
-        uses: actions/upload-artifact@v4
-        with:
-          name: ranking-sheets
-          path: |
-            out/_sheets/
-            out/report.md
-            out/*/credits.md
-          retention-days: 14
+          pattern: cut-*
+          path: .cache/ranking-images/
+          merge-multiple: true
+      - name: 画像を作る
+        run: python3 templates/ranking_images.py compose
       - name: 画像をアップロード
         uses: actions/upload-artifact@v4
         with:
