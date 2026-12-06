@@ -329,7 +329,8 @@ const cities = [...cityCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].loca
   }
   .db-sort select:focus { outline: none; border-color: var(--rule); }
 
-  /* 表 */
+  /* 表。タブレット幅で列が収まらないときは表の中だけ横にスクロールする(ページ全体ははみ出さない) */
+  .db-table-wrap { overflow-x: auto; }
   .db-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; border-bottom: 1px solid var(--line); }
   .db-table thead th {
     text-align: left; padding: 12px 14px 6px 0;
