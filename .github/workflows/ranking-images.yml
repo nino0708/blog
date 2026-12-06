@@ -79,6 +79,8 @@ jobs:
           fi
       - uses: actions/download-artifact@v4
         if: steps.reuse.outputs.run != ''
+        # 使い回す回の Artifacts は数日で消える。消えていたら作り直した分だけで続ける
+        continue-on-error: true
         with:
           pattern: cut-*
           path: .cache/ranking-images/
