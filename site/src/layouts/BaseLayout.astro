@@ -1,10 +1,5 @@
 ---
-// フォントは自前配信(Google Fonts は読まない)。見出しの明朝・数値の等幅・ロゴの Inter。
-// 日本語は unicode-range で分割されているので、ページで使う文字の分だけが読み込まれる。
-import '@fontsource/shippori-mincho/600.css';
-import '@fontsource/ibm-plex-mono/400.css';
-import '@fontsource/ibm-plex-mono/500.css';
-import '@fontsource/inter/800.css';
+// 書体は Arial(端末に入っているもの)だけを使うので、Webフォントは読み込まない。
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';

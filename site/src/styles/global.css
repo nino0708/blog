@@ -1,7 +1,7 @@
 /* =========================================================================
    Built Japan — 紙面のデザイン
    建築雑誌・建物資料集のような紙面を目指す。
-   - 見出しは明朝(Shippori Mincho)、本文はOSのゴシック、数値は等幅(IBM Plex Mono)
+   - 書体は Arial(日本語は端末の標準ゴシック)。数値は桁をそろえる(tabular-nums)
    - 面を箱で囲わず、罫線(1px の細線と 2px の太線)で区切る。角丸・影・浮き上がり演出は使わない
    - 色は紙の白・墨・朱・藍。朱はロゴと「ここが大事」の印だけに使う
    色や線は必ず下のトークンから使う(ダークモードはトークンの差し替えだけで成立させる)。
@@ -62,10 +62,12 @@
   --shadow-pop: 0 10px 28px rgba(0, 0, 0, 0.12); /* 浮いて出る部品(候補・メニュー)だけ */
 
   /* 書体 */
-  --font-serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
-  --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --font-display: var(--font-serif);
+  /* 書体はすべて Arial(日本語は端末の標準ゴシック)。Webフォントは読み込まない。
+     --font-serif / --font-mono は見出し・数値用の名前として残しているが、中身は同じ Arial。 */
+  --font-sans: Arial, "Helvetica Neue", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", YuGothic, Meiryo, sans-serif;
+  --font-serif: var(--font-sans);
+  --font-mono: var(--font-sans);
+  --font-display: var(--font-sans);
 
   /* 寸法 */
   --maxw: 1200px;
@@ -132,7 +134,7 @@ body {
 a { color: var(--brand); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 img { max-width: 100%; }
-h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; letter-spacing: 0.02em; line-height: 1.4; word-break: auto-phrase; overflow-wrap: anywhere; text-wrap: balance; }
+h1, h2, h3 { font-family: var(--font-serif); font-weight: 700; letter-spacing: 0.02em; line-height: 1.4; word-break: auto-phrase; overflow-wrap: anywhere; text-wrap: balance; }
 :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .container { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
 .num, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: 0; }
@@ -146,7 +148,7 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; letter-spacing: 0
 }
 .skip-link:focus { top: 12px; text-decoration: none; }
 
-/* 小さな見出しラベル(「新着」「建物」など)。等幅で字間を空ける */
+/* 小さな見出しラベル(「新着」「建物」など)。字間を空けた小さな文字 */
 .kicker {
   display: inline-flex; align-items: center; gap: 8px;
   font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500;
@@ -187,8 +189,7 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; letter-spacing: 0
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); flex: none; font-size: 1.12rem; }
 .brand:hover { text-decoration: none; }
 .brand-mark { flex: none; display: block; border-radius: 22%; }
-/* ロゴの文字はアイコン画像の「Built Japan」に合わせた太いグロテスク体 */
-.brand-text { white-space: nowrap; font-family: "Inter", "Helvetica Neue", Arial, sans-serif; font-weight: 800; letter-spacing: -0.015em; }
+.brand-text { white-space: nowrap; font-family: var(--font-sans); font-weight: 700; letter-spacing: -0.01em; }
 .brand-text span { color: var(--accent-text); }
 
 .nav-desktop { display: flex; align-items: stretch; gap: 4px; margin-left: 8px; align-self: stretch; }
