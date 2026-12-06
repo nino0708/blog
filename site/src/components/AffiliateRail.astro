@@ -2,9 +2,9 @@
 // 記事ページの左右余白に追従表示する楽天アフィリカード（PC広画面のみ）。
 // 既存の記事内 AffiliateLinks とは別プレゼンで、露出（回遊）を増やすための追加要素。
 // 左=楽天ブックス（関連書籍/写真集）、右=楽天トラベル（東京のホテル）。
-// - 画面幅が十分に広い時（>=1440px）だけ表示。それ未満（タブレット/スマホ）は非表示で
+// - 本文(--maxw)の外の余白に収まる広い画面（>=1640px）だけ表示。それ未満は非表示で
 //   既存レイアウトに一切干渉しない（DOM/クラスの契約は変えず、追加のみ）。
-// - 半透明の白カード＋薄影でサイトのクリーン＋透明感を維持。
+// - 紙面に合わせ、箱・影・角丸は使わず上の太線で区切る。
 // - ×で閉じられる（同一セッション中は再表示しない）。
 import { rakutenBooksSearch, rakutenTravelArea, rakutenTravelLabel } from '../config/affiliate';
 import type { Lang } from '../i18n/ui';
@@ -57,83 +57,66 @@ const cards = [
 </aside>
 
 <style>
-  /* 既定は非表示。広いPCでだけ余白に出す（レイアウト非干渉のため display 切替のみ）。 */
+  /* 既定は非表示。本文の外の余白に収まる広い画面でだけ出す（レイアウト非干渉のため display 切替のみ）。
+     本文の幅は --maxw(1200px)。カード190px＋間16pxが左右の余白に入る幅から表示する。 */
   .aff-rail { display: none; }
 
-  @media (min-width: 1440px) {
+  @media (min-width: 1640px) {
     /* JS有効時のみ表示（[hidden] を JS が外す）。no-JSでも記事本文には影響しない。 */
     :global(.js) .aff-rail:not([hidden]) { display: block; }
 
+    /* 箱にせず、資料欄と同じく上の太線と下の細線で区切る */
     .aff-rail-card {
       position: fixed;
       top: 50%;
       transform: translateY(-50%);
       width: 190px;
       z-index: 5;
-      padding: 16px 16px 14px;
-      border-radius: 16px;
-      background: var(--surface-glass);
-      backdrop-filter: saturate(1.4) blur(12px);
-      -webkit-backdrop-filter: saturate(1.4) blur(12px);
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow-lg);
-      /* 初期フェードイン */
-      opacity: 0;
-      animation: affRailIn 0.5s ease 0.4s forwards;
+      padding: 10px 0 12px;
+      background: var(--bg);
+      border-top: 2px solid var(--rule);
+      border-bottom: 1px solid var(--line);
     }
-    /* 上端のゴールド稜線（サイトの高級感アクセントに合わせる） */
-    .aff-rail-card::before {
-      content: ""; position: absolute; top: 0; left: 16px; right: 16px; height: 2px;
-      background: var(--accent-grad); border-radius: 2px; opacity: 0.85;
-    }
-    /* コンテナ(=--maxw)の外側、左右余白の中央寄りに配置。
-       左カードの右端 = 画面中央 - maxw/2 - gap。右カードは左右反転。 */
-    .aff-rail-left  { right: calc(50vw + 490px + 24px); }
-    .aff-rail-right { left:  calc(50vw + 490px + 24px); }
+    /* コンテナ(--maxw)の外側に置く。左カードの右端 = 画面中央 - maxw/2 - 16px。右カードは左右反転。 */
+    .aff-rail-left  { right: calc(50% + var(--maxw) / 2 + 16px); }
+    .aff-rail-right { left:  calc(50% + var(--maxw) / 2 + 16px); }
 
     .aff-rail-close {
-      position: absolute; top: 8px; right: 8px;
+      position: absolute; top: 6px; right: 0;
       width: 22px; height: 22px; padding: 0; line-height: 1;
-      border: none; border-radius: 999px; cursor: pointer;
+      border: 0; border-radius: 0; cursor: pointer;
       background: transparent; color: var(--text-muted); font-size: 1.05rem;
-      transition: background 0.15s ease, color 0.15s ease;
     }
     .aff-rail-close:hover { background: var(--hover-bg-strong); color: var(--text); }
 
     .aff-rail-pr {
-      display: inline-block; font-size: 0.6rem; font-weight: 700; color: var(--surface);
-      background: var(--text-muted); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;
+      display: inline-block; padding: 0 5px;
+      font-family: var(--font-mono); font-size: 0.62rem; font-weight: 500; letter-spacing: 0.06em; line-height: 1.6;
+      color: var(--text-muted); border: 1px solid var(--line-strong);
     }
     .aff-rail-eyebrow {
-      margin: 10px 0 2px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.02em;
-      color: var(--brand);
+      margin: 10px 0 2px;
+      font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--text-muted);
     }
     .aff-rail-title {
-      margin: 0 0 12px; font-family: var(--font-display);
-      font-size: 0.92rem; font-weight: 700; line-height: 1.45; color: var(--text);
+      margin: 0 0 12px; font-family: var(--font-serif);
+      font-size: 0.98rem; font-weight: 600; line-height: 1.5; color: var(--text);
+      text-wrap: balance;
     }
     .aff-rail-cta {
       display: block; text-align: center;
-      padding: 9px 10px; border-radius: 999px;
-      background: var(--brand); color: var(--on-brand); font-size: 0.8rem; font-weight: 700;
-      text-decoration: none; transition: transform 0.15s ease, box-shadow 0.15s ease;
+      padding: 7px 10px; border: 1px solid var(--rule);
+      color: var(--text); font-size: 0.8rem; font-weight: 700; line-height: 1.5;
+      text-decoration: none;
     }
-    .aff-rail-cta:hover {
-      text-decoration: none; transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(31, 95, 174, 0.35);
-    }
+    .aff-rail-cta:hover { text-decoration: none; background: var(--hover-bg-strong); }
     .aff-rail-note {
       display: block; margin-top: 8px; text-align: center;
-      font-size: 0.68rem; color: var(--text-muted);
+      font-family: var(--font-mono); font-size: 0.66rem; color: var(--text-muted);
     }
   }
 
-  @keyframes affRailIn {
-    to { opacity: 1; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .aff-rail-card { animation: none; opacity: 1; }
-  }
   @media print {
     .aff-rail { display: none !important; }
   }

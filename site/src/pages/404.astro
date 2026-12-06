@@ -3,7 +3,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout title="ページが見つかりません" noindex={true}>
   <section class="hero">
-    <h1>404 — ページが見つかりません</h1>
+    <p class="kicker">404</p>
+    <h1>ページが見つかりません</h1>
     <p>お探しの建物の記事は見つかりませんでした。<a href="/">ホームへ戻る</a></p>
   </section>
 </BaseLayout>
+
+<style>
+  .hero { border-bottom: 1px solid var(--line); padding-bottom: 28px; }
+  .kicker { margin: 0 0 10px; }
+</style>

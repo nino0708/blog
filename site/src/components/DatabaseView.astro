@@ -62,12 +62,12 @@ const cities = [...cityCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].loca
       aria-label={t('db.search.placeholder')}
     />
     <div class="db-filters" role="group" aria-label={t('db.filter.label')}>
-      <button class="db-chip is-active" data-type="all">{t('db.filter.all')}</button>
-      <button class="db-chip" data-type="office">{typeLabel('office', true)}</button>
-      <button class="db-chip" data-type="residence">{typeLabel('residence', true)}</button>
-      <button class="db-chip" data-type="tower">{typeLabel('tower', true)}</button>
-      <button class="db-chip" data-type="bridge">{typeLabel('bridge', true)}</button>
-      <button class="db-chip db-chip-visited" id="db-visited" aria-pressed="false">{t('stamp.filter.visited')}</button>
+      <button class="chip db-chip is-active" data-type="all">{t('db.filter.all')}</button>
+      <button class="chip db-chip" data-type="office">{typeLabel('office', true)}</button>
+      <button class="chip db-chip" data-type="residence">{typeLabel('residence', true)}</button>
+      <button class="chip db-chip" data-type="tower">{typeLabel('tower', true)}</button>
+      <button class="chip db-chip" data-type="bridge">{typeLabel('bridge', true)}</button>
+      <button class="chip db-chip db-chip-visited" id="db-visited" aria-pressed="false">{t('stamp.filter.visited')}</button>
     </div>
     <label class="db-sort">
       <span>{t('db.col.city')}</span>
@@ -285,125 +285,130 @@ const cities = [...cityCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].loca
 </script>
 
 <style>
-  .db { margin: 28px 0 48px; }
-  .db-head h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); margin: 8px 0 8px; }
-  .db-head .lead { color: var(--text-muted); margin: 0 0 6px; max-width: 70ch; }
-  .db-count { color: var(--brand); font-weight: 700; font-size: 0.92rem; margin: 6px 0 0; }
+  /* 紙面の図鑑: 罫線で区切った表。数値は等幅、高さは細い棒で添える */
+  .db { margin: 0 0 48px; }
+  .db-head { margin: 24px 0 0; }
+  .db-head h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 6px 0 8px; }
+  .db-head .lead { color: var(--text-muted); margin: 0 0 12px; max-width: 46em; }
+  .db-count, .db-progress {
+    margin: 0; font-family: var(--font-mono); font-size: 0.78rem;
+    font-variant-numeric: tabular-nums; color: var(--text-muted);
+  }
 
+  /* 操作の帯: 上に太線、下に細線。箱にはしない */
   .db-controls {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
-    margin: 22px 0 14px;
-    position: sticky; top: calc(var(--header-h) + 8px); z-index: 5;
-    padding: 12px; border-radius: 14px;
-    background: var(--surface-glass);
-    backdrop-filter: saturate(1.4) blur(10px);
-    border: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px;
+    margin: 24px 0 0; padding: 12px 0;
+    border-top: 2px solid var(--rule); border-bottom: 1px solid var(--line);
+    position: sticky; top: var(--header-h); z-index: 5;
+    background: var(--bg);
   }
   .db-search {
-    flex: 1 1 220px; min-width: 180px;
-    padding: 10px 14px; font-size: 0.95rem;
-    border: 1px solid var(--line); border-radius: 10px;
+    flex: 1 1 220px; min-width: 0;
+    padding: 7px 12px; font: inherit; font-size: 0.9rem; line-height: 1.5;
+    border: 1px solid var(--line-strong); border-radius: 0;
+    background: var(--surface); color: var(--text);
+    -webkit-appearance: none; appearance: none;
+  }
+  .db-search::placeholder { color: var(--text-muted); }
+  .db-search:focus { outline: none; border-color: var(--rule); }
+  .db-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+  /* 見た目は global の .chip。選択中は墨 */
+  .db-chip { line-height: 1.6; }
+  .db-chip:hover { border-color: var(--rule); }
+  .db-chip.is-active { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .db-sort { display: flex; align-items: center; gap: 8px; }
+  .db-sort span {
+    font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--text-muted); white-space: nowrap;
+  }
+  .db-sort select {
+    max-width: 100%; padding: 5px 8px; font: inherit; font-size: 0.84rem; line-height: 1.5;
+    border: 1px solid var(--line-strong); border-radius: 0;
     background: var(--surface); color: var(--text);
   }
-  .db-search:focus { outline: none; border-color: var(--brand); }
-  .db-filters { display: flex; flex-wrap: wrap; gap: 8px; }
-  .db-chip {
-    border: 1px solid var(--line); background: var(--surface);
-    color: var(--text-muted); font-weight: 700; font-size: 0.82rem;
-    padding: 7px 14px; border-radius: 999px; cursor: pointer;
-    transition: all 0.15s ease;
-  }
-  .db-chip:hover { border-color: var(--brand); color: var(--brand); }
-  .db-chip.is-active { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
-  .db-sort { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--text-muted); }
-  .db-sort select {
-    border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px;
-    background: var(--surface); color: var(--text); font-size: 0.85rem;
-  }
+  .db-sort select:focus { outline: none; border-color: var(--rule); }
 
-  .db-table-wrap {
-    background: var(--surface); border: 1px solid var(--line);
-    border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;
-  }
-  .db-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  /* 表 */
+  .db-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; border-bottom: 1px solid var(--line); }
   .db-table thead th {
-    text-align: left; font-size: 0.76rem; color: var(--text-muted);
-    font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase;
-    padding: 14px 16px; background: var(--bg); border-bottom: 1px solid var(--line);
-    white-space: nowrap;
+    text-align: left; padding: 12px 14px 6px 0;
+    font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted);
+    border-bottom: 1px solid var(--rule); white-space: nowrap;
   }
-  .db-table tbody td { padding: 13px 16px; border-bottom: 1px solid var(--line); vertical-align: middle; }
-  .db-table tbody tr:last-child td { border-bottom: none; }
-  .db-table tbody tr:hover { background: var(--brand-soft); }
-  .c-name a { font-weight: 700; color: var(--text); }
-  .c-name a:hover { color: var(--brand); }
-  .c-name span { font-weight: 700; color: var(--text); }
-  .c-area { color: var(--text-muted); white-space: nowrap; }
-  .c-year, .c-height { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--text-muted); }
+  .db-table tbody td { padding: 10px 14px 10px 0; border-top: 1px solid var(--line); vertical-align: middle; line-height: 1.6; }
+  .db-table tbody tr:first-child td { border-top: 0; }
+  .db-table th:last-child, .db-table td:last-child { padding-right: 0; }
+  .db-table tbody tr:hover { background: var(--hover-bg); }
+  .c-name a, .c-name span { font-family: var(--font-serif); font-weight: 600; font-size: 1rem; color: var(--text); }
+  .c-name a:hover { color: var(--brand); text-decoration: none; }
+  .c-area { color: var(--text-muted); font-size: 0.84rem; white-space: nowrap; }
+  .c-type .badge { white-space: nowrap; }
+  .c-year, .c-height {
+    white-space: nowrap; font-family: var(--font-mono); font-size: 0.84rem;
+    font-variant-numeric: tabular-nums; color: var(--text);
+  }
   .c-status { white-space: nowrap; }
   .c-height { min-width: 120px; }
   .h-val { display: block; }
-  .h-bar { display: block; height: 4px; margin-top: 4px; border-radius: 2px; background: var(--brand-soft); overflow: hidden; }
-  .h-bar span { display: block; height: 100%; background: var(--brand); border-radius: 2px; }
-  .badge.tower { background: var(--badge-tower-bg); color: var(--badge-tower-fg); }
-  .db-read { font-weight: 700; font-size: 0.85rem; color: var(--brand); }
+  .h-bar { display: block; width: 100%; max-width: 120px; height: 2px; margin-top: 3px; background: var(--line); }
+  .h-bar span { display: block; height: 100%; background: var(--fig-fill); }
+  .db-read { font-weight: 600; font-size: 0.84rem; }
   .db-stub {
-    font-size: 0.74rem; font-weight: 700; color: var(--text-muted);
-    background: var(--bg); border: 1px dashed var(--line);
-    padding: 3px 10px; border-radius: 999px;
+    font-size: 0.68rem; font-weight: 700; color: var(--text-muted);
+    border: 1px solid var(--line-strong); padding: 0 5px;
   }
-  .db-empty { text-align: center; color: var(--text-muted); padding: 32px 16px; margin: 0; }
+  .db-empty { text-align: center; color: var(--text-muted); padding: 32px 0; margin: 0; border-bottom: 1px solid var(--line); }
 
   /* スタンプラリー（自己申告制）。JS無効では押せないので出さない */
   .db-progress, .c-stamp, th.c-stamp, .db-chip-visited { display: none; }
   :global(html.js) .db-progress { display: block; }
   :global(html.js) .c-stamp, :global(html.js) th.c-stamp { display: table-cell; }
   :global(html.js) .db-chip-visited { display: inline-block; }
-  .db-progress {
-    margin: 8px 0 0; font-size: 0.88rem; color: var(--text-muted);
-  }
-  .db-progress b { color: var(--brand); font-size: 1.05rem; }
-  .db-progress-sub { margin-right: 10px; }
-  .db-progress a { font-weight: 700; font-size: 0.82rem; white-space: nowrap; }
-  th.c-stamp { text-align: center; }
-  .c-stamp { text-align: center; white-space: nowrap; }
+  .db-progress { margin-top: 2px; }
+  .db-progress b { color: var(--text); font-weight: 500; }
+  .db-progress-sub { margin-right: 12px; }
+  .db-progress a { font-family: var(--font-sans); font-weight: 600; font-size: 0.82rem; white-space: nowrap; }
+  th.c-stamp, .c-stamp { text-align: right; }
+  .c-stamp { white-space: nowrap; }
   .db-stamp-btn {
-    min-width: 46px; padding: 5px 12px; cursor: pointer;
-    border: 1.5px solid var(--line); border-radius: 999px;
-    background: var(--surface); color: var(--text-muted);
-    font-weight: 800; font-size: 0.78rem; transition: all 0.15s ease;
+    min-width: 44px; padding: 2px 10px; cursor: pointer;
+    border: 1px solid var(--line-strong); border-radius: 0;
+    background: transparent; color: var(--text);
+    font: inherit; font-weight: 700; font-size: 0.76rem; line-height: 1.6;
   }
-  .db-stamp-btn:hover { border-color: var(--brand); color: var(--brand); }
-  .db-stamp-btn.is-stamped {
-    background: var(--brand); border-color: var(--brand); color: var(--on-brand);
-  }
-  .rank-note { font-size: 0.78rem; color: var(--text-muted); margin-top: 16px; }
+  .db-stamp-btn:hover { border-color: var(--rule); }
+  .db-stamp-btn.is-stamped { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .rank-note { font-size: 0.78rem; color: var(--text-muted); margin-top: 16px; max-width: 46em; }
 
-  /* モバイル: 1棟を1枚のカードに。名前を大きく、数値は2列に詰めて縦に長くならないようにする */
+  /* スマホ: 1棟を1項目に。名前の下に「エリア・種別・竣工・高さ・記事」を1行で流し、スタンプは右端。罫線で区切る */
   @media (max-width: 640px) {
-    .db-controls { position: static; top: auto; padding: 10px; }
+    .db-controls { position: static; gap: 10px 12px; }
     .db-search { flex-basis: 100%; }
-    .db-table-wrap { background: none; border: 0; box-shadow: none; }
+    .db-sort { flex: 1 1 140px; }
+    .db-sort select { flex: 1 1 auto; min-width: 0; }
+    .db-table { display: block; width: 100%; }
     .db-table thead { display: none; }
-    .db-table, .db-table tbody { display: block; width: 100%; }
-    .db-table tbody { display: grid; gap: 10px; }
+    .db-table tbody { display: block; }
     .db-table tbody tr {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px;
-      padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px;
+      position: relative; padding: 12px 0;
+      border-top: 1px solid var(--line);
     }
+    .db-table tbody tr:first-child { border-top: 0; }
     .db-table tbody tr[hidden] { display: none; }
-    .db-table tbody tr:hover { background: var(--surface); }
-    .db-table tbody td { display: block; border: none; padding: 0; font-size: 0.85rem; }
-    .db-table tbody td::before {
-      content: attr(data-label); display: block; color: var(--text-muted);
-      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.02em;
-    }
-    .db-table tbody td.c-name { grid-column: 1 / -1; }
-    .db-table tbody td.c-name::before, .db-table tbody td.c-status::before, .db-table tbody td.c-stamp::before { display: none; }
-    .db-table tbody td.c-status { align-self: center; }
-    :global(html.js) .db-table tbody td.c-stamp { display: block; text-align: right; }
-    .c-name a, .c-name span { font-size: 1.05rem; }
+    .db-table tbody tr:hover { background: none; }
+    .db-table tbody td { display: block; border: 0; padding: 0; font-size: 0.8rem; }
+    .db-table tbody td.c-name { flex: 1 1 100%; }
+    .c-name a, .c-name span { font-size: 1.02rem; }
     .c-area { white-space: normal; }
-    .h-bar { width: 100%; max-width: 140px; }
+    .c-height { min-width: 0; }
+    .h-val { display: inline; }
+    .h-bar { display: inline-block; width: 48px; margin: 0 0 0 6px; vertical-align: middle; }
+    /* 建物名がそのまま記事へのリンクなので、スマホでは「記事を読む」を省いて1棟2行に収める(準備中の印は残す) */
+    .db-read { display: none; }
+    :global(html.js) .db-table tbody tr { padding-right: 60px; }
+    :global(html.js) .db-table tbody td.c-stamp { display: block; position: absolute; top: 12px; right: 0; }
   }
 </style>

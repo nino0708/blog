@@ -80,8 +80,6 @@ const cityRows = facets.filter((p) => p.cities.length > 0);
         if (hit) hits++;
         // 絞り込み中はページ送りを止めて該当を全件出す。
         card.classList.toggle('area-hidden', key === 'all' ? i >= perPage : !hit);
-        // スクロール演出で隠れたままにならないよう、絞り込みで出したカードは即座に見える状態にする。
-        if (key !== 'all' && hit) card.classList.add('is-in');
       });
 
       pagers.forEach((p) => { p.hidden = key !== 'all'; });
@@ -109,25 +107,30 @@ const cityRows = facets.filter((p) => p.cities.length > 0);
   :global(html.js) .area-filter { display: block; }
 
   .area-filter-label {
-    margin: 0 0 8px; font-size: 0.78rem; font-weight: 700;
-    letter-spacing: 0.02em; color: var(--text-muted);
+    margin: 0 0 8px; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted);
   }
-  .area-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .area-chips { display: flex; flex-wrap: wrap; gap: 6px; }
   /* display:flex が hidden 属性のUAスタイルに勝ってしまうので、明示的に打ち消す */
   .area-chips[hidden] { display: none; }
-  .area-cities {
-    margin-top: 8px; padding-top: 10px; border-top: 1px dashed var(--line);
-  }
+  .area-cities { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+  /* 見た目は global の .chip と同じ(角のある細枠)。選択中は墨 */
   .area-chip {
-    display: inline-flex; align-items: center; gap: 6px;
-    border: 1px solid var(--line); background: var(--surface);
-    color: var(--text-muted); font-weight: 700; font-size: 0.82rem;
-    padding: 7px 14px; border-radius: 999px; cursor: pointer;
-    transition: all 0.15s ease;
+    display: inline-flex; align-items: baseline; gap: 4px; cursor: pointer;
+    border: 1px solid var(--line-strong); border-radius: 0; background: transparent; color: var(--text);
+    font: inherit; font-size: 0.8rem; font-weight: 600; line-height: 1.6;
+    padding: 4px 10px;
   }
-  .area-chip:hover { border-color: var(--brand); color: var(--brand); }
-  .area-chip.is-active { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
-  .area-chip-city { font-size: 0.78rem; padding: 6px 12px; }
-  .area-n { font-size: 0.72rem; opacity: 0.75; font-weight: 800; }
-  .area-result { margin: 12px 0 0; font-size: 0.82rem; color: var(--text-muted); }
+  .area-chip:hover { border-color: var(--rule); }
+  .area-chip.is-active { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .area-chip-city { font-size: 0.76rem; padding: 3px 9px; }
+  .area-n {
+    font-family: var(--font-mono); font-size: 0.72rem; font-weight: 400;
+    font-variant-numeric: tabular-nums; color: var(--text-muted);
+  }
+  .area-chip.is-active .area-n { color: inherit; }
+  .area-result {
+    margin: 12px 0 0; font-family: var(--font-mono); font-size: 0.78rem;
+    font-variant-numeric: tabular-nums; color: var(--text-muted);
+  }
 </style>

@@ -67,8 +67,8 @@ const noscriptMsg =
       </p>
       <p class="sb-remaining">{t('stamp.remaining')}: <b id="sb-remaining">{total}</b> {t('stamp.unit')}</p>
       <div class="sb-actions">
-        <a class="sb-btn-primary" href={localizePath(lang, '/database/')}>{t('stamp.goDatabase')}</a>
-        <button type="button" class="sb-btn" id="sb-share">{t('stamp.share')}</button>
+        <a class="btn btn-primary sb-btn-primary" href={localizePath(lang, '/database/')}>{t('stamp.goDatabase')}</a>
+        <button type="button" class="btn sb-btn" id="sb-share">{t('stamp.share')}</button>
       </div>
     </div>
   </div>
@@ -104,10 +104,11 @@ const noscriptMsg =
               <span class="sb-card-title">{r.title}</span>
             )}
             <span class="sb-card-meta">{fmtMeta(r)}</span>
-            <span class="sb-card-date" data-stamp-date data-prefix={t('stamp.visitedOn')}></span>
-            <button type="button" class="sb-card-edit" data-edit-slug={r.slug} data-title={r.title}>
-              <span class="sb-card-marks"></span>{t('stamp.edit')}
-            </button>
+            <span class="sb-card-sub">
+              <span class="sb-card-date" data-stamp-date data-prefix={t('stamp.visitedOn')}></span>
+              <span class="sb-card-marks"></span>
+            </span>
+            <button type="button" class="sb-card-edit" data-edit-slug={r.slug} data-title={r.title}>{t('stamp.edit')}</button>
           </div>
           <button
             type="button"
@@ -135,21 +136,21 @@ const noscriptMsg =
     <h2>{t('stamp.backup.title')}</h2>
     <p>{t('stamp.backup.desc')}</p>
     <div class="sb-backup-row">
-      <button type="button" class="sb-btn" id="sb-file-export">{t('stamp.backup.file')}</button>
-      <button type="button" class="sb-btn" id="sb-file-import">{t('stamp.backup.fileImport')}</button>
+      <button type="button" class="btn sb-btn" id="sb-file-export">{t('stamp.backup.file')}</button>
+      <button type="button" class="btn sb-btn" id="sb-file-import">{t('stamp.backup.fileImport')}</button>
       <input type="file" accept="application/json,.json" hidden id="sb-file-input" />
     </div>
     <p class="sb-file-note">{t('stamp.backup.fileNote')}</p>
     <div class="sb-backup-row">
       <textarea id="sb-code" readonly rows="2" aria-label={t('stamp.backup.title')}></textarea>
-      <button type="button" class="sb-btn" id="sb-copy">{t('stamp.backup.copy')}</button>
+      <button type="button" class="btn sb-btn" id="sb-copy">{t('stamp.backup.copy')}</button>
     </div>
     <div class="sb-backup-row">
       <input type="text" id="sb-import" placeholder={t('stamp.backup.placeholder')} aria-label={t('stamp.backup.placeholder')} />
-      <button type="button" class="sb-btn" id="sb-import-btn">{t('stamp.backup.import')}</button>
+      <button type="button" class="btn sb-btn" id="sb-import-btn">{t('stamp.backup.import')}</button>
     </div>
     <p class="sb-msg" id="sb-msg" role="status"></p>
-    <button type="button" class="sb-btn-danger" id="sb-reset">{t('stamp.reset')}</button>
+    <button type="button" class="btn sb-btn-danger" id="sb-reset">{t('stamp.reset')}</button>
   </section>
 </section>
 
@@ -168,6 +169,8 @@ const noscriptMsg =
       failed: t('stamp.backup.failed'),
       resetConfirm: t('stamp.reset.confirm'),
       editorTitle: t('stamp.editor.title'),
+      markNote: t('stamp.badge.note'),
+      markPhoto: t('stamp.badge.photo'),
     },
     lang,
   }}
@@ -231,9 +234,9 @@ const noscriptMsg =
         var marks = card.querySelector('.sb-card-marks');
         if (marks) {
           var bits = [];
-          if (rec.n) bits.push('📝');
-          if (rec.p && rec.p.length) bits.push('📷' + rec.p.length);
-          marks.textContent = bits.length ? bits.join(' ') + ' ' : '';
+          if (rec.n) bits.push(labels.markNote);
+          if (rec.p && rec.p.length) bits.push(labels.markPhoto + ' ' + rec.p.length);
+          marks.textContent = bits.join(' · ');
         }
       });
 
@@ -337,134 +340,180 @@ const noscriptMsg =
 </script>
 
 <style>
-  .sb { margin: 28px 0 48px; }
-  .sb-head h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); margin: 8px 0 8px; }
-  .sb-head .lead { color: var(--text-muted); margin: 0; max-width: 70ch; }
+  /* 紙面のスタンプ帳: 面を箱で囲わず、区画は上の太線、項目は細線で区切る */
+  .sb { margin: 0 0 48px; }
+  .sb-head { margin: 24px 0 0; }
+  .sb-head h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 6px 0 8px; }
+  .sb-head .lead { color: var(--text-muted); margin: 0; max-width: 46em; }
   .sb-noscript {
-    margin: 18px 0; padding: 14px 16px; border-radius: 12px;
-    background: var(--brand-soft); color: var(--text);
+    margin: 18px 0 0; padding: 12px 0;
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
   }
 
+  /* 踏破率の欄: 左に輪の図、右に称号と数値 */
   .sb-panel {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 28px;
-    margin: 24px 0 32px; padding: 24px;
-    background: var(--surface); border: 1px solid var(--line);
-    border-radius: var(--radius); box-shadow: var(--shadow);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 20px 36px;
+    margin: 24px 0 0; padding: 22px 0 24px;
+    border-top: 2px solid var(--rule); border-bottom: 1px solid var(--line);
   }
-  .sb-ring { position: relative; width: 148px; height: 148px; flex: none; }
-  .sb-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-  .sb-ring circle { fill: none; stroke-width: 11; stroke-linecap: round; }
-  .sb-ring-bg { stroke: var(--line); }
-  .sb-ring-fg { stroke: var(--brand); transition: stroke-dashoffset 0.6s ease; }
+  .sb-ring { position: relative; width: 136px; height: 136px; flex: none; }
+  .sb-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); display: block; }
+  .sb-ring circle { fill: none; stroke-width: 5; stroke-linecap: butt; }
+  .sb-ring-bg { stroke: var(--fig-line); }
+  .sb-ring-fg { stroke: var(--text); }
   .sb-ring-label {
     position: absolute; inset: 0; display: flex; flex-direction: column;
-    align-items: center; justify-content: center; gap: 2px;
+    align-items: center; justify-content: center; gap: 4px;
   }
-  .sb-ring-label b { font-size: 1.9rem; line-height: 1; color: var(--brand); }
-  .sb-ring-label .sb-pct { font-size: 1rem; }
-  .sb-ring-label span:last-child { font-size: 0.74rem; color: var(--text-muted); }
+  .sb-ring-label b {
+    font-family: var(--font-mono); font-weight: 500; font-size: 1.7rem; line-height: 1;
+    font-variant-numeric: tabular-nums; color: var(--text);
+  }
+  .sb-ring-label .sb-pct { font-size: 0.9rem; margin-left: 1px; }
+  .sb-ring-label span:last-child {
+    font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--text-muted);
+  }
 
-  .sb-stats { flex: 1 1 260px; }
+  .sb-stats { flex: 1 1 260px; min-width: 0; }
+  /* 称号は朱の印(このページで朱を使うのはここだけ) */
   .sb-rank {
-    display: inline-block; margin: 0 0 10px; padding: 5px 14px; border-radius: 999px;
-    background: var(--accent-grad); color: #3a2c07; font-weight: 800; font-size: 0.85rem;
+    display: inline-block; margin: 0 0 10px; padding: 2px 10px;
+    font-family: var(--font-serif); font-weight: 600; font-size: 0.95rem; line-height: 1.6;
+    color: var(--accent-text); border: 1px solid currentColor;
   }
-  .sb-count { margin: 0 0 4px; font-size: 1rem; color: var(--text-muted); }
-  .sb-count b { font-size: 1.7rem; color: var(--text); }
-  .sb-remaining { margin: 0 0 16px; font-size: 0.85rem; color: var(--text-muted); }
-  .sb-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .sb-count {
+    margin: 0 0 2px; font-family: var(--font-mono); font-size: 0.9rem;
+    font-variant-numeric: tabular-nums; color: var(--text-muted);
+  }
+  .sb-count b { font-size: 1.7rem; font-weight: 500; color: var(--text); }
+  .sb-remaining {
+    margin: 0 0 16px; font-family: var(--font-mono); font-size: 0.8rem;
+    font-variant-numeric: tabular-nums; color: var(--text-muted);
+  }
+  .sb-remaining b { font-weight: 500; color: var(--text); }
+  .sb-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  /* ボタンの見た目は global の .btn / .btn-primary。ここでは大きさだけ */
   .sb-btn, .sb-btn-primary, .sb-btn-danger {
-    display: inline-flex; align-items: center; justify-content: center;
-    padding: 9px 18px; border-radius: 999px; cursor: pointer;
-    font-weight: 700; font-size: 0.85rem; transition: all 0.15s ease;
-    border: 1.5px solid var(--line); background: var(--surface); color: var(--text);
+    justify-content: center; padding: 8px 16px; font-size: 0.86rem; line-height: 1.5;
   }
-  .sb-btn:hover { border-color: var(--brand); color: var(--brand); }
-  .sb-btn-primary { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
-  .sb-btn-primary:hover { color: var(--on-brand); opacity: 0.9; text-decoration: none; }
-  .sb-btn-danger { margin-top: 14px; color: var(--danger); border-color: var(--danger-line); }
-  .sb-btn-danger:hover { background: var(--danger); color: var(--surface); border-color: var(--danger); }
+  .sb-btn-primary:hover { text-decoration: none; }
+  .sb-btn-danger { margin-top: 18px; color: var(--danger); border-color: var(--danger-line); }
+  .sb-btn-danger:hover { background: var(--danger); border-color: var(--danger); color: var(--bg); }
 
-  .sb-breakdown { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-  .sb-breakdown h2 { font-size: 0.95rem; margin: 0 0 10px; }
-  .sb-bars { list-style: none; padding: 0; margin: 0; display: grid; gap: 7px; }
+  /* 内訳: 2列。棒は角のない細い帯 */
+  .sb-breakdown { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px 48px; margin-top: 36px; }
+  .sb-breakdown h2 {
+    margin: 0; padding-top: 8px; border-top: 2px solid var(--rule);
+    font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted);
+  }
+  .sb-bars { list-style: none; padding: 0; margin: 6px 0 0; }
   /* 中身はJSで生成するためAstroのスコープ属性が付かない。:global で当てる */
-  .sb-bars :global(li) { display: grid; grid-template-columns: 6.5em 1fr 2.2em; align-items: center; gap: 10px; font-size: 0.82rem; }
-  .sb-bars :global(.sb-bar-name) { color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .sb-bars :global(.sb-bar-track) { height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; }
-  .sb-bars :global(.sb-bar-fill) { display: block; height: 100%; border-radius: 999px; background: var(--brand); }
-  .sb-bars :global(b) { text-align: right; font-variant-numeric: tabular-nums; }
+  .sb-bars :global(li) {
+    display: grid; grid-template-columns: 7em minmax(0, 1fr) 2.6em; align-items: center; gap: 12px;
+    padding: 6px 0; border-top: 1px solid var(--line); font-size: 0.82rem; line-height: 1.6;
+  }
+  .sb-bars :global(li:first-child) { border-top: 0; }
+  .sb-bars :global(.sb-bar-name) { color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sb-bars :global(.sb-bar-track) { height: 4px; background: var(--fig-bg); }
+  .sb-bars :global(.sb-bar-fill) { display: block; height: 100%; background: var(--fig-fill); }
+  .sb-bars :global(b) {
+    text-align: right; font-family: var(--font-mono); font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
 
-  .sb-list-section { margin-top: 34px; }
-  .sb-list-section h2 { font-size: 1.05rem; margin: 0 0 12px; }
-  .sb-empty { color: var(--text-muted); font-size: 0.88rem; margin: 0 0 8px; }
+  /* 押したスタンプ: 罫線で区切った項目を2〜3列に */
+  .sb-list-section { margin-top: 40px; }
+  .sb-list-section h2 { font-size: 1.15rem; margin: 0 0 4px; padding-top: 10px; border-top: 2px solid var(--rule); }
+  .sb-empty { color: var(--text-muted); font-size: 0.88rem; margin: 8px 0 0; }
   .sb-grid {
     list-style: none; padding: 0; margin: 0;
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); column-gap: 36px;
   }
   .sb-card[hidden] { display: none; } /* display:flex が [hidden] のUA指定に勝ってしまうため明示 */
   .sb-card {
-    display: flex; align-items: center; gap: 12px; padding: 13px 14px;
-    background: var(--surface); border: 1px solid var(--line);
-    border-radius: 14px; box-shadow: var(--shadow);
+    display: flex; align-items: flex-start; gap: 14px; padding: 14px 0;
+    border-bottom: 1px solid var(--line);
   }
+  /* 角印: 墨の細枠に印 */
   .sb-seal {
-    flex: none; width: 34px; height: 34px; border-radius: 50%;
-    display: grid; place-items: center; font-weight: 900; color: var(--on-brand);
-    background: var(--brand); border: 2px solid var(--accent-bright);
+    flex: none; width: 30px; height: 30px; margin-top: 2px;
+    display: grid; place-items: center;
+    border: 1px solid var(--rule); color: var(--text);
+    font-family: var(--font-mono); font-weight: 500; font-size: 0.9rem; line-height: 1;
   }
-  .sb-card-body { display: flex; flex-direction: column; min-width: 0; flex: 1; }
-  .sb-card-title { font-weight: 700; font-size: 0.9rem; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  a.sb-card-title:hover { color: var(--brand); }
-  .sb-card-meta, .sb-card-date { font-size: 0.72rem; color: var(--text-muted); }
+  .sb-card-body { display: flex; flex-direction: column; min-width: 0; flex: 1; line-height: 1.6; }
+  .sb-card-title {
+    font-family: var(--font-serif); font-weight: 600; font-size: 1rem; color: var(--text);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  a.sb-card-title:hover { color: var(--brand); text-decoration: none; }
+  .sb-card-meta, .sb-card-sub {
+    font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .sb-card-sub { display: flex; flex-wrap: wrap; gap: 0 10px; }
+  .sb-card-marks:empty { display: none; }
+  .sb-card-marks { color: var(--text); }
   .sb-card-toggle {
-    flex: none; width: 26px; height: 26px; border-radius: 50%; cursor: pointer;
-    border: 1px solid var(--line); background: var(--bg);
-    color: var(--text-muted); font-weight: 800; line-height: 1;
+    flex: none; width: 26px; height: 26px; padding: 0; cursor: pointer;
+    border: 1px solid var(--line-strong); border-radius: 0; background: transparent;
+    color: var(--text-muted); font: inherit; font-weight: 700; line-height: 1;
   }
   .sb-card-toggle:hover { border-color: var(--danger); color: var(--danger); }
 
   .sb-card-edit {
-    align-self: flex-start; margin-top: 5px; padding: 0; cursor: pointer;
-    background: none; border: none; font-weight: 700; font-size: 0.72rem; color: var(--brand);
+    align-self: flex-start; margin-top: 4px; padding: 0; cursor: pointer;
+    background: none; border: none; font: inherit; font-weight: 600; font-size: 0.76rem; color: var(--brand);
   }
-  .sb-card-edit:hover { text-decoration: underline; }
+  .sb-card-edit:hover { text-decoration: underline; text-underline-offset: 3px; }
 
+  /* メモ・写真の編集(浮いて出る部品なので --shadow-pop を使う) */
   .sb-dialog {
-    width: min(520px, calc(100vw - 32px)); padding: 20px 22px 22px;
-    border: 1px solid var(--line); border-radius: var(--radius);
-    background: var(--surface); color: var(--text); box-shadow: var(--shadow-lg);
+    width: min(520px, calc(100vw - 32px)); padding: 16px 20px 20px;
+    border: 1px solid var(--rule); border-radius: 0;
+    background: var(--bg); color: var(--text); box-shadow: var(--shadow-pop);
   }
-  .sb-dialog::backdrop { background: rgba(13, 17, 23, 0.45); }
-  .sb-dialog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-  .sb-dialog-head h2 { margin: 0 0 4px; font-size: 1rem; }
+  .sb-dialog::backdrop { background: color-mix(in srgb, var(--bg) 72%, transparent); }
+  .sb-dialog-head {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+    padding-bottom: 10px; border-bottom: 1px solid var(--line);
+  }
+  .sb-dialog-head h2 { margin: 0; font-size: 1.05rem; }
   .sb-dialog-close {
-    flex: none; width: 30px; height: 30px; border-radius: 50%; cursor: pointer;
-    border: 1px solid var(--line); background: var(--bg); color: var(--text-muted);
-    font-size: 1.1rem; line-height: 1;
+    flex: none; width: 30px; height: 30px; padding: 0; cursor: pointer;
+    border: 1px solid var(--line-strong); border-radius: 0; background: transparent;
+    color: var(--text); font-size: 1.1rem; line-height: 1;
   }
-  .sb-dialog-close:hover { border-color: var(--brand); color: var(--brand); }
+  .sb-dialog-close:hover { border-color: var(--rule); }
   /* ダイアログ内のエディタは常に開いた状態で見せる（hidden解除はJSが記録の有無で行う） */
-  .sb-dialog :global(.bj-editor) { margin-top: 4px; }
+  .sb-dialog :global(.bj-editor) { margin-top: 14px; }
 
-  .sb-file-note { font-size: 0.75rem; color: var(--text-muted); margin: 2px 0 14px; max-width: 70ch; }
+  .sb-file-note { font-size: 0.75rem; color: var(--text-muted); margin: 2px 0 14px; max-width: 46em; }
 
-  .sb-backup { margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line); }
-  .sb-backup h2 { font-size: 1.05rem; margin: 0 0 6px; }
-  .sb-backup > p { font-size: 0.83rem; color: var(--text-muted); margin: 0 0 14px; max-width: 70ch; }
-  .sb-backup-row { display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-start; }
+  .sb-backup { margin-top: 48px; padding-top: 10px; border-top: 2px solid var(--rule); }
+  .sb-backup h2 { font-size: 1.15rem; margin: 0 0 6px; }
+  .sb-backup > p { font-size: 0.84rem; color: var(--text-muted); margin: 0 0 14px; max-width: 46em; }
+  .sb-backup-row { display: flex; gap: 8px; margin-bottom: 10px; align-items: flex-start; }
   .sb-backup textarea, .sb-backup input {
-    flex: 1; min-width: 0; padding: 9px 12px; font-size: 0.8rem; font-family: monospace;
-    border: 1px solid var(--line); border-radius: 10px;
-    background: var(--bg); color: var(--text); resize: vertical;
+    flex: 1; min-width: 0; padding: 8px 10px; font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.6;
+    border: 1px solid var(--line-strong); border-radius: 0;
+    background: var(--surface); color: var(--text); resize: vertical;
   }
-  .sb-backup textarea:focus, .sb-backup input:focus { outline: none; border-color: var(--brand); }
-  .sb-msg { font-size: 0.82rem; color: var(--brand); min-height: 1.2em; margin: 4px 0 0; font-weight: 700; }
+  .sb-backup textarea:focus, .sb-backup input:focus { outline: none; border-color: var(--rule); }
+  .sb-backup-row .sb-btn { flex: none; }
+  .sb-msg { font-size: 0.82rem; color: var(--brand); min-height: 1.2em; margin: 4px 0 0; font-weight: 600; }
 
   @media (max-width: 560px) {
-    .sb-panel { gap: 18px; padding: 18px; justify-content: center; }
-    .sb-stats { text-align: center; }
-    .sb-actions { justify-content: center; }
-    .sb-actions a, .sb-actions button { flex: 1 1 auto; }
+    .sb-panel { flex-wrap: nowrap; align-items: flex-start; gap: 18px; padding: 18px 0 20px; }
+    .sb-ring { width: 104px; height: 104px; }
+    .sb-ring-label b { font-size: 1.3rem; }
+    .sb-stats { flex: 1 1 auto; }
+    .sb-count b { font-size: 1.4rem; }
+    .sb-actions { flex-direction: column; align-items: stretch; }
+    .sb-backup-row { flex-wrap: wrap; }
+    .sb-backup textarea, .sb-backup input { flex-basis: 100%; }
+    .sb-backup-row .sb-btn { flex: 1 1 auto; }
   }
 </style>

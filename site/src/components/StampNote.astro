@@ -42,38 +42,42 @@ const t = useT(lang);
 <style>
   .bj-editor { margin-top: 14px; text-align: left; }
   .bj-field { display: block; }
-  .bj-field-label { display: block; font-size: 0.78rem; font-weight: 800; color: var(--text-muted); margin-bottom: 5px; }
+  .bj-field-label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--text-muted); margin-bottom: 5px; }
   .bj-editor textarea {
-    width: 100%; padding: 10px 12px; font-size: 0.88rem; font-family: inherit;
-    border: 1px solid var(--line); border-radius: 10px;
+    width: 100%; padding: 9px 11px; font: inherit; font-size: 0.88rem; line-height: 1.7;
+    border: 1px solid var(--line-strong); border-radius: 0;
     background: var(--surface); color: var(--text); resize: vertical;
   }
-  .bj-editor textarea:focus { outline: none; border-color: var(--brand); }
-  .bj-note-meta { margin: 4px 0 14px; font-size: 0.72rem; color: var(--text-muted); text-align: right; }
+  .bj-editor textarea::placeholder { color: var(--text-muted); }
+  .bj-editor textarea:focus { outline: none; border-color: var(--rule); }
+  .bj-note-meta {
+    margin: 4px 0 14px; text-align: right;
+    font-family: var(--font-mono); font-size: 0.7rem; font-variant-numeric: tabular-nums; color: var(--text-muted);
+  }
 
   .bj-photo-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-  .bj-photo-count { font-size: 0.72rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .bj-photo-count { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
   .bj-photos { list-style: none; padding: 0; margin: 0 0 10px; display: flex; flex-wrap: wrap; gap: 8px; }
   /* サムネイルはJSで生成するためAstroのスコープ属性が付かない。:global で当てる */
   .bj-photos :global(.bj-photo) { position: relative; width: 84px; height: 84px; }
   .bj-photos :global(.bj-photo img) {
-    width: 100%; height: 100%; object-fit: cover;
-    border-radius: 10px; border: 1px solid var(--line); background: var(--bg);
+    display: block; width: 100%; height: 100%; object-fit: cover;
+    border: 1px solid var(--line); background: var(--fig-bg);
   }
   .bj-photos :global(.bj-photo-del) {
-    position: absolute; top: -6px; right: -6px; width: 22px; height: 22px;
-    border-radius: 50%; cursor: pointer; line-height: 1; font-weight: 800;
-    border: 1px solid var(--line); background: var(--surface); color: var(--text-muted);
+    position: absolute; top: 0; right: 0; width: 22px; height: 22px; padding: 0;
+    cursor: pointer; line-height: 1; font-weight: 700;
+    border: 1px solid var(--rule); border-radius: 0; background: var(--bg); color: var(--text);
   }
-  .bj-photos :global(.bj-photo-del:hover) { background: #a2373a; border-color: #a2373a; color: #fff; }
+  .bj-photos :global(.bj-photo-del:hover) { background: var(--danger); border-color: var(--danger); color: var(--bg); }
 
-  .bj-photo-actions { display: flex; align-items: center; gap: 10px; }
+  .bj-photo-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   .bj-photo-add {
-    padding: 7px 16px; border-radius: 999px; cursor: pointer; font-weight: 700; font-size: 0.8rem;
-    border: 1.5px solid var(--line); background: var(--surface); color: var(--text);
+    padding: 5px 14px; cursor: pointer; font: inherit; font-weight: 700; font-size: 0.8rem; line-height: 1.5;
+    border: 1px solid var(--line-strong); border-radius: 0; background: transparent; color: var(--text);
   }
-  .bj-photo-add:hover:not(:disabled) { border-color: var(--brand); color: var(--brand); }
+  .bj-photo-add:hover:not(:disabled) { border-color: var(--rule); }
   .bj-photo-add:disabled { opacity: 0.45; cursor: not-allowed; }
   .bj-photo-status { font-size: 0.76rem; color: var(--text-muted); }
-  .bj-hint { margin: 12px 0 0; font-size: 0.72rem; color: var(--text-muted); }
+  .bj-hint { margin: 12px 0 0; font-size: 0.72rem; line-height: 1.7; color: var(--text-muted); }
 </style>

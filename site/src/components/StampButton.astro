@@ -37,54 +37,55 @@ const t = useT(lang);
 <style>
   /* JS無効だと押しても記録できないので、その場合は出さない */
   .stamp-cta { display: none; }
+  /* 箱にせず、上の太線で区切る。本文の下(広い)にも資料欄(狭い)にも置けるよう、幅は置き場所の幅で切り替える */
   :global(html.js) .stamp-cta {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
-    gap: 16px;
+    gap: 14px 24px;
     margin-top: 32px;
-    padding: 20px 22px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--brand-soft);
+    padding-top: 10px;
+    border-top: 2px solid var(--rule);
+    container-type: inline-size;
   }
   /* 備考欄は別コンポーネント(スコープが違う)なので :global で幅だけ整える */
   .stamp-cta > :global(.bj-editor) {
     flex: 1 1 100%;
-    padding-top: 16px;
+    margin-top: 0;
+    padding-top: 14px;
     border-top: 1px solid var(--line);
   }
-  .stamp-copy h2 { margin: 0 0 4px; font-size: 1.05rem; }
-  .stamp-copy p { margin: 0; font-size: 0.82rem; color: var(--text-muted); max-width: 46ch; }
-  .stamp-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .stamp-copy { flex: 1 1 260px; min-width: 0; }
+  .stamp-copy h2 { margin: 0 0 4px; font-size: 1.1rem; }
+  .stamp-copy p { margin: 0; font-size: 0.82rem; line-height: 1.7; color: var(--text-muted); max-width: 46ch; }
+  .stamp-actions { flex: 0 1 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
   .stamp-btn {
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 11px 20px; border-radius: 999px; cursor: pointer;
-    border: 1.5px solid var(--brand); background: var(--surface);
-    color: var(--brand); font-weight: 800; font-size: 0.95rem;
-    transition: all 0.15s ease;
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 9px 18px; cursor: pointer;
+    border: 1px solid var(--rule); border-radius: 0; background: transparent;
+    color: var(--text); font: inherit; font-weight: 700; font-size: 0.92rem; line-height: 1.5;
   }
-  .stamp-btn:hover { background: var(--brand); color: var(--on-brand); }
-  .stamp-btn:hover .stamp-seal { border-color: var(--on-brand); }
+  .stamp-btn:hover { background: var(--hover-bg-strong); }
+  /* 印: 押す前は点線の枠、押したら朱で塗る(記事でただ一つの「印」) */
   .stamp-seal {
-    width: 18px; height: 18px; border-radius: 50%;
-    border: 2px dashed var(--brand); flex: none;
-    transition: all 0.15s ease;
+    width: 14px; height: 14px; flex: none;
+    border: 1px dashed var(--text-muted);
   }
-  .stamp-btn.is-stamped {
-    background: var(--brand); border-color: var(--brand); color: var(--on-brand);
-    box-shadow: var(--shadow);
+  .stamp-btn.is-stamped { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .stamp-btn.is-stamped .stamp-seal { border: 1px solid var(--accent); background: var(--accent); }
+  .stamp-date {
+    min-height: 1em; font-family: var(--font-mono); font-size: 0.72rem;
+    font-variant-numeric: tabular-nums; color: var(--text-muted);
   }
-  .stamp-btn.is-stamped .stamp-seal {
-    border-style: solid; border-color: var(--accent-bright); background: var(--accent);
-  }
-  .stamp-date { font-size: 0.76rem; color: var(--text-muted); min-height: 1em; }
-  .stamp-book-link { font-size: 0.8rem; font-weight: 700; }
+  .stamp-book-link { font-size: 0.8rem; font-weight: 600; }
 
+  /* 狭い置き場所(資料欄・スマホ): 縦に積み、ボタンは幅いっぱい */
+  @container (max-width: 520px) {
+    .stamp-actions { flex: 1 1 100%; align-items: stretch; }
+    .stamp-date, .stamp-book-link { text-align: left; }
+  }
   @media (max-width: 560px) {
-    .stamp-actions { align-items: stretch; width: 100%; }
-    .stamp-btn { justify-content: center; }
-    .stamp-date, .stamp-book-link { text-align: center; }
+    .stamp-actions { flex: 1 1 100%; align-items: stretch; }
   }
 </style>

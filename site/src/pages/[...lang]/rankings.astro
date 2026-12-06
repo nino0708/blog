@@ -2,7 +2,7 @@
 // 関東の高層ビル ランキング(高さ・延床面積 Top5)。
 // 数値は各種公開情報に基づく値を下の表に固定で持ち、建物名・エリアは記事データ(日英)から引く。
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { langPaths, localizePath, type Lang } from '../../i18n/ui';
+import { langPaths, localizePath, useT, type Lang } from '../../i18n/ui';
 import { getBuildingPosts } from '../../lib/content';
 
 export function getStaticPaths() {
@@ -86,8 +86,13 @@ const jsonLd = {
 };
 ---
 <BaseLayout title={copy.title} description={copy.description} lang={lang} altPath={localizePath(ja ? 'en' : 'ja', '/rankings/')} appendSiteName={false} jsonLd={jsonLd}>
-  <p class="breadcrumb"><a href={localizePath(lang, '/')}>{copy.crumb}</a> ／ {copy.here}</p>
-  <article class="article">
+  <article class="page-article">
+    <nav class="breadcrumb" aria-label={useT(lang)('breadcrumb.label')}>
+      <ol>
+        <li><a href={localizePath(lang, '/')}>{copy.crumb}</a></li>
+        <li aria-current="page">{copy.here}</li>
+      </ol>
+    </nav>
     <h1>{copy.h1}</h1>
     <p class="lead">{copy.description}</p>
 
@@ -105,7 +110,7 @@ const jsonLd = {
     </ol>
     <p class="rank-note">{copy.noteHeight}</p>
 
-    <h2 style="margin-top:40px">{copy.h2Floor}</h2>
+    <h2>{copy.h2Floor}</h2>
     <p class="lead">{copy.floorLead}</p>
     <ol class="ranking-list">
       {floorRanking.map((r) => (

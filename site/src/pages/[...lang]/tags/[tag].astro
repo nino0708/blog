@@ -2,7 +2,7 @@
 // タグ別の建物記事一覧(/tags/<tag>/ と /en/tags/<tag>/)。タグはその言語の記事に付いたもの。
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import BuildingCard from '../../../components/BuildingCard.astro';
-import { langParam, languages, type Lang } from '../../../i18n/ui';
+import { langParam, languages, localizePath, useT, type Lang } from '../../../i18n/ui';
 import { getTagIndex, type BuildingPost } from '../../../lib/content';
 
 export async function getStaticPaths() {
@@ -17,12 +17,19 @@ export async function getStaticPaths() {
 
 const { lang, tag, posts } = Astro.props as { lang: Lang; tag: string; posts: BuildingPost[] };
 const ja = lang === 'ja';
+const t = useT(lang);
 ---
 <BaseLayout title={ja ? `#${tag} の記事` : `#${tag}`} lang={lang}>
-  <section class="hero">
+  <nav class="breadcrumb" aria-label={t('breadcrumb.label')}>
+    <ol>
+      <li><a href={localizePath(lang, '/')}>{t('breadcrumb.home')}</a></li>
+      <li aria-current="page">#{tag}</li>
+    </ol>
+  </nav>
+  <header class="list-head">
     <h1>#{tag}</h1>
-    <p>{ja ? `「${tag}」に関する建築記事 ${posts.length} 件` : `${posts.length} article${posts.length === 1 ? '' : 's'} tagged “${tag}”`}</p>
-  </section>
+    <p class="list-count">{ja ? `「${tag}」に関する建築記事 ${posts.length} 件` : `${posts.length} article${posts.length === 1 ? '' : 's'} tagged “${tag}”`}</p>
+  </header>
   <section class="grid">
     {posts.map((p) => (
       <BuildingCard

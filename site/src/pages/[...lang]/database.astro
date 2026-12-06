@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DatabaseView from '../../components/DatabaseView.astro';
-import { langPaths, localizePath, type Lang } from '../../i18n/ui';
+import { langPaths, localizePath, useT, type Lang } from '../../i18n/ui';
 import { getBuildingPosts } from '../../lib/content';
 
 export function getStaticPaths() {
@@ -43,6 +43,11 @@ const jsonLd = {
 };
 ---
 <BaseLayout title={copy.title} description={copy.description} lang={lang} altPath={localizePath(lang === 'ja' ? 'en' : 'ja', '/database/')} appendSiteName={false} jsonLd={jsonLd}>
-  <p class="breadcrumb"><a href={localizePath(lang, '/')}>{copy.crumb[0]}</a> ／ {copy.crumb[1]}</p>
+  <nav class="breadcrumb" aria-label={useT(lang)('breadcrumb.label')}>
+    <ol>
+      <li><a href={localizePath(lang, '/')}>{copy.crumb[0]}</a></li>
+      <li aria-current="page">{copy.crumb[1]}</li>
+    </ol>
+  </nav>
   <DatabaseView lang={lang} />
 </BaseLayout>
