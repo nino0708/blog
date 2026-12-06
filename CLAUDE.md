@@ -57,7 +57,7 @@ const { lang } = Astro.props as { lang: Lang };
 
 建築雑誌・建物資料集のような「紙面」にする。テンプレートやAIが作ったサイトに見えるものは足さない。
 
-- **書体**: すべて Arial（日本語は端末の標準ゴシック）。Webフォントは読み込まない。`--font-serif` / `--font-mono` は見出し・数値用の名前として残っているが中身は `--font-sans`（Arial）と同じ。数値は `font-variant-numeric: tabular-nums` で桁をそろえる。
+- **書体**: 英数字は Arial、日本語はゴシック体（Mac・iPhone はヒラギノ角ゴ、Windows は游ゴシック・メイリオ、Android は Noto Sans CJK）。明朝体は使わない。Webフォントは読み込まない。`--font-serif` / `--font-mono` は見出し・数値用の名前として残っているが中身は `--font-sans`（Arial）と同じ。数値は `font-variant-numeric: tabular-nums` で桁をそろえる。
 - **区切りは罫線**: 面を箱で囲わない。区画の見出しは上に 2px の太線（`--rule`）、項目の間は 1px の細線（`--line`）。角丸は `--radius`（2px）まで、影は使わない（浮いて出る候補・メニューだけ `--shadow-pop`）。
 - **色**: 紙（`--bg`）・墨（`--text`）・藍（`--brand` リンク/選択中）・朱（`--accent` ロゴと「主役」の印だけ）。グラデーション・半透明のガラス・色付きの丸いピル・絵文字・アイコンタイルは使わない。
 - **動き**: スクロールでふわっと出る演出・ホバーで浮く演出は入れない。ホバーは色か下線だけ。

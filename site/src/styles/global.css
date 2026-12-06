@@ -1,7 +1,7 @@
 /* =========================================================================
    Built Japan — 紙面のデザイン
    建築雑誌・建物資料集のような紙面を目指す。
-   - 書体は Arial(日本語は端末の標準ゴシック)。数値は桁をそろえる(tabular-nums)
+   - 書体は英数字が Arial、日本語がゴシック体(端末のもの)。数値は桁をそろえる(tabular-nums)
    - 面を箱で囲わず、罫線(1px の細線と 2px の太線)で区切る。角丸・影・浮き上がり演出は使わない
    - 色は紙の白・墨・朱・藍。朱はロゴと「ここが大事」の印だけに使う
    色や線は必ず下のトークンから使う(ダークモードはトークンの差し替えだけで成立させる)。
@@ -62,9 +62,11 @@
   --shadow-pop: 0 10px 28px rgba(0, 0, 0, 0.12); /* 浮いて出る部品(候補・メニュー)だけ */
 
   /* 書体 */
-  /* 書体はすべて Arial(日本語は端末の標準ゴシック)。Webフォントは読み込まない。
-     --font-serif / --font-mono は見出し・数値用の名前として残しているが、中身は同じ Arial。 */
-  --font-sans: Arial, "Helvetica Neue", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", YuGothic, Meiryo, sans-serif;
+  /* 書体: 英数字は Arial、日本語はゴシック体。Webフォントは読み込まず、端末に入っているゴシックを使う
+     (Mac・iPhone: ヒラギノ角ゴ / Windows: 游ゴシック・メイリオ / Android: Noto Sans CJK)。
+     Arial には日本語の字形が無いので、日本語の文字だけが後ろのゴシック体で表示される。
+     --font-serif / --font-mono は見出し・数値用の名前として残しているが、中身は同じ。 */
+  --font-sans: Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic Medium", "Yu Gothic", YuGothic, Meiryo, "Noto Sans JP", "Noto Sans CJK JP", sans-serif;
   --font-serif: var(--font-sans);
   --font-mono: var(--font-sans);
   --font-display: var(--font-sans);
