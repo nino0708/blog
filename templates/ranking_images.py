@@ -60,7 +60,7 @@ UA = "BuiltJapanRankingImages/1.0 (+https://builtjapan.com/)"
 FONT = os.environ.get("FONT", "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc")
 FONT_REG = os.environ.get("FONT_REGULAR", "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc")
 DELAY = float(os.environ.get("DELAY", "1.0"))
-MAX_CANDIDATES = int(os.environ.get("MAX_CANDIDATES", "5"))
+MAX_CANDIDATES = int(os.environ.get("MAX_CANDIDATES", "8"))
 
 W, H = 1080, 1350
 BG = (242, 241, 237)
@@ -72,8 +72,9 @@ LINE = (190, 186, 178)
 # ファイル名にこれらが入る写真は候補にしない(建物の外観の全体ではない)
 EXCLUDE = re.compile(
     r"(?<![a-z])(?:interior|inside|lobby|entrance|atrium|observ\w*|deck|construction|map|logo|plan|floor|model|"
-    r"sign|aerial|panorama|skyline|night|shop|restaurant|garden|view)(?![a-z])|from[ _]the|"
-    r"夜景|内部|ロビー|工事|建設中|展望|から見た|からの|から撮影|眺め|俯瞰|空撮",
+    r"sign|aerial|panorama|skyline|night|shop|restaurant|garden|terrace|plaque|organ|yokocho|"
+    r"views?|with|and|from|seen|near|behind|between|across|along|over|beside|vs)(?![a-z])|"
+    r"夜景|内部|ロビー|工事|建設中|展望|ビュー|から|越し|付近|眺め|俯瞰|空撮",
     re.I,
 )
 # 英語名のうち建物を見分けるのに役立たない語
@@ -136,6 +137,15 @@ def name_ok(fname: str, e: dict) -> bool:
     return bool(need) and all(norm(w) in f for w in need)
 
 
+def excluded(fname: str, e: dict) -> bool:
+    """内観・眺望・工事中などの写真か。建物名そのもの(Kachidoki View Tower など)は判定から外す。"""
+    f = fname
+    for part in sorted([re.sub(r"（.*?）|\(.*?\)", "", e["title_ja"]), e["title_ja"], e["title_en"], *e["title_en"].split()], key=len, reverse=True):
+        if part.strip():
+            f = re.sub(re.escape(part.strip()).replace("\\ ", "[ _]"), " ", f, flags=re.I)
+    return bool(EXCLUDE.search(f))
+
+
 def blocked_files() -> set:
     p = ROOT / "generator" / "data" / "hero-image-block.json"
     try:
@@ -144,33 +154,45 @@ def blocked_files() -> set:
         return set()
 
 
+def impurity(fname: str, e: dict) -> int:
+    """ファイル名から建物名・撮影日・番号を除いた残りの文字数。少ないほど、その建物が主役の写真。"""
+    f = norm(re.sub(r"\.(jpe?g|png)$", "", fname, flags=re.I))
+    for part in [re.sub(r"（.*?）|\(.*?\)", "", e["title_ja"]), *e["title_en"].split()]:
+        f = f.replace(norm(part), "")
+    f = re.sub(r"(img|dsc|dscf|dsc_|p|dk|r)?\d+|cropped|panoramio|jpn|edit\w*|hdr|tokyo|osaka|japan|東京|大阪", "", f)
+    return len(f)
+
+
 def candidates(e: dict, picks: dict, blocked: set) -> list[str]:
-    """写真の候補(Commons のファイル名)。指定があればそれだけ。"""
+    """写真の候補(Commons のファイル名)。指定があればそれだけ。建物が主役らしいものから並べる。"""
     if e["slug"] in picks:
         pick = picks[e["slug"]]
         return [] if pick == "none" else [pick.removeprefix("File:").replace(" ", "_")]
     names = []
     hero = e.get("heroImage") or (live_hero(e["slug"]) if e.get("hasArticle") else None)
-    if commons_file(hero) and not EXCLUDE.search(commons_file(hero)):
+    if commons_file(hero) and not excluded(commons_file(hero), e):
         names.append(commons_file(hero))
-    for q in (e["title_en"], re.sub(r"（.*?）", "", e["title_ja"])):
-        res = api({"action": "query", "list": "search", "srnamespace": "6", "srlimit": "25", "srsearch": q})
+    ja = re.sub(r"（.*?）|\(.*?\)", "", e["title_ja"]).strip()
+    for q in (f'intitle:"{e["title_en"]}"', f'intitle:"{ja}"', e["title_en"]):
+        res = api({"action": "query", "list": "search", "srnamespace": "6", "srlimit": "50", "srsearch": q})
         for hit in res.get("query", {}).get("search", []):
             name = hit["title"].removeprefix("File:").replace(" ", "_")
-            if re.search(r"\.(jpe?g|png)$", name, re.I) and not EXCLUDE.search(name) and name_ok(name, e):
+            if re.search(r"\.(jpe?g|png)$", name, re.I) and not excluded(name, e) and name_ok(name, e):
                 names.append(name)
     out = []
     for n in names:
         if n not in out and n not in blocked:
             out.append(n)
-    return out[: MAX_CANDIDATES * 2]
+    hero_name = out[0] if out and commons_file(hero) == out[0] else None
+    rest = sorted((n for n in out if n != hero_name), key=lambda n: impurity(n, e))
+    return ([hero_name] if hero_name else []) + rest[: MAX_CANDIDATES * 2]
 
 
 def file_infos(names: list[str]) -> list[dict]:
     """ファイルの URL(幅1600まで)・大きさ・作者・ライセンス。縦長で大きいものを先に並べる。"""
     if not names:
         return []
-    res = api({"action": "query", "titles": "|".join(f"File:{n}" for n in names), "prop": "imageinfo",
+    res = api({"action": "query", "titles": "|".join(f"File:{n}" for n in names[:50]), "prop": "imageinfo",
                "iiprop": "url|size|extmetadata", "iiurlwidth": "1600"})
     infos = []
     for page in res.get("query", {}).get("pages", {}).values():
@@ -187,8 +209,8 @@ def file_infos(names: list[str]) -> list[dict]:
             "license": strip_html(meta.get("LicenseShortName", {}).get("value", "")) or "see source",
         })
     order = {n: i for i, n in enumerate(names)}
-    # 記事の写真(先頭)を優先しつつ、縦長・大きいものを前に
-    infos.sort(key=lambda i: (order.get(i["file"], 99) > 0, -(i["h"] >= i["w"]), -(i["w"] * i["h"])))
+    # 候補リストの順(記事の写真 → 建物が主役らしい順)を保ち、小さすぎる写真は後ろへ
+    infos.sort(key=lambda i: (min(i["w"], i["h"]) < 600, order.get(i["file"], 999)))
     return infos[:MAX_CANDIDATES]
 
 
@@ -448,6 +470,8 @@ def cmd_compose() -> int:
         p = CACHE / f"{e['slug']}.json"
         metas[e["slug"]] = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {"slug": e["slug"], "best": None, "tried": []}
         candidate_sheet(metas[e["slug"]], e["title_ja"], OUT / "_candidates" / f"{e['slug']}.jpg")
+        (OUT / "_candidates" / f"{e['slug']}.json").write_text(json.dumps(
+            [{"file": t["file"], "score": t.get("score", 0)} for t in metas[e["slug"]]["tried"]], ensure_ascii=False, indent=1), encoding="utf-8")
 
     def cut_of(slug):
         b = metas[slug]["best"]
