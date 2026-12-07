@@ -1188,5 +1188,30 @@
     "slug": "gifu-media-cosmos",
     "postedAt": "2026-12-06",
     "type": "quiz"
+  },
+  {
+    "slug": "tokyo-aquatics-center",
+    "postedAt": "2026-12-07",
+    "type": "intro"
+  },
+  {
+    "slug": "toranomon-hills-business-tower",
+    "postedAt": "2026-12-07",
+    "type": "intro"
+  },
+  {
+    "slug": "river-city-21",
+    "postedAt": "2026-12-07",
+    "type": "intro"
+  },
+  {
+    "slug": "tatara-bridge",
+    "postedAt": "2026-12-07",
+    "type": "intro"
+  },
+  {
+    "slug": "miyashita-park",
+    "postedAt": "2026-12-07",
+    "type": "quiz"
   }
 ]
