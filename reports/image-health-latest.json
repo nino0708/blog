@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-06T08:23:39.255052+09:00",
+  "checkedAt": "2026-12-08T08:25:14.775865+09:00",
   "pages": [
     {
       "url": "https://builtjapan.com/buildings/",
@@ -331,6 +331,13 @@
       "detail": "ヒーロー画像なし（プレースホルダ表示）"
     },
     {
+      "url": "https://builtjapan.com/buildings/page/47/",
+      "slug": "47",
+      "lang": "ja",
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
       "url": "https://builtjapan.com/en/buildings/page/2/",
       "slug": "2",
       "lang": "en",
@@ -644,6 +651,153 @@
       "lang": "en",
       "state": "missing",
       "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/page/47/",
+      "slug": "47",
+      "lang": "en",
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/coredo-nihonbashi/",
+      "slug": "coredo-nihonbashi",
+      "lang": "ja",
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/2/2e/COREDO_Nihonbashi.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/coredo-nihonbashi/",
+      "slug": "coredo-nihonbashi",
+      "lang": "en",
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/2/2e/COREDO_Nihonbashi.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/nhk-broadcasting-center/",
+      "slug": "nhk-broadcasting-center",
+      "lang": "ja",
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/NHK_Broadcasting_Center_20200607-2.jpg/1280px-NHK_Broadcasting_Center_20200607-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/nhk-broadcasting-center/",
+      "slug": "nhk-broadcasting-center",
+      "lang": "en",
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/NHK_Broadcasting_Center_20200607-2.jpg/1280px-NHK_Broadcasting_Center_20200607-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/shibuya-ward-office/",
+      "slug": "shibuya-ward-office",
+      "lang": "ja",
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Shibuya_City_Office_200220a.jpg/1280px-Shibuya_City_Office_200220a.jpg"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/shibuya-ward-office/",
+      "slug": "shibuya-ward-office",
+      "lang": "en",
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Shibuya_City_Office_200220a.jpg/1280px-Shibuya_City_Office_200220a.jpg"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/sunshine-prince-hotel-ikebukuro/",
+      "slug": "sunshine-prince-hotel-ikebukuro",
+      "lang": "ja",
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Sunshine_City_PRINCE_HOTEL_20070307-02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/sunshine-prince-hotel-ikebukuro/",
+      "slug": "sunshine-prince-hotel-ikebukuro",
+      "lang": "en",
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Sunshine_City_PRINCE_HOTEL_20070307-02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/tokyo-cathedral/",
+      "slug": "tokyo-cathedral",
+      "lang": "ja",
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/St._Mary%27s_Cathedral_Tokyo.jpg/1280px-St._Mary%27s_Cathedral_Tokyo.jpg"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/tokyo-cathedral/",
+      "slug": "tokyo-cathedral",
+      "lang": "en",
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/St._Mary%27s_Cathedral_Tokyo.jpg/1280px-St._Mary%27s_Cathedral_Tokyo.jpg"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/elza-tower-kawaguchi/",
+      "slug": "elza-tower-kawaguchi",
+      "lang": "ja",
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Kawaguchi_elsa_tower_001.jpg/1280px-Kawaguchi_elsa_tower_001.jpg"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/elza-tower-kawaguchi/",
+      "slug": "elza-tower-kawaguchi",
+      "lang": "en",
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Kawaguchi_elsa_tower_001.jpg/1280px-Kawaguchi_elsa_tower_001.jpg"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/namba-parks-tower/",
+      "slug": "namba-parks-tower",
+      "lang": "ja",
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Parks_Tower_%28Namba_Parks%29_20100418-001.jpg/1280px-Parks_Tower_%28Namba_Parks%29_20100418-001.jpg"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/namba-parks-tower/",
+      "slug": "namba-parks-tower",
+      "lang": "en",
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Parks_Tower_%28Namba_Parks%29_20100418-001.jpg/1280px-Parks_Tower_%28Namba_Parks%29_20100418-001.jpg"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/park-tower-shinonome/",
+      "slug": "park-tower-shinonome",
+      "lang": "ja",
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/park-tower-shinonome/",
+      "slug": "park-tower-shinonome",
+      "lang": "en",
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/shibaura-island-grove-tower/",
+      "slug": "shibaura-island-grove-tower",
+      "lang": "ja",
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Shibaura_Island_Grove_Tower_2012_Tokyo.jpg/1280px-Shibaura_Island_Grove_Tower_2012_Tokyo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/shibaura-island-grove-tower/",
+      "slug": "shibaura-island-grove-tower",
+      "lang": "en",
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Shibaura_Island_Grove_Tower_2012_Tokyo.jpg/1280px-Shibaura_Island_Grove_Tower_2012_Tokyo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/shinjuku-l-tower/",
+      "slug": "shinjuku-l-tower",
+      "lang": "ja",
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/8/86/Shinjuku-Ltower-Building-01.jpg"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/shinjuku-l-tower/",
+      "slug": "shinjuku-l-tower",
+      "lang": "en",
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/8/86/Shinjuku-Ltower-Building-01.jpg"
     },
     {
       "url": "https://builtjapan.com/buildings/branz-tower-umeda-north/",
@@ -1657,29 +1811,29 @@
       "url": "https://builtjapan.com/buildings/hirakawacho-mori-tower/",
       "slug": "hirakawacho-mori-tower",
       "lang": "ja",
-      "state": "missing",
-      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Hirakawacho_Mori_Tower_seen_through_autumn_trees_in_Chiyoda%2C_Tokyo.jpg/1280px-Hirakawacho_Mori_Tower_seen_through_autumn_trees_in_Chiyoda%2C_Tokyo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     },
     {
       "url": "https://builtjapan.com/en/buildings/hirakawacho-mori-tower/",
       "slug": "hirakawacho-mori-tower",
       "lang": "en",
-      "state": "missing",
-      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Hirakawacho_Mori_Tower_seen_through_autumn_trees_in_Chiyoda%2C_Tokyo.jpg/1280px-Hirakawacho_Mori_Tower_seen_through_autumn_trees_in_Chiyoda%2C_Tokyo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     },
     {
       "url": "https://builtjapan.com/buildings/kanda-square/",
       "slug": "kanda-square",
       "lang": "ja",
       "state": "ok",
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/KANDA_SQUARE-2.jpg/1280px-KANDA_SQUARE-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/KANDA_SQUARE-5.jpg/1280px-KANDA_SQUARE-5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     },
     {
       "url": "https://builtjapan.com/en/buildings/kanda-square/",
       "slug": "kanda-square",
       "lang": "en",
       "state": "ok",
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/KANDA_SQUARE-2.jpg/1280px-KANDA_SQUARE-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/KANDA_SQUARE-5.jpg/1280px-KANDA_SQUARE-5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     },
     {
       "url": "https://builtjapan.com/buildings/osaki-bright-tower/",
@@ -5004,14 +5158,14 @@
       "slug": "kddi-building-shinjuku",
       "lang": "ja",
       "state": "ok",
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/KDDI_Osaka_No.2_Building.JPG/1280px-KDDI_Osaka_No.2_Building.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "src": "https://upload.wikimedia.org/wikipedia/commons/2/26/KDDI_Office_Building_Shinjuku_2007-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
     },
     {
       "url": "https://builtjapan.com/en/buildings/kddi-building-shinjuku/",
       "slug": "kddi-building-shinjuku",
       "lang": "en",
       "state": "ok",
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/KDDI_Osaka_No.2_Building.JPG/1280px-KDDI_Osaka_No.2_Building.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "src": "https://upload.wikimedia.org/wikipedia/commons/2/26/KDDI_Office_Building_Shinjuku_2007-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
     },
     {
       "url": "https://builtjapan.com/buildings/keio-plaza-hotel/",
