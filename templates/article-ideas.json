@@ -4712,6 +4712,51 @@
       "area": "江東区",
       "angle": "2014年竣工・43F・585戸・三井不動産レジデンシャル・清水建設・東雲キャナルコート",
       "status": "done"
+    },
+    {
+      "id": 526,
+      "category": "office",
+      "title": "渋谷区役所",
+      "slug": "shibuya-ward-office",
+      "area": "渋谷区",
+      "angle": "2018年竣工・15F・70m・日本設計+ホシノアーキテクツ・超高層住宅棟との一体再開発・中間層免震",
+      "status": "done"
+    },
+    {
+      "id": 527,
+      "category": "office",
+      "title": "東京カテドラル聖マリア大聖堂",
+      "slug": "tokyo-cathedral",
+      "area": "文京区",
+      "angle": "1964年竣工・39.4m・丹下健三設計・坪井善昭構造・HP双曲放物面シェル8枚",
+      "status": "done"
+    },
+    {
+      "id": 528,
+      "category": "office",
+      "title": "COREDO日本橋",
+      "slug": "coredo-nihonbashi",
+      "area": "中央区",
+      "angle": "2004年竣工・20F・120.8m・三井不動産+東急グループ・設計日本設計+KPF監修・2026年10月閉館",
+      "status": "done"
+    },
+    {
+      "id": 529,
+      "category": "office",
+      "title": "NHK放送センター",
+      "slug": "nhk-broadcasting-center",
+      "area": "渋谷区",
+      "angle": "1972年竣工・23F・128m・山下寿郎設計事務所・NHKホール内包・代々木公園隣接",
+      "status": "done"
+    },
+    {
+      "id": 530,
+      "category": "office",
+      "title": "サンシャインシティプリンスホテル",
+      "slug": "sunshine-prince-hotel-ikebukuro",
+      "area": "豊島区",
+      "angle": "1980年開業・1085室・プリンスホテル運営・巣鴨プリズン跡地・サンシャインシティ",
+      "status": "done"
     }
   ]
 }
