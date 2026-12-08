@@ -4757,6 +4757,51 @@
       "area": "豊島区",
       "angle": "1980年開業・1085室・プリンスホテル運営・巣鴨プリズン跡地・サンシャインシティ",
       "status": "done"
+    },
+    {
+      "id": 531,
+      "category": "residence",
+      "title": "ブリリアタワーズ目黒",
+      "slug": "brillia-towers-meguro",
+      "area": "目黒区",
+      "angle": "2016年・38F・138m・東京建物・目黒駅直結2棟",
+      "status": "done"
+    },
+    {
+      "id": 532,
+      "category": "residence",
+      "title": "芝浦アイランドケープタワー",
+      "slug": "shibaura-island-cape-tower",
+      "area": "港区",
+      "angle": "2006年・48F・鹿島建設・芝浦アイランド再開発",
+      "status": "done"
+    },
+    {
+      "id": 533,
+      "category": "residence",
+      "title": "プラウドタワー東雲キャナルコート",
+      "slug": "proud-tower-shinonome",
+      "area": "江東区",
+      "angle": "2012年・52F・180m・野村不動産・東雲キャナルコート",
+      "status": "done"
+    },
+    {
+      "id": 534,
+      "category": "office",
+      "title": "豊洲フロント",
+      "slug": "toyosu-front",
+      "area": "江東区",
+      "angle": "2010年・15F・延床106860m²・三菱地所設計・DBJグリーンビルディング認証ゴールド",
+      "status": "done"
+    },
+    {
+      "id": 535,
+      "category": "residence",
+      "title": "アーバンドックパークシティ豊洲",
+      "slug": "urban-dock-park-city-toyosu",
+      "area": "江東区",
+      "angle": "2008年・53F・1481戸・IHI三井不動産レジデンシャル・ららぽーと豊洲隣接",
+      "status": "done"
     }
   ]
 }
