@@ -1238,5 +1238,30 @@
     "slug": "kanden-building-nakanoshima",
     "postedAt": "2026-12-08",
     "type": "quiz"
+  },
+  {
+    "slug": "brillia-towers-meguro",
+    "postedAt": "2026-12-08",
+    "type": "intro"
+  },
+  {
+    "slug": "coredo-nihonbashi",
+    "postedAt": "2026-12-08",
+    "type": "intro"
+  },
+  {
+    "slug": "elza-tower-kawaguchi",
+    "postedAt": "2026-12-08",
+    "type": "intro"
+  },
+  {
+    "slug": "hankyu-grand-building",
+    "postedAt": "2026-12-08",
+    "type": "intro"
+  },
+  {
+    "slug": "kanazawa-station",
+    "postedAt": "2026-12-08",
+    "type": "quiz"
   }
 ]
