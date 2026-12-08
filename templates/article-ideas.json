@@ -4577,6 +4577,231 @@
       "area": "横浜市港北区",
       "angle": "1992年竣工・地上42階・高さ約149m、新横浜駅直結の円筒形超高層ホテル",
       "status": "done"
+    },
+    {
+      "id": 511,
+      "category": "office",
+      "title": "東京体育館",
+      "slug": "tokyo-metropolitan-gymnasium",
+      "area": "渋谷区",
+      "angle": "1990年竣工・槇文彦設計のステンレス楕円ドーム。東京2020卓球会場",
+      "status": "done"
+    },
+    {
+      "id": 512,
+      "category": "office",
+      "title": "日本武道館",
+      "slug": "nippon-budokan",
+      "area": "千代田区",
+      "angle": "1964年東京五輪柔道会場・山田守設計の八角形ドーム",
+      "status": "done"
+    },
+    {
+      "id": 513,
+      "category": "office",
+      "title": "大和ハウス プレミストドーム",
+      "slug": "sapporo-dome",
+      "area": "豊平区",
+      "angle": "2001年開業・世界初ホヴァリングサッカーステージ・2002年W杯会場",
+      "status": "done"
+    },
+    {
+      "id": 514,
+      "category": "office",
+      "title": "キューアンドエースタジアムみやぎ",
+      "slug": "miyagi-stadium",
+      "area": "利府町",
+      "angle": "2000年開場・49133人収容・三日月型大屋根・2002年W杯会場",
+      "status": "done"
+    },
+    {
+      "id": 515,
+      "category": "office",
+      "title": "みんなの森 ぎふメディアコスモス",
+      "slug": "gifu-media-cosmos",
+      "area": "岐阜市",
+      "angle": "2015年開館・伊東豊雄設計・木製格子屋根と11個のグローブ",
+      "status": "done"
+    },
+    {
+      "id": 516,
+      "category": "office",
+      "title": "関西電力本店ビル（関電ビルディング）",
+      "slug": "kanden-building-nakanoshima",
+      "area": "大阪市北区",
+      "angle": "2004年竣工・195m・41F・中之島3丁目の関電本社ビル",
+      "status": "done"
+    },
+    {
+      "id": 517,
+      "category": "residence",
+      "title": "梅田ガーデンレジデンス",
+      "slug": "umeda-garden-residence",
+      "area": "大阪市北区",
+      "angle": "2022年竣工・193m・56F・住友不動産・分譲＋ラ・トゥール複合タワー",
+      "status": "done"
+    },
+    {
+      "id": 518,
+      "category": "residence",
+      "title": "大阪ひびきの街 ザ・サンクタスタワー",
+      "slug": "osaka-hibikino-machi-sanctus-tower",
+      "area": "大阪市西区",
+      "angle": "2015年竣工・190m・53F・874戸・西大橋駅徒歩5分",
+      "status": "done"
+    },
+    {
+      "id": 519,
+      "category": "residence",
+      "title": "シティタワーグラン天王寺",
+      "slug": "city-tower-grand-tennoji",
+      "area": "大阪市阿倍野区",
+      "angle": "2007年竣工・162m・43F・246戸・JR西日本不動産開発",
+      "status": "done"
+    },
+    {
+      "id": 520,
+      "category": "residence",
+      "title": "ブランズタワー梅田ノース",
+      "slug": "branz-tower-umeda-north",
+      "area": "大阪市北区",
+      "angle": "2020年竣工・168m・50F・653戸・東急不動産ほか3社共同・旧東洋ホテル跡地",
+      "status": "done"
+    },
+    {
+      "id": 521,
+      "category": "residence",
+      "title": "エルザタワー55",
+      "slug": "elza-tower-kawaguchi",
+      "area": "川口市",
+      "angle": "1998年竣工・約186m・55F・650戸・大京開発・竹中設計施工・竣工時日本一高い住宅用建物・CFT構造",
+      "status": "done"
+    },
+    {
+      "id": 522,
+      "category": "residence",
+      "title": "芝浦アイランドグローブタワー",
+      "slug": "shibaura-island-grove-tower",
+      "area": "港区",
+      "angle": "2006年竣工・169m・49F・833戸・三井不動産レジデンシャルら6社共同・鹿島建設設計施工・芝浦アイランド再開発",
+      "status": "done"
+    },
+    {
+      "id": 523,
+      "category": "office",
+      "title": "新宿エルタワー",
+      "slug": "shinjuku-l-tower",
+      "area": "新宿区",
+      "angle": "1989年竣工・121m・31F・清水建設施工・西新宿超高層街区",
+      "status": "done"
+    },
+    {
+      "id": 524,
+      "category": "office",
+      "title": "パークスタワー（なんばパークス）",
+      "slug": "namba-parks-tower",
+      "area": "大阪市浪速区",
+      "angle": "2003年竣工・149m・30F・日建設計・竹中施工・旧大阪球場跡地",
+      "status": "done"
+    },
+    {
+      "id": 525,
+      "category": "residence",
+      "title": "パークタワー東雲",
+      "slug": "park-tower-shinonome",
+      "area": "江東区",
+      "angle": "2014年竣工・43F・585戸・三井不動産レジデンシャル・清水建設・東雲キャナルコート",
+      "status": "done"
+    },
+    {
+      "id": 526,
+      "category": "office",
+      "title": "渋谷区役所",
+      "slug": "shibuya-ward-office",
+      "area": "渋谷区",
+      "angle": "2018年竣工・15F・70m・日本設計+ホシノアーキテクツ・超高層住宅棟との一体再開発・中間層免震",
+      "status": "done"
+    },
+    {
+      "id": 527,
+      "category": "office",
+      "title": "東京カテドラル聖マリア大聖堂",
+      "slug": "tokyo-cathedral",
+      "area": "文京区",
+      "angle": "1964年竣工・39.4m・丹下健三設計・坪井善昭構造・HP双曲放物面シェル8枚",
+      "status": "done"
+    },
+    {
+      "id": 528,
+      "category": "office",
+      "title": "COREDO日本橋",
+      "slug": "coredo-nihonbashi",
+      "area": "中央区",
+      "angle": "2004年竣工・20F・120.8m・三井不動産+東急グループ・設計日本設計+KPF監修・2026年10月閉館",
+      "status": "done"
+    },
+    {
+      "id": 529,
+      "category": "office",
+      "title": "NHK放送センター",
+      "slug": "nhk-broadcasting-center",
+      "area": "渋谷区",
+      "angle": "1972年竣工・23F・128m・山下寿郎設計事務所・NHKホール内包・代々木公園隣接",
+      "status": "done"
+    },
+    {
+      "id": 530,
+      "category": "office",
+      "title": "サンシャインシティプリンスホテル",
+      "slug": "sunshine-prince-hotel-ikebukuro",
+      "area": "豊島区",
+      "angle": "1980年開業・1085室・プリンスホテル運営・巣鴨プリズン跡地・サンシャインシティ",
+      "status": "done"
+    },
+    {
+      "id": 531,
+      "category": "residence",
+      "title": "ブリリアタワーズ目黒",
+      "slug": "brillia-towers-meguro",
+      "area": "目黒区",
+      "angle": "2016年・38F・138m・東京建物・目黒駅直結2棟",
+      "status": "done"
+    },
+    {
+      "id": 532,
+      "category": "residence",
+      "title": "芝浦アイランドケープタワー",
+      "slug": "shibaura-island-cape-tower",
+      "area": "港区",
+      "angle": "2006年・48F・鹿島建設・芝浦アイランド再開発",
+      "status": "done"
+    },
+    {
+      "id": 533,
+      "category": "residence",
+      "title": "プラウドタワー東雲キャナルコート",
+      "slug": "proud-tower-shinonome",
+      "area": "江東区",
+      "angle": "2012年・52F・180m・野村不動産・東雲キャナルコート",
+      "status": "done"
+    },
+    {
+      "id": 534,
+      "category": "office",
+      "title": "豊洲フロント",
+      "slug": "toyosu-front",
+      "area": "江東区",
+      "angle": "2010年・15F・延床106860m²・三菱地所設計・DBJグリーンビルディング認証ゴールド",
+      "status": "done"
+    },
+    {
+      "id": 535,
+      "category": "residence",
+      "title": "アーバンドックパークシティ豊洲",
+      "slug": "urban-dock-park-city-toyosu",
+      "area": "江東区",
+      "angle": "2008年・53F・1481戸・IHI三井不動産レジデンシャル・ららぽーと豊洲隣接",
+      "status": "done"
     }
   ]
 }

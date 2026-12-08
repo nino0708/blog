@@ -89,6 +89,18 @@ Tempus は `tasks[].notes`（詳細欄）と `clips`（X投稿ボタンが付く
 - 終了コード0（`OK: tasks 10 件・clips 10 件を登録`）以外は失敗。報告に出力をそのまま書く。
 - `skipped` は同じ日付の dedupeKey で登録済みという意味。成功扱いにしない。
 
+## X のランキング投稿（高さランキングなど・画像つき）
+
+高さなどのランキングは X で反応が良い（競合の「日本の建物 高さランキング」の投稿が伸びていた）。サイトのデータからランキングを作り、建物だけを切り抜いた画像を添えて投稿する。毎日の記事投稿（編集部）とは別の枠。
+
+1. ランキングを作る: `python3 templates/x_rankings.py` → `templates/rankings/latest.json`。数値はサイトのデータだけ。同じ建物が別 slug で2本ある組（`DUPLICATES`）と塔（`TOWERS`）はスクリプト内で指定する。出力の一覧を目で見て、重複や竣工前の建物が混じっていないか確かめる。
+2. 画像を作る: `latest.json` を変えてブランチ `claude/x-rankings-*` に push すると GitHub Actions「ランキング画像づくり」が動く（main では手動実行）。Wikimedia はセッションから取れないので Actions で作る。出力は `claude/rankimg-out-<run>` ブランチ（`git fetch` で取れる）と Artifacts。
+   - `_sheets/` の一覧を目で見る。別の建物・標識・クレーンなどが切り抜かれていたら、`_candidates/<slug>.jpg` と `.json` を見て `templates/rankings/photo-picks.json` に写真を指定する（確かな写真が無ければ `"none"`）。
+   - 一部だけ作り直すときは `templates/rankings/redo.txt`（slug を1行ずつ）と `reuse-run.txt`（前回の run id）を置く。用が済んだら消す。
+   - 画像の下端と `credits.md` に写真の作者・ライセンスと「背景を除去」が入る。消さない（CC BY / BY-SA の表示義務）。
+3. 投稿文を書いて Tempus に登録: `templates/rankings/posts-<日付>.json` に書き、`python3 templates/tempus_x_ranking.py <file> --dry-run` で検査（260カウント以下・builtjapan.com のURL）、`TEMPUS_AGENT_KEY=<キー> python3 templates/tempus_x_ranking.py <file>` で登録。dedupeKey は `bj-xrank-…` で、毎日の投稿（`bj-x-…`）とぶつからない。
+4. 画像はランキングごとに zip にして渡す（Tempus は画像を受け取れない）。Tempus の詳細欄に、どの zip のどのフォルダを何番の順で添付するかが入る。
+
 ## 記事の写真（自動補完）
 
 - 写真が無い記事には、本番ビルドのたびに `generator/backfill_images.py` が Wikimedia Commons から外観写真を自動で付ける（毎日の修復は `generator/repair_images.py`）。

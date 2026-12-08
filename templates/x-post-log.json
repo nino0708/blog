@@ -1113,5 +1113,130 @@
     "slug": "beppu-tower",
     "postedAt": "2026-12-01",
     "type": "quiz"
+  },
+  {
+    "slug": "marunouchi-nijubashi-building",
+    "postedAt": "2026-12-03",
+    "type": "intro"
+  },
+  {
+    "slug": "pacific-century-place-marunouchi",
+    "postedAt": "2026-12-03",
+    "type": "intro"
+  },
+  {
+    "slug": "bunkyo-civic-center",
+    "postedAt": "2026-12-03",
+    "type": "intro"
+  },
+  {
+    "slug": "shirokane-the-sky",
+    "postedAt": "2026-12-03",
+    "type": "intro"
+  },
+  {
+    "slug": "shibuya-solasta",
+    "postedAt": "2026-12-03",
+    "type": "quiz"
+  },
+  {
+    "slug": "bunkyo-green-court",
+    "postedAt": "2026-12-05",
+    "type": "intro"
+  },
+  {
+    "slug": "divercity-tokyo-plaza",
+    "postedAt": "2026-12-05",
+    "type": "intro"
+  },
+  {
+    "slug": "land-axis-tower-saitama",
+    "postedAt": "2026-12-05",
+    "type": "intro"
+  },
+  {
+    "slug": "marunouchi-oazo",
+    "postedAt": "2026-12-05",
+    "type": "intro"
+  },
+  {
+    "slug": "mark-is-minatomirai",
+    "postedAt": "2026-12-05",
+    "type": "quiz"
+  },
+  {
+    "slug": "branz-tower-umeda-north",
+    "postedAt": "2026-12-06",
+    "type": "intro"
+  },
+  {
+    "slug": "city-tower-grand-tennoji",
+    "postedAt": "2026-12-06",
+    "type": "intro"
+  },
+  {
+    "slug": "edion-peace-wing-hiroshima",
+    "postedAt": "2026-12-06",
+    "type": "intro"
+  },
+  {
+    "slug": "expo-city-osaka",
+    "postedAt": "2026-12-06",
+    "type": "intro"
+  },
+  {
+    "slug": "gifu-media-cosmos",
+    "postedAt": "2026-12-06",
+    "type": "quiz"
+  },
+  {
+    "slug": "tokyo-aquatics-center",
+    "postedAt": "2026-12-07",
+    "type": "intro"
+  },
+  {
+    "slug": "toranomon-hills-business-tower",
+    "postedAt": "2026-12-07",
+    "type": "intro"
+  },
+  {
+    "slug": "river-city-21",
+    "postedAt": "2026-12-07",
+    "type": "intro"
+  },
+  {
+    "slug": "tatara-bridge",
+    "postedAt": "2026-12-07",
+    "type": "intro"
+  },
+  {
+    "slug": "miyashita-park",
+    "postedAt": "2026-12-07",
+    "type": "quiz"
+  },
+  {
+    "slug": "coredo-nihonbashi",
+    "postedAt": "2026-12-08",
+    "type": "intro"
+  },
+  {
+    "slug": "elza-tower-kawaguchi",
+    "postedAt": "2026-12-08",
+    "type": "intro"
+  },
+  {
+    "slug": "hankyu-grand-building",
+    "postedAt": "2026-12-08",
+    "type": "intro"
+  },
+  {
+    "slug": "kanazawa-station",
+    "postedAt": "2026-12-08",
+    "type": "intro"
+  },
+  {
+    "slug": "kanden-building-nakanoshima",
+    "postedAt": "2026-12-08",
+    "type": "quiz"
   }
 ]

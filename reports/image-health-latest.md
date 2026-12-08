@@ -1,9 +1,9 @@
 # Built Japan 画像ヘルスチェック
 
-- 実行: 2026-12-03 08:20 JST
-- 対象: 公開済み記事 1038 ページ（https://builtjapan.com）
-- 正常表示: 822 / 1038（79.2%）
-- **要対応: 216 件**（画像なし 216 / 壊れ 0 / ページ異常 0）
+- 実行: 2026-12-08 08:25 JST
+- 対象: 公開済み記事 1082 ページ（https://builtjapan.com）
+- 正常表示: 854 / 1082（78.9%）
+- **要対応: 228 件**（画像なし 228 / 壊れ 0 / ページ異常 0）
 
 ## 画像なし（heroImage未設定 → グレーのプレースホルダ）
 
@@ -23,10 +23,10 @@
 | [daikanyama-address-tower（JA）](https://builtjapan.com/buildings/daikanyama-address-tower/) | ヒーロー画像なし（プレースホルダ表示） |
 | [elsa-tower-55（JA）](https://builtjapan.com/buildings/elsa-tower-55/) | ヒーロー画像なし（プレースホルダ表示） |
 | [expo2025-osaka-ring（JA）](https://builtjapan.com/buildings/expo2025-osaka-ring/) | ヒーロー画像なし（プレースホルダ表示） |
+| [gifu-media-cosmos（JA）](https://builtjapan.com/buildings/gifu-media-cosmos/) | ヒーロー画像なし（プレースホルダ表示） |
 | [grand-prince-hotel-shin-takanawa（JA）](https://builtjapan.com/buildings/grand-prince-hotel-shin-takanawa/) | ヒーロー画像なし（プレースホルダ表示） |
 | [granpark-tower（JA）](https://builtjapan.com/buildings/granpark-tower/) | ヒーロー画像なし（プレースホルダ表示） |
 | [harumi-flag-sky-duo（JA）](https://builtjapan.com/buildings/harumi-flag-sky-duo/) | ヒーロー画像なし（プレースホルダ表示） |
-| [hirakawacho-mori-tower（JA）](https://builtjapan.com/buildings/hirakawacho-mori-tower/) | ヒーロー画像なし（プレースホルダ表示） |
 | [hiroshima-station-minamoa（JA）](https://builtjapan.com/buildings/hiroshima-station-minamoa/) | ヒーロー画像なし（プレースホルダ表示） |
 | [iidabashi-grand-bloom（JA）](https://builtjapan.com/buildings/iidabashi-grand-bloom/) | ヒーロー画像なし（プレースホルダ表示） |
 | [japan-national-stadium（JA）](https://builtjapan.com/buildings/japan-national-stadium/) | ヒーロー画像なし（プレースホルダ表示） |
@@ -36,6 +36,7 @@
 | [kita-osaka-extension（JA）](https://builtjapan.com/buildings/kita-osaka-extension/) | ヒーロー画像なし（プレースホルダ表示） |
 | [land-axis-tower-saitama（JA）](https://builtjapan.com/buildings/land-axis-tower-saitama/) | ヒーロー画像なし（プレースホルダ表示） |
 | [marunouchi-trust-city（JA）](https://builtjapan.com/buildings/marunouchi-trust-city/) | ヒーロー画像なし（プレースホルダ表示） |
+| [miyagi-stadium（JA）](https://builtjapan.com/buildings/miyagi-stadium/) | ヒーロー画像なし（プレースホルダ表示） |
 | [nihonbashi-nomura-mitsui-tower（JA）](https://builtjapan.com/buildings/nihonbashi-nomura-mitsui-tower/) | ヒーロー画像なし（プレースホルダ表示） |
 | [nissay-hamamatsucho-crea-tower（JA）](https://builtjapan.com/buildings/nissay-hamamatsucho-crea-tower/) | ヒーロー画像なし（プレースホルダ表示） |
 | [omiya-sonic-city（JA）](https://builtjapan.com/buildings/omiya-sonic-city/) | ヒーロー画像なし（プレースホルダ表示） |
@@ -82,6 +83,8 @@
 | [43（JA）](https://builtjapan.com/buildings/page/43/) | ヒーロー画像なし（プレースホルダ表示） |
 | [44（JA）](https://builtjapan.com/buildings/page/44/) | ヒーロー画像なし（プレースホルダ表示） |
 | [45（JA）](https://builtjapan.com/buildings/page/45/) | ヒーロー画像なし（プレースホルダ表示） |
+| [46（JA）](https://builtjapan.com/buildings/page/46/) | ヒーロー画像なし（プレースホルダ表示） |
+| [47（JA）](https://builtjapan.com/buildings/page/47/) | ヒーロー画像なし（プレースホルダ表示） |
 | [5（JA）](https://builtjapan.com/buildings/page/5/) | ヒーロー画像なし（プレースホルダ表示） |
 | [6（JA）](https://builtjapan.com/buildings/page/6/) | ヒーロー画像なし（プレースホルダ表示） |
 | [7（JA）](https://builtjapan.com/buildings/page/7/) | ヒーロー画像なし（プレースホルダ表示） |
@@ -91,6 +94,8 @@
 | [park-city-musashi-kosugi-station-forest-tower（JA）](https://builtjapan.com/buildings/park-city-musashi-kosugi-station-forest-tower/) | ヒーロー画像なし（プレースホルダ表示） |
 | [park-court-shibuya-the-tower（JA）](https://builtjapan.com/buildings/park-court-shibuya-the-tower/) | ヒーロー画像なし（プレースホルダ表示） |
 | [park-tower-kachidoki（JA）](https://builtjapan.com/buildings/park-tower-kachidoki/) | ヒーロー画像なし（プレースホルダ表示） |
+| [park-tower-shinonome（JA）](https://builtjapan.com/buildings/park-tower-shinonome/) | ヒーロー画像なし（プレースホルダ表示） |
+| [sapporo-dome（JA）](https://builtjapan.com/buildings/sapporo-dome/) | ヒーロー画像なし（プレースホルダ表示） |
 | [shibuya-fukuras（JA）](https://builtjapan.com/buildings/shibuya-fukuras/) | ヒーロー画像なし（プレースホルダ表示） |
 | [shibuya-sakura-stage（JA）](https://builtjapan.com/buildings/shibuya-sakura-stage/) | ヒーロー画像なし（プレースホルダ表示） |
 | [shin-tomei-expressway（JA）](https://builtjapan.com/buildings/shin-tomei-expressway/) | ヒーロー画像なし（プレースホルダ表示） |
@@ -111,6 +116,7 @@
 | [tornare-nihonbashi-hamacho（JA）](https://builtjapan.com/buildings/tornare-nihonbashi-hamacho/) | ヒーロー画像なし（プレースホルダ表示） |
 | [toyosu-foresia（JA）](https://builtjapan.com/buildings/toyosu-foresia/) | ヒーロー画像なし（プレースホルダ表示） |
 | [tv-asahi-headquarters（JA）](https://builtjapan.com/buildings/tv-asahi-headquarters/) | ヒーロー画像なし（プレースホルダ表示） |
+| [umeda-garden-residence（JA）](https://builtjapan.com/buildings/umeda-garden-residence/) | ヒーロー画像なし（プレースホルダ表示） |
 | [urban-net-sapporo-link-tower（JA）](https://builtjapan.com/buildings/urban-net-sapporo-link-tower/) | ヒーロー画像なし（プレースホルダ表示） |
 | [utsunomiya-lrt（JA）](https://builtjapan.com/buildings/utsunomiya-lrt/) | ヒーロー画像なし（プレースホルダ表示） |
 | [yodobashi-akihabara（JA）](https://builtjapan.com/buildings/yodobashi-akihabara/) | ヒーロー画像なし（プレースホルダ表示） |
@@ -131,10 +137,10 @@
 | [daikanyama-address-tower（EN）](https://builtjapan.com/en/buildings/daikanyama-address-tower/) | ヒーロー画像なし（プレースホルダ表示） |
 | [elsa-tower-55（EN）](https://builtjapan.com/en/buildings/elsa-tower-55/) | ヒーロー画像なし（プレースホルダ表示） |
 | [expo2025-osaka-ring（EN）](https://builtjapan.com/en/buildings/expo2025-osaka-ring/) | ヒーロー画像なし（プレースホルダ表示） |
+| [gifu-media-cosmos（EN）](https://builtjapan.com/en/buildings/gifu-media-cosmos/) | ヒーロー画像なし（プレースホルダ表示） |
 | [grand-prince-hotel-shin-takanawa（EN）](https://builtjapan.com/en/buildings/grand-prince-hotel-shin-takanawa/) | ヒーロー画像なし（プレースホルダ表示） |
 | [granpark-tower（EN）](https://builtjapan.com/en/buildings/granpark-tower/) | ヒーロー画像なし（プレースホルダ表示） |
 | [harumi-flag-sky-duo（EN）](https://builtjapan.com/en/buildings/harumi-flag-sky-duo/) | ヒーロー画像なし（プレースホルダ表示） |
-| [hirakawacho-mori-tower（EN）](https://builtjapan.com/en/buildings/hirakawacho-mori-tower/) | ヒーロー画像なし（プレースホルダ表示） |
 | [hiroshima-station-minamoa（EN）](https://builtjapan.com/en/buildings/hiroshima-station-minamoa/) | ヒーロー画像なし（プレースホルダ表示） |
 | [iidabashi-grand-bloom（EN）](https://builtjapan.com/en/buildings/iidabashi-grand-bloom/) | ヒーロー画像なし（プレースホルダ表示） |
 | [japan-national-stadium（EN）](https://builtjapan.com/en/buildings/japan-national-stadium/) | ヒーロー画像なし（プレースホルダ表示） |
@@ -144,6 +150,7 @@
 | [kita-osaka-extension（EN）](https://builtjapan.com/en/buildings/kita-osaka-extension/) | ヒーロー画像なし（プレースホルダ表示） |
 | [land-axis-tower-saitama（EN）](https://builtjapan.com/en/buildings/land-axis-tower-saitama/) | ヒーロー画像なし（プレースホルダ表示） |
 | [marunouchi-trust-city（EN）](https://builtjapan.com/en/buildings/marunouchi-trust-city/) | ヒーロー画像なし（プレースホルダ表示） |
+| [miyagi-stadium（EN）](https://builtjapan.com/en/buildings/miyagi-stadium/) | ヒーロー画像なし（プレースホルダ表示） |
 | [nihonbashi-nomura-mitsui-tower（EN）](https://builtjapan.com/en/buildings/nihonbashi-nomura-mitsui-tower/) | ヒーロー画像なし（プレースホルダ表示） |
 | [nissay-hamamatsucho-crea-tower（EN）](https://builtjapan.com/en/buildings/nissay-hamamatsucho-crea-tower/) | ヒーロー画像なし（プレースホルダ表示） |
 | [omiya-sonic-city（EN）](https://builtjapan.com/en/buildings/omiya-sonic-city/) | ヒーロー画像なし（プレースホルダ表示） |
@@ -190,6 +197,8 @@
 | [43（EN）](https://builtjapan.com/en/buildings/page/43/) | ヒーロー画像なし（プレースホルダ表示） |
 | [44（EN）](https://builtjapan.com/en/buildings/page/44/) | ヒーロー画像なし（プレースホルダ表示） |
 | [45（EN）](https://builtjapan.com/en/buildings/page/45/) | ヒーロー画像なし（プレースホルダ表示） |
+| [46（EN）](https://builtjapan.com/en/buildings/page/46/) | ヒーロー画像なし（プレースホルダ表示） |
+| [47（EN）](https://builtjapan.com/en/buildings/page/47/) | ヒーロー画像なし（プレースホルダ表示） |
 | [5（EN）](https://builtjapan.com/en/buildings/page/5/) | ヒーロー画像なし（プレースホルダ表示） |
 | [6（EN）](https://builtjapan.com/en/buildings/page/6/) | ヒーロー画像なし（プレースホルダ表示） |
 | [7（EN）](https://builtjapan.com/en/buildings/page/7/) | ヒーロー画像なし（プレースホルダ表示） |
@@ -199,6 +208,8 @@
 | [park-city-musashi-kosugi-station-forest-tower（EN）](https://builtjapan.com/en/buildings/park-city-musashi-kosugi-station-forest-tower/) | ヒーロー画像なし（プレースホルダ表示） |
 | [park-court-shibuya-the-tower（EN）](https://builtjapan.com/en/buildings/park-court-shibuya-the-tower/) | ヒーロー画像なし（プレースホルダ表示） |
 | [park-tower-kachidoki（EN）](https://builtjapan.com/en/buildings/park-tower-kachidoki/) | ヒーロー画像なし（プレースホルダ表示） |
+| [park-tower-shinonome（EN）](https://builtjapan.com/en/buildings/park-tower-shinonome/) | ヒーロー画像なし（プレースホルダ表示） |
+| [sapporo-dome（EN）](https://builtjapan.com/en/buildings/sapporo-dome/) | ヒーロー画像なし（プレースホルダ表示） |
 | [shibuya-fukuras（EN）](https://builtjapan.com/en/buildings/shibuya-fukuras/) | ヒーロー画像なし（プレースホルダ表示） |
 | [shibuya-sakura-stage（EN）](https://builtjapan.com/en/buildings/shibuya-sakura-stage/) | ヒーロー画像なし（プレースホルダ表示） |
 | [shin-tomei-expressway（EN）](https://builtjapan.com/en/buildings/shin-tomei-expressway/) | ヒーロー画像なし（プレースホルダ表示） |
@@ -219,6 +230,7 @@
 | [tornare-nihonbashi-hamacho（EN）](https://builtjapan.com/en/buildings/tornare-nihonbashi-hamacho/) | ヒーロー画像なし（プレースホルダ表示） |
 | [toyosu-foresia（EN）](https://builtjapan.com/en/buildings/toyosu-foresia/) | ヒーロー画像なし（プレースホルダ表示） |
 | [tv-asahi-headquarters（EN）](https://builtjapan.com/en/buildings/tv-asahi-headquarters/) | ヒーロー画像なし（プレースホルダ表示） |
+| [umeda-garden-residence（EN）](https://builtjapan.com/en/buildings/umeda-garden-residence/) | ヒーロー画像なし（プレースホルダ表示） |
 | [urban-net-sapporo-link-tower（EN）](https://builtjapan.com/en/buildings/urban-net-sapporo-link-tower/) | ヒーロー画像なし（プレースホルダ表示） |
 | [utsunomiya-lrt（EN）](https://builtjapan.com/en/buildings/utsunomiya-lrt/) | ヒーロー画像なし（プレースホルダ表示） |
 | [yodobashi-akihabara（EN）](https://builtjapan.com/en/buildings/yodobashi-akihabara/) | ヒーロー画像なし（プレースホルダ表示） |

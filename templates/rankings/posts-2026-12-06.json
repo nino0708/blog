@@ -1,0 +1,82 @@
+[
+ {
+  "id": "r1-height",
+  "lang": "ja",
+  "name": "【クイズ】日本の超高層ビル 高さTOP20",
+  "url": "https://builtjapan.com/database/",
+  "images": "ranking-images-r1-height.zip の r1-height/ja フォルダの 01〜20.jpg をこの順で添付（20位→1位。1位が最後）。写真の出典は同じ zip の credits.md",
+  "text": "【クイズ】日本でいちばん高いビルはどこでしょう？\n\n超高層ビルの高さランキングTOP20を、20位から順に並べました。答えは最後の1枚。\n※展望タワーと建設中のビルは除く\n\nhttps://builtjapan.com/database/"
+ },
+ {
+  "id": "r1-height",
+  "lang": "en",
+  "name": "Quiz: Japan's 20 tallest skyscrapers",
+  "url": "https://builtjapan.com/en/database/",
+  "images": "ranking-images-r1-height.zip の r1-height/en フォルダの 01〜20.jpg をこの順で添付（20位→1位。1位が最後）。写真の出典は同じ zip の credits.md",
+  "text": "Quiz: which is the tallest building in Japan?\n\nWe counted down Japan's 20 tallest skyscrapers from No. 20. The answer is in the last photo.\n(Towers and buildings under construction not included)\n\nhttps://builtjapan.com/en/database/"
+ },
+ {
+  "id": "r2-residence",
+  "lang": "ja",
+  "name": "タワーマンション 高さTOP20",
+  "url": "https://builtjapan.com/database/?type=residence",
+  "images": "ranking-images-r2-residence.zip の r2-residence/ja フォルダの 01〜20.jpg をこの順で添付（1位→20位）。写真の出典は同じ zip の credits.md",
+  "text": "日本のタワーマンション 高さランキングTOP20。\n\n1位は麻布台ヒルズ レジデンスB（262.82m・64階）。20棟の内訳は東京11・大阪5・神奈川3・埼玉1。\nあなたの街のタワマンは入っていますか？\n\nhttps://builtjapan.com/database/?type=residence"
+ },
+ {
+  "id": "r2-residence",
+  "lang": "en",
+  "name": "Japan's 20 tallest residential towers",
+  "url": "https://builtjapan.com/en/database/?type=residence",
+  "images": "ranking-images-r2-residence.zip の r2-residence/en フォルダの 01〜20.jpg をこの順で添付（1位→20位）。写真の出典は同じ zip の credits.md",
+  "text": "Japan's 20 tallest residential towers.\n\nNo. 1 is Azabudai Hills Residence B in Tokyo (262.82 m, 64 floors). Of the 20, 11 are in Tokyo, 5 in Osaka, 3 in Kanagawa and 1 in Saitama.\n\nhttps://builtjapan.com/en/database/?type=residence"
+ },
+ {
+  "id": "r3-floors",
+  "lang": "ja",
+  "name": "ビルの階数TOP20",
+  "url": "https://builtjapan.com/database/",
+  "images": "ranking-images-r3-floors.zip の r3-floors/ja フォルダの 01〜20.jpg をこの順で添付（1位→20位）。写真の出典は同じ zip の credits.md",
+  "text": "日本のビル 階数ランキングTOP20。\n\n1位は横浜ランドマークタワーの地上70階。高さTOP20には入らないタワーマンションが、階数では11棟もランクインします。\n\nhttps://builtjapan.com/database/"
+ },
+ {
+  "id": "r3-floors",
+  "lang": "en",
+  "name": "Japan's buildings with the most floors",
+  "url": "https://builtjapan.com/en/database/",
+  "images": "ranking-images-r3-floors.zip の r3-floors/en フォルダの 01〜20.jpg をこの順で添付（1位→20位）。写真の出典は同じ zip の credits.md",
+  "text": "Japan's 20 buildings with the most floors.\n\nNo. 1 is Yokohama Landmark Tower with 70 floors. Eleven residential towers that miss the height top 20 make this list.\n\nhttps://builtjapan.com/en/database/"
+ },
+ {
+  "id": "r4-2020s",
+  "lang": "ja",
+  "name": "2020年代に完成した超高層ビル 高さTOP20",
+  "url": "https://builtjapan.com/database/?sort=year",
+  "images": "ranking-images-r4-2020s.zip の r4-2020s/ja フォルダの 01〜20.jpg をこの順で添付（1位→20位）。写真の出典は同じ zip の credits.md",
+  "text": "2020年代に完成した超高層ビル 高さランキングTOP20。\n\n1位は麻布台ヒルズ 森JPタワー（325m）。20棟のうち9棟が東京・港区に集まっています。\n\nhttps://builtjapan.com/database/?sort=year"
+ },
+ {
+  "id": "r4-2020s",
+  "lang": "en",
+  "name": "The 20 tallest buildings of the 2020s",
+  "url": "https://builtjapan.com/en/database/?sort=year",
+  "images": "ranking-images-r4-2020s.zip の r4-2020s/en フォルダの 01〜20.jpg をこの順で添付（1位→20位）。写真の出典は同じ zip の credits.md",
+  "text": "The 20 tallest buildings completed in Japan in the 2020s.\n\nNo. 1 is Azabudai Hills Mori JP Tower (325 m). Nine of the 20 stand in Tokyo's Minato City.\n\nhttps://builtjapan.com/en/database/?sort=year"
+ },
+ {
+  "id": "r5-towers",
+  "lang": "ja",
+  "name": "展望タワー・電波塔 高さTOP10",
+  "url": "https://builtjapan.com/database/",
+  "images": "ranking-images-r5-towers.zip の r5-towers/ja フォルダの 01〜10.jpg をこの順で添付（1位→10位）。写真の出典は同じ zip の credits.md",
+  "text": "展望タワー・電波塔の高さランキングTOP10。\n\n東京スカイツリー634m、東京タワー333m、福岡タワー234m。10基のうち7基が1950〜60年代に完成しています。\n\nhttps://builtjapan.com/database/"
+ },
+ {
+  "id": "r5-towers",
+  "lang": "en",
+  "name": "Japan's towers by height",
+  "url": "https://builtjapan.com/en/database/",
+  "images": "ranking-images-r5-towers.zip の r5-towers/en フォルダの 01〜10.jpg をこの順で添付（1位→10位）。写真の出典は同じ zip の credits.md",
+  "text": "Japan's observation and broadcast towers, ranked by height.\n\nTokyo Skytree 634 m, Tokyo Tower 333 m, Fukuoka Tower 234 m. Seven of the ten were completed in the 1950s and '60s.\n\nhttps://builtjapan.com/en/database/"
+ }
+]
