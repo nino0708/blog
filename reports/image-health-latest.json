@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-08T08:25:14.775865+09:00",
+  "checkedAt": "2026-12-09T08:22:20.989508+09:00",
   "pages": [
     {
       "url": "https://builtjapan.com/buildings/",
@@ -338,6 +338,13 @@
       "detail": "ヒーロー画像なし（プレースホルダ表示）"
     },
     {
+      "url": "https://builtjapan.com/buildings/page/48/",
+      "slug": "48",
+      "lang": "ja",
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
       "url": "https://builtjapan.com/en/buildings/page/2/",
       "slug": "2",
       "lang": "en",
@@ -658,6 +665,83 @@
       "lang": "en",
       "state": "missing",
       "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/page/48/",
+      "slug": "48",
+      "lang": "en",
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/brillia-towers-meguro/",
+      "slug": "brillia-towers-meguro",
+      "lang": "ja",
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/brillia-towers-meguro/",
+      "slug": "brillia-towers-meguro",
+      "lang": "en",
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/proud-tower-shinonome/",
+      "slug": "proud-tower-shinonome",
+      "lang": "ja",
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Proud_Tower_Shinonome_Canal_Court_2023-10-19.jpg/1280px-Proud_Tower_Shinonome_Canal_Court_2023-10-19.jpg"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/proud-tower-shinonome/",
+      "slug": "proud-tower-shinonome",
+      "lang": "en",
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Proud_Tower_Shinonome_Canal_Court_2023-10-19.jpg/1280px-Proud_Tower_Shinonome_Canal_Court_2023-10-19.jpg"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/shibaura-island-cape-tower/",
+      "slug": "shibaura-island-cape-tower",
+      "lang": "ja",
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Shibaura_Island_Cape_Tower_2012_Tokyo.jpg/960px-Shibaura_Island_Cape_Tower_2012_Tokyo.jpg"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/shibaura-island-cape-tower/",
+      "slug": "shibaura-island-cape-tower",
+      "lang": "en",
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Shibaura_Island_Cape_Tower_2012_Tokyo.jpg/960px-Shibaura_Island_Cape_Tower_2012_Tokyo.jpg"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/toyosu-front/",
+      "slug": "toyosu-front",
+      "lang": "ja",
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/toyosu-front/",
+      "slug": "toyosu-front",
+      "lang": "en",
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/urban-dock-park-city-toyosu/",
+      "slug": "urban-dock-park-city-toyosu",
+      "lang": "ja",
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Park_City_Toyosu_Tokyo.JPG/960px-Park_City_Toyosu_Tokyo.JPG"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/urban-dock-park-city-toyosu/",
+      "slug": "urban-dock-park-city-toyosu",
+      "lang": "en",
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Park_City_Toyosu_Tokyo.JPG/960px-Park_City_Toyosu_Tokyo.JPG"
     },
     {
       "url": "https://builtjapan.com/buildings/coredo-nihonbashi/",

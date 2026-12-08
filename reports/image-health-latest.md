@@ -1,9 +1,9 @@
 # Built Japan 画像ヘルスチェック
 
-- 実行: 2026-12-08 08:25 JST
-- 対象: 公開済み記事 1082 ページ（https://builtjapan.com）
-- 正常表示: 854 / 1082（78.9%）
-- **要対応: 228 件**（画像なし 228 / 壊れ 0 / ページ異常 0）
+- 実行: 2026-12-09 08:22 JST
+- 対象: 公開済み記事 1094 ページ（https://builtjapan.com）
+- 正常表示: 860 / 1094（78.6%）
+- **要対応: 234 件**（画像なし 234 / 壊れ 0 / ページ異常 0）
 
 ## 画像なし（heroImage未設定 → グレーのプレースホルダ）
 
@@ -15,6 +15,7 @@
 | [atc-osaka（JA）](https://builtjapan.com/buildings/atc-osaka/) | ヒーロー画像なし（プレースホルダ表示） |
 | [bayz-tower-and-garden（JA）](https://builtjapan.com/buildings/bayz-tower-and-garden/) | ヒーロー画像なし（プレースホルダ表示） |
 | [brillia-hamarikyu（JA）](https://builtjapan.com/buildings/brillia-hamarikyu/) | ヒーロー画像なし（プレースホルダ表示） |
+| [brillia-towers-meguro（JA）](https://builtjapan.com/buildings/brillia-towers-meguro/) | ヒーロー画像なし（プレースホルダ表示） |
 | [cielia-tower-nakanoshima（JA）](https://builtjapan.com/buildings/cielia-tower-nakanoshima/) | ヒーロー画像なし（プレースホルダ表示） |
 | [city-tower-osaka-tenma（JA）](https://builtjapan.com/buildings/city-tower-osaka-tenma/) | ヒーロー画像なし（プレースホルダ表示） |
 | [commore-yotsuya（JA）](https://builtjapan.com/buildings/commore-yotsuya/) | ヒーロー画像なし（プレースホルダ表示） |
@@ -85,6 +86,7 @@
 | [45（JA）](https://builtjapan.com/buildings/page/45/) | ヒーロー画像なし（プレースホルダ表示） |
 | [46（JA）](https://builtjapan.com/buildings/page/46/) | ヒーロー画像なし（プレースホルダ表示） |
 | [47（JA）](https://builtjapan.com/buildings/page/47/) | ヒーロー画像なし（プレースホルダ表示） |
+| [48（JA）](https://builtjapan.com/buildings/page/48/) | ヒーロー画像なし（プレースホルダ表示） |
 | [5（JA）](https://builtjapan.com/buildings/page/5/) | ヒーロー画像なし（プレースホルダ表示） |
 | [6（JA）](https://builtjapan.com/buildings/page/6/) | ヒーロー画像なし（プレースホルダ表示） |
 | [7（JA）](https://builtjapan.com/buildings/page/7/) | ヒーロー画像なし（プレースホルダ表示） |
@@ -115,6 +117,7 @@
 | [tokyo-world-gate-akasaka（JA）](https://builtjapan.com/buildings/tokyo-world-gate-akasaka/) | ヒーロー画像なし（プレースホルダ表示） |
 | [tornare-nihonbashi-hamacho（JA）](https://builtjapan.com/buildings/tornare-nihonbashi-hamacho/) | ヒーロー画像なし（プレースホルダ表示） |
 | [toyosu-foresia（JA）](https://builtjapan.com/buildings/toyosu-foresia/) | ヒーロー画像なし（プレースホルダ表示） |
+| [toyosu-front（JA）](https://builtjapan.com/buildings/toyosu-front/) | ヒーロー画像なし（プレースホルダ表示） |
 | [tv-asahi-headquarters（JA）](https://builtjapan.com/buildings/tv-asahi-headquarters/) | ヒーロー画像なし（プレースホルダ表示） |
 | [umeda-garden-residence（JA）](https://builtjapan.com/buildings/umeda-garden-residence/) | ヒーロー画像なし（プレースホルダ表示） |
 | [urban-net-sapporo-link-tower（JA）](https://builtjapan.com/buildings/urban-net-sapporo-link-tower/) | ヒーロー画像なし（プレースホルダ表示） |
@@ -129,6 +132,7 @@
 | [atc-osaka（EN）](https://builtjapan.com/en/buildings/atc-osaka/) | ヒーロー画像なし（プレースホルダ表示） |
 | [bayz-tower-and-garden（EN）](https://builtjapan.com/en/buildings/bayz-tower-and-garden/) | ヒーロー画像なし（プレースホルダ表示） |
 | [brillia-hamarikyu（EN）](https://builtjapan.com/en/buildings/brillia-hamarikyu/) | ヒーロー画像なし（プレースホルダ表示） |
+| [brillia-towers-meguro（EN）](https://builtjapan.com/en/buildings/brillia-towers-meguro/) | ヒーロー画像なし（プレースホルダ表示） |
 | [cielia-tower-nakanoshima（EN）](https://builtjapan.com/en/buildings/cielia-tower-nakanoshima/) | ヒーロー画像なし（プレースホルダ表示） |
 | [city-tower-osaka-tenma（EN）](https://builtjapan.com/en/buildings/city-tower-osaka-tenma/) | ヒーロー画像なし（プレースホルダ表示） |
 | [commore-yotsuya（EN）](https://builtjapan.com/en/buildings/commore-yotsuya/) | ヒーロー画像なし（プレースホルダ表示） |
@@ -199,6 +203,7 @@
 | [45（EN）](https://builtjapan.com/en/buildings/page/45/) | ヒーロー画像なし（プレースホルダ表示） |
 | [46（EN）](https://builtjapan.com/en/buildings/page/46/) | ヒーロー画像なし（プレースホルダ表示） |
 | [47（EN）](https://builtjapan.com/en/buildings/page/47/) | ヒーロー画像なし（プレースホルダ表示） |
+| [48（EN）](https://builtjapan.com/en/buildings/page/48/) | ヒーロー画像なし（プレースホルダ表示） |
 | [5（EN）](https://builtjapan.com/en/buildings/page/5/) | ヒーロー画像なし（プレースホルダ表示） |
 | [6（EN）](https://builtjapan.com/en/buildings/page/6/) | ヒーロー画像なし（プレースホルダ表示） |
 | [7（EN）](https://builtjapan.com/en/buildings/page/7/) | ヒーロー画像なし（プレースホルダ表示） |
@@ -229,6 +234,7 @@
 | [tokyo-world-gate-akasaka（EN）](https://builtjapan.com/en/buildings/tokyo-world-gate-akasaka/) | ヒーロー画像なし（プレースホルダ表示） |
 | [tornare-nihonbashi-hamacho（EN）](https://builtjapan.com/en/buildings/tornare-nihonbashi-hamacho/) | ヒーロー画像なし（プレースホルダ表示） |
 | [toyosu-foresia（EN）](https://builtjapan.com/en/buildings/toyosu-foresia/) | ヒーロー画像なし（プレースホルダ表示） |
+| [toyosu-front（EN）](https://builtjapan.com/en/buildings/toyosu-front/) | ヒーロー画像なし（プレースホルダ表示） |
 | [tv-asahi-headquarters（EN）](https://builtjapan.com/en/buildings/tv-asahi-headquarters/) | ヒーロー画像なし（プレースホルダ表示） |
 | [umeda-garden-residence（EN）](https://builtjapan.com/en/buildings/umeda-garden-residence/) | ヒーロー画像なし（プレースホルダ表示） |
 | [urban-net-sapporo-link-tower（EN）](https://builtjapan.com/en/buildings/urban-net-sapporo-link-tower/) | ヒーロー画像なし（プレースホルダ表示） |
