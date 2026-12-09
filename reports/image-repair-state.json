@@ -624,8 +624,9 @@
     "reason": "記事mdが見つからない"
   },
   "park-tower-shinonome": {
-    "attempts": 2,
-    "reason": "確信できる外観画像が見つからない"
+    "attempts": 3,
+    "reason": "確信できる外観画像が見つからない",
+    "gaveUp": true
   },
   "48": {
     "attempts": 3,
@@ -633,11 +634,11 @@
     "reason": "記事mdが見つからない"
   },
   "brillia-towers-meguro": {
-    "attempts": 1,
+    "attempts": 2,
     "reason": "確信できる外観画像が見つからない"
   },
   "toyosu-front": {
-    "attempts": 1,
+    "attempts": 2,
     "reason": "確信できる外観画像が見つからない"
   }
 }

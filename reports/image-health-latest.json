@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-09T08:22:20.989508+09:00",
+  "checkedAt": "2026-12-10T08:23:18.884673+09:00",
   "pages": [
     {
       "url": "https://builtjapan.com/buildings/",
@@ -672,6 +672,76 @@
       "lang": "en",
       "state": "missing",
       "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/hiroshima-peace-memorial-museum/",
+      "slug": "hiroshima-peace-memorial-museum",
+      "lang": "ja",
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Hiroshima_Peace_Memorial_Museum_2008_01.JPG/1280px-Hiroshima_Peace_Memorial_Museum_2008_01.JPG"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/hiroshima-peace-memorial-museum/",
+      "slug": "hiroshima-peace-memorial-museum",
+      "lang": "en",
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Hiroshima_Peace_Memorial_Museum_2008_01.JPG/1280px-Hiroshima_Peace_Memorial_Museum_2008_01.JPG"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/kanagawa-prefectural-government/",
+      "slug": "kanagawa-prefectural-government",
+      "lang": "ja",
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/2024_Kanagawa_Prefectural_Government_Office_%282%29.jpg/1280px-2024_Kanagawa_Prefectural_Government_Office_%282%29.jpg"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/kanagawa-prefectural-government/",
+      "slug": "kanagawa-prefectural-government",
+      "lang": "en",
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/2024_Kanagawa_Prefectural_Government_Office_%282%29.jpg/1280px-2024_Kanagawa_Prefectural_Government_Office_%282%29.jpg"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/national-new-art-museum-tokyo/",
+      "slug": "national-new-art-museum-tokyo",
+      "lang": "ja",
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/2018_National_Art_Center%2C_Tokyo_2.jpg/1280px-2018_National_Art_Center%2C_Tokyo_2.jpg"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/national-new-art-museum-tokyo/",
+      "slug": "national-new-art-museum-tokyo",
+      "lang": "en",
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/2018_National_Art_Center%2C_Tokyo_2.jpg/1280px-2018_National_Art_Center%2C_Tokyo_2.jpg"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/national-theater-tokyo/",
+      "slug": "national-theater-tokyo",
+      "lang": "ja",
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/2018_National_Theatre_of_Japan.jpg/1280px-2018_National_Theatre_of_Japan.jpg"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/national-theater-tokyo/",
+      "slug": "national-theater-tokyo",
+      "lang": "en",
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/2018_National_Theatre_of_Japan.jpg/1280px-2018_National_Theatre_of_Japan.jpg"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/osaka-central-public-hall/",
+      "slug": "osaka-central-public-hall",
+      "lang": "ja",
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Osaka_City_Central_Public_Hall_main_facade_2026_dllu.jpg/1280px-Osaka_City_Central_Public_Hall_main_facade_2026_dllu.jpg"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/osaka-central-public-hall/",
+      "slug": "osaka-central-public-hall",
+      "lang": "en",
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Osaka_City_Central_Public_Hall_main_facade_2026_dllu.jpg/1280px-Osaka_City_Central_Public_Hall_main_facade_2026_dllu.jpg"
     },
     {
       "url": "https://builtjapan.com/buildings/brillia-towers-meguro/",
@@ -2330,14 +2400,14 @@
       "slug": "meiko-triton",
       "lang": "ja",
       "state": "ok",
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Meiko_Triton_20171008A.jpg/1280px-Meiko_Triton_20171008A.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Meiko_Triton_20171111A.jpg/1280px-Meiko_Triton_20171111A.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     },
     {
       "url": "https://builtjapan.com/en/buildings/meiko-triton/",
       "slug": "meiko-triton",
       "lang": "en",
       "state": "ok",
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Meiko_Triton_20171008A.jpg/1280px-Meiko_Triton_20171008A.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Meiko_Triton_20171111A.jpg/1280px-Meiko_Triton_20171111A.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     },
     {
       "url": "https://builtjapan.com/buildings/saitama-super-arena/",
@@ -5550,14 +5620,14 @@
       "slug": "kachidoki-the-tower",
       "lang": "ja",
       "state": "ok",
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/KACHIDOKI_THE_TOWER_2.jpg/1280px-KACHIDOKI_THE_TOWER_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/KACHIDOKI_THE_TOWER_1.jpg/1280px-KACHIDOKI_THE_TOWER_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     },
     {
       "url": "https://builtjapan.com/en/buildings/kachidoki-the-tower/",
       "slug": "kachidoki-the-tower",
       "lang": "en",
       "state": "ok",
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/KACHIDOKI_THE_TOWER_2.jpg/1280px-KACHIDOKI_THE_TOWER_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/KACHIDOKI_THE_TOWER_1.jpg/1280px-KACHIDOKI_THE_TOWER_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     },
     {
       "url": "https://builtjapan.com/buildings/marunouchi-eiraku-building/",
