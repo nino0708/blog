@@ -4802,6 +4802,51 @@
       "area": "江東区",
       "angle": "2008年・53F・1481戸・IHI三井不動産レジデンシャル・ららぽーと豊洲隣接",
       "status": "done"
+    },
+    {
+      "id": 536,
+      "category": "office",
+      "title": "神奈川県庁本庁舎",
+      "slug": "kanagawa-prefectural-government",
+      "area": "横浜市中区",
+      "angle": "1928年・5階+塔屋・高さ48.6m・帝冠様式先駆け・重要文化財2019・キングの塔",
+      "status": "done"
+    },
+    {
+      "id": 537,
+      "category": "office",
+      "title": "国立新美術館",
+      "slug": "national-new-art-museum-tokyo",
+      "area": "港区",
+      "angle": "2007年開館・黒川紀章設計・延床49830m²・波形ガラスファサード・コレクションなし",
+      "status": "done"
+    },
+    {
+      "id": 538,
+      "category": "office",
+      "title": "広島平和記念資料館",
+      "slug": "hiroshima-peace-memorial-museum",
+      "area": "広島市中区",
+      "angle": "1955年・丹下健三設計・ピロティ構造・原爆ドームとの視軸・戦後建築初の重文2006",
+      "status": "done"
+    },
+    {
+      "id": 539,
+      "category": "office",
+      "title": "大阪市中央公会堂",
+      "slug": "osaka-central-public-hall",
+      "area": "大阪市北区",
+      "angle": "1918年・辰野金吾監修・ネオルネサンス・岩本栄之助寄附・重要文化財2002",
+      "status": "done"
+    },
+    {
+      "id": 540,
+      "category": "office",
+      "title": "国立劇場",
+      "slug": "national-theater-tokyo",
+      "area": "千代田区",
+      "angle": "1966年・岩本博行/竹中工務店設計・正倉院校倉造モチーフ・建て替え中",
+      "status": "done"
     }
   ]
 }

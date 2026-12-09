@@ -1238,5 +1238,30 @@
     "slug": "kanden-building-nakanoshima",
     "postedAt": "2026-12-08",
     "type": "quiz"
+  },
+  {
+    "slug": "brillia-towers-meguro",
+    "postedAt": "2026-12-09",
+    "type": "intro"
+  },
+  {
+    "slug": "kita-osaka-extension",
+    "postedAt": "2026-12-09",
+    "type": "intro"
+  },
+  {
+    "slug": "kobe-sannomiya-hankyu",
+    "postedAt": "2026-12-09",
+    "type": "intro"
+  },
+  {
+    "slug": "kudan-kaikan-terrace",
+    "postedAt": "2026-12-09",
+    "type": "intro"
+  },
+  {
+    "slug": "lazona-kawasaki",
+    "postedAt": "2026-12-09",
+    "type": "quiz"
   }
 ]
