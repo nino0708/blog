@@ -2991,14 +2991,6 @@
       "angle": "大阪・新世界のシンボルタワー。内藤多仲構造設計、1956年竣工、高さ103m"
     },
     {
-      "id": 333,
-      "slug": "yokohama-bay-bridge",
-      "title": "横浜ベイブリッジ",
-      "category": "buildings",
-      "status": "done",
-      "angle": "横浜港横断の斜張橋。1989年開通、全長860m、主塔172m、大野美代子美観設計"
-    },
-    {
       "id": 334,
       "slug": "makuhari-messe",
       "title": "幕張メッセ",
@@ -3505,15 +3497,6 @@
       "slug": "elza-tower-55",
       "area": "川口市",
       "angle": "竣工〜2004年まで日本一高い住宅だった埼玉の55階建て超高層マンション",
-      "status": "done"
-    },
-    {
-      "id": 387,
-      "category": "office",
-      "title": "Dタワー西新宿",
-      "slug": "d-tower-nishi-shinjuku",
-      "area": "新宿区",
-      "angle": "大和ハウス工業開発の複合タワー（オフィス・サービスアパートメント・保育所）",
       "status": "done"
     },
     {
@@ -4363,15 +4346,6 @@
       "status": "done"
     },
     {
-      "id": 482,
-      "category": "office",
-      "title": "大阪府咲洲庁舎（さきしまコスモタワー）",
-      "slug": "osaka-sakishima-cosmo-tower",
-      "area": "大阪市住之江区",
-      "angle": "1995年竣工・地上55階・高さ256m。旧WTCコスモタワーが2010年に大阪府庁舎に転用された関西超高層の歴史的建物",
-      "status": "done"
-    },
-    {
       "id": 483,
       "category": "office",
       "title": "東京ミッドタウン・タワー",
@@ -4387,24 +4361,6 @@
       "slug": "kobe-city-hall",
       "area": "神戸市中央区",
       "angle": "1989年竣工・地上30階・高さ125m。阪神・淡路大震災で軽微な損傷にとどまり復旧拠点として機能した神戸市庁舎",
-      "status": "done"
-    },
-    {
-      "id": 485,
-      "category": "office",
-      "title": "日本橋野村三井タワー",
-      "slug": "nihonbashi-nomura-mitsui-tower",
-      "area": "中央区",
-      "angle": "2026年竣工・地上52階・高さ約284m。三井不動産・野村不動産共同開発の日本橋複合タワー",
-      "status": "done"
-    },
-    {
-      "id": 486,
-      "category": "residence",
-      "title": "としまエコミューゼタウン",
-      "slug": "toshima-ecomuse-town",
-      "area": "豊島区",
-      "angle": "2015年竣工・地上49階・高さ189m。豊島区役所と分譲マンションの合築という日本初のスキーム。設計：日本設計、外観監修：隈研吾",
       "status": "done"
     },
     {
