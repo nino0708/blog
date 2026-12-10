@@ -1263,5 +1263,55 @@
     "slug": "lazona-kawasaki",
     "postedAt": "2026-12-09",
     "type": "quiz"
+  },
+  {
+    "slug": "urban-net-sapporo-link-tower",
+    "postedAt": "2026-12-11",
+    "type": "intro"
+  },
+  {
+    "slug": "park-tower-kitahama",
+    "postedAt": "2026-12-11",
+    "type": "intro"
+  },
+  {
+    "slug": "namba-skyo",
+    "postedAt": "2026-12-11",
+    "type": "intro"
+  },
+  {
+    "slug": "osaka-international-convention-center",
+    "postedAt": "2026-12-11",
+    "type": "intro"
+  },
+  {
+    "slug": "tornare-nihonbashi-hamacho",
+    "postedAt": "2026-12-11",
+    "type": "quiz"
+  },
+  {
+    "slug": "yokohama-dia-building",
+    "postedAt": "2026-12-10",
+    "type": "intro"
+  },
+  {
+    "slug": "sis-rinku-tower",
+    "postedAt": "2026-12-10",
+    "type": "intro"
+  },
+  {
+    "slug": "shiodome-media-tower",
+    "postedAt": "2026-12-10",
+    "type": "intro"
+  },
+  {
+    "slug": "ochanomizu-solacity",
+    "postedAt": "2026-12-10",
+    "type": "intro"
+  },
+  {
+    "slug": "shinjuku-nomura-building",
+    "postedAt": "2026-12-10",
+    "type": "quiz"
   }
 ]
