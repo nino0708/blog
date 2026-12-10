@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-10T08:23:18.884673+09:00",
+  "checkedAt": "2026-12-11T08:21:34.689890+09:00",
   "pages": [
     {
       "url": "https://builtjapan.com/buildings/",
@@ -345,6 +345,13 @@
       "detail": "ヒーロー画像なし（プレースホルダ表示）"
     },
     {
+      "url": "https://builtjapan.com/buildings/page/49/",
+      "slug": "49",
+      "lang": "ja",
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
       "url": "https://builtjapan.com/en/buildings/page/2/",
       "slug": "2",
       "lang": "en",
@@ -672,6 +679,97 @@
       "lang": "en",
       "state": "missing",
       "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/page/49/",
+      "slug": "49",
+      "lang": "en",
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/hakata-connected/",
+      "slug": "hakata-connected",
+      "lang": "ja",
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/hakata-connected/",
+      "slug": "hakata-connected",
+      "lang": "en",
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/hyatt-regency-tokyo/",
+      "slug": "hyatt-regency-tokyo",
+      "lang": "ja",
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/8/87/Hyatt-Regency-Tokyo-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/hyatt-regency-tokyo/",
+      "slug": "hyatt-regency-tokyo",
+      "lang": "en",
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/8/87/Hyatt-Regency-Tokyo-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/national-museum-western-art-tokyo/",
+      "slug": "national-museum-western-art-tokyo",
+      "lang": "ja",
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/National_museum_of_western_art05s3200.jpg/1280px-National_museum_of_western_art05s3200.jpg"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/national-museum-western-art-tokyo/",
+      "slug": "national-museum-western-art-tokyo",
+      "lang": "en",
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/National_museum_of_western_art05s3200.jpg/1280px-National_museum_of_western_art05s3200.jpg"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/nishikyushu-shinkansen/",
+      "slug": "nishikyushu-shinkansen",
+      "lang": "ja",
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/nishikyushu-shinkansen/",
+      "slug": "nishikyushu-shinkansen",
+      "lang": "en",
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/ritz-carlton-osaka/",
+      "slug": "ritz-carlton-osaka",
+      "lang": "ja",
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Ritz-Carlton_Osaka_20091223-001.jpg/1280px-Ritz-Carlton_Osaka_20091223-001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/ritz-carlton-osaka/",
+      "slug": "ritz-carlton-osaka",
+      "lang": "en",
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Ritz-Carlton_Osaka_20091223-001.jpg/1280px-Ritz-Carlton_Osaka_20091223-001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/yodoyabashi-gate-tower/",
+      "slug": "yodoyabashi-gate-tower",
+      "lang": "ja",
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Yodoyabashi_Gate_Tower_on_24th_December_2025.jpg/960px-Yodoyabashi_Gate_Tower_on_24th_December_2025.jpg"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/yodoyabashi-gate-tower/",
+      "slug": "yodoyabashi-gate-tower",
+      "lang": "en",
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Yodoyabashi_Gate_Tower_on_24th_December_2025.jpg/960px-Yodoyabashi_Gate_Tower_on_24th_December_2025.jpg"
     },
     {
       "url": "https://builtjapan.com/buildings/hiroshima-peace-memorial-museum/",
@@ -1980,14 +2078,14 @@
       "slug": "kanda-square",
       "lang": "ja",
       "state": "ok",
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/KANDA_SQUARE-5.jpg/1280px-KANDA_SQUARE-5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/KANDA_SQUARE-2.jpg/1280px-KANDA_SQUARE-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     },
     {
       "url": "https://builtjapan.com/en/buildings/kanda-square/",
       "slug": "kanda-square",
       "lang": "en",
       "state": "ok",
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/KANDA_SQUARE-5.jpg/1280px-KANDA_SQUARE-5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/KANDA_SQUARE-2.jpg/1280px-KANDA_SQUARE-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     },
     {
       "url": "https://builtjapan.com/buildings/osaki-bright-tower/",

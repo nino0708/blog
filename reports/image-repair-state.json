@@ -634,11 +634,26 @@
     "reason": "記事mdが見つからない"
   },
   "brillia-towers-meguro": {
-    "attempts": 2,
-    "reason": "確信できる外観画像が見つからない"
+    "attempts": 3,
+    "reason": "確信できる外観画像が見つからない",
+    "gaveUp": true
   },
   "toyosu-front": {
-    "attempts": 2,
+    "attempts": 3,
+    "reason": "確信できる外観画像が見つからない",
+    "gaveUp": true
+  },
+  "49": {
+    "attempts": 3,
+    "gaveUp": true,
+    "reason": "記事mdが見つからない"
+  },
+  "hakata-connected": {
+    "attempts": 1,
+    "reason": "確信できる外観画像が見つからない"
+  },
+  "nishikyushu-shinkansen": {
+    "attempts": 1,
     "reason": "確信できる外観画像が見つからない"
   }
 }

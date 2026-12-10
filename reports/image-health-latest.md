@@ -1,9 +1,9 @@
 # Built Japan 画像ヘルスチェック
 
-- 実行: 2026-12-10 08:23 JST
-- 対象: 公開済み記事 1104 ページ（https://builtjapan.com）
-- 正常表示: 870 / 1104（78.8%）
-- **要対応: 234 件**（画像なし 234 / 壊れ 0 / ページ異常 0）
+- 実行: 2026-12-11 08:21 JST
+- 対象: 公開済み記事 1118 ページ（https://builtjapan.com）
+- 正常表示: 878 / 1118（78.5%）
+- **要対応: 240 件**（画像なし 240 / 壊れ 0 / ページ異常 0）
 
 ## 画像なし（heroImage未設定 → グレーのプレースホルダ）
 
@@ -27,6 +27,7 @@
 | [gifu-media-cosmos（JA）](https://builtjapan.com/buildings/gifu-media-cosmos/) | ヒーロー画像なし（プレースホルダ表示） |
 | [grand-prince-hotel-shin-takanawa（JA）](https://builtjapan.com/buildings/grand-prince-hotel-shin-takanawa/) | ヒーロー画像なし（プレースホルダ表示） |
 | [granpark-tower（JA）](https://builtjapan.com/buildings/granpark-tower/) | ヒーロー画像なし（プレースホルダ表示） |
+| [hakata-connected（JA）](https://builtjapan.com/buildings/hakata-connected/) | ヒーロー画像なし（プレースホルダ表示） |
 | [harumi-flag-sky-duo（JA）](https://builtjapan.com/buildings/harumi-flag-sky-duo/) | ヒーロー画像なし（プレースホルダ表示） |
 | [hiroshima-station-minamoa（JA）](https://builtjapan.com/buildings/hiroshima-station-minamoa/) | ヒーロー画像なし（プレースホルダ表示） |
 | [iidabashi-grand-bloom（JA）](https://builtjapan.com/buildings/iidabashi-grand-bloom/) | ヒーロー画像なし（プレースホルダ表示） |
@@ -39,6 +40,7 @@
 | [marunouchi-trust-city（JA）](https://builtjapan.com/buildings/marunouchi-trust-city/) | ヒーロー画像なし（プレースホルダ表示） |
 | [miyagi-stadium（JA）](https://builtjapan.com/buildings/miyagi-stadium/) | ヒーロー画像なし（プレースホルダ表示） |
 | [nihonbashi-nomura-mitsui-tower（JA）](https://builtjapan.com/buildings/nihonbashi-nomura-mitsui-tower/) | ヒーロー画像なし（プレースホルダ表示） |
+| [nishikyushu-shinkansen（JA）](https://builtjapan.com/buildings/nishikyushu-shinkansen/) | ヒーロー画像なし（プレースホルダ表示） |
 | [nissay-hamamatsucho-crea-tower（JA）](https://builtjapan.com/buildings/nissay-hamamatsucho-crea-tower/) | ヒーロー画像なし（プレースホルダ表示） |
 | [omiya-sonic-city（JA）](https://builtjapan.com/buildings/omiya-sonic-city/) | ヒーロー画像なし（プレースホルダ表示） |
 | [orix-honmachi-building（JA）](https://builtjapan.com/buildings/orix-honmachi-building/) | ヒーロー画像なし（プレースホルダ表示） |
@@ -87,6 +89,7 @@
 | [46（JA）](https://builtjapan.com/buildings/page/46/) | ヒーロー画像なし（プレースホルダ表示） |
 | [47（JA）](https://builtjapan.com/buildings/page/47/) | ヒーロー画像なし（プレースホルダ表示） |
 | [48（JA）](https://builtjapan.com/buildings/page/48/) | ヒーロー画像なし（プレースホルダ表示） |
+| [49（JA）](https://builtjapan.com/buildings/page/49/) | ヒーロー画像なし（プレースホルダ表示） |
 | [5（JA）](https://builtjapan.com/buildings/page/5/) | ヒーロー画像なし（プレースホルダ表示） |
 | [6（JA）](https://builtjapan.com/buildings/page/6/) | ヒーロー画像なし（プレースホルダ表示） |
 | [7（JA）](https://builtjapan.com/buildings/page/7/) | ヒーロー画像なし（プレースホルダ表示） |
@@ -144,6 +147,7 @@
 | [gifu-media-cosmos（EN）](https://builtjapan.com/en/buildings/gifu-media-cosmos/) | ヒーロー画像なし（プレースホルダ表示） |
 | [grand-prince-hotel-shin-takanawa（EN）](https://builtjapan.com/en/buildings/grand-prince-hotel-shin-takanawa/) | ヒーロー画像なし（プレースホルダ表示） |
 | [granpark-tower（EN）](https://builtjapan.com/en/buildings/granpark-tower/) | ヒーロー画像なし（プレースホルダ表示） |
+| [hakata-connected（EN）](https://builtjapan.com/en/buildings/hakata-connected/) | ヒーロー画像なし（プレースホルダ表示） |
 | [harumi-flag-sky-duo（EN）](https://builtjapan.com/en/buildings/harumi-flag-sky-duo/) | ヒーロー画像なし（プレースホルダ表示） |
 | [hiroshima-station-minamoa（EN）](https://builtjapan.com/en/buildings/hiroshima-station-minamoa/) | ヒーロー画像なし（プレースホルダ表示） |
 | [iidabashi-grand-bloom（EN）](https://builtjapan.com/en/buildings/iidabashi-grand-bloom/) | ヒーロー画像なし（プレースホルダ表示） |
@@ -156,6 +160,7 @@
 | [marunouchi-trust-city（EN）](https://builtjapan.com/en/buildings/marunouchi-trust-city/) | ヒーロー画像なし（プレースホルダ表示） |
 | [miyagi-stadium（EN）](https://builtjapan.com/en/buildings/miyagi-stadium/) | ヒーロー画像なし（プレースホルダ表示） |
 | [nihonbashi-nomura-mitsui-tower（EN）](https://builtjapan.com/en/buildings/nihonbashi-nomura-mitsui-tower/) | ヒーロー画像なし（プレースホルダ表示） |
+| [nishikyushu-shinkansen（EN）](https://builtjapan.com/en/buildings/nishikyushu-shinkansen/) | ヒーロー画像なし（プレースホルダ表示） |
 | [nissay-hamamatsucho-crea-tower（EN）](https://builtjapan.com/en/buildings/nissay-hamamatsucho-crea-tower/) | ヒーロー画像なし（プレースホルダ表示） |
 | [omiya-sonic-city（EN）](https://builtjapan.com/en/buildings/omiya-sonic-city/) | ヒーロー画像なし（プレースホルダ表示） |
 | [orix-honmachi-building（EN）](https://builtjapan.com/en/buildings/orix-honmachi-building/) | ヒーロー画像なし（プレースホルダ表示） |
@@ -204,6 +209,7 @@
 | [46（EN）](https://builtjapan.com/en/buildings/page/46/) | ヒーロー画像なし（プレースホルダ表示） |
 | [47（EN）](https://builtjapan.com/en/buildings/page/47/) | ヒーロー画像なし（プレースホルダ表示） |
 | [48（EN）](https://builtjapan.com/en/buildings/page/48/) | ヒーロー画像なし（プレースホルダ表示） |
+| [49（EN）](https://builtjapan.com/en/buildings/page/49/) | ヒーロー画像なし（プレースホルダ表示） |
 | [5（EN）](https://builtjapan.com/en/buildings/page/5/) | ヒーロー画像なし（プレースホルダ表示） |
 | [6（EN）](https://builtjapan.com/en/buildings/page/6/) | ヒーロー画像なし（プレースホルダ表示） |
 | [7（EN）](https://builtjapan.com/en/buildings/page/7/) | ヒーロー画像なし（プレースホルダ表示） |
