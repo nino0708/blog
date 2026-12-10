@@ -4847,6 +4847,60 @@
       "area": "千代田区",
       "angle": "1966年・岩本博行/竹中工務店設計・正倉院校倉造モチーフ・建て替え中",
       "status": "done"
+    },
+    {
+      "id": 541,
+      "category": "office",
+      "title": "国立西洋美術館",
+      "slug": "national-museum-western-art-tokyo",
+      "area": "台東区",
+      "angle": "1959年・ル・コルビュジエ設計・UNESCO世界遺産2016年・無限成長美術館",
+      "status": "done"
+    },
+    {
+      "id": 542,
+      "category": "railway",
+      "title": "西九州新幹線（かもめ）",
+      "slug": "nishikyushu-shinkansen",
+      "area": "佐賀県・長崎県",
+      "angle": "2022年9月開業・武雄温泉〜長崎66km・フル規格延伸問題",
+      "status": "done"
+    },
+    {
+      "id": 543,
+      "category": "office",
+      "title": "博多コネクティッド（コネクトスクエア博多）",
+      "slug": "hakata-connected",
+      "area": "福岡市博多区",
+      "angle": "2024年・旧福岡東合同庁舎跡地・JR九州主導の再開発・12階",
+      "status": "done"
+    },
+    {
+      "id": 544,
+      "category": "office",
+      "title": "ハイアットリージェンシー東京",
+      "slug": "hyatt-regency-tokyo",
+      "area": "新宿区",
+      "angle": "1980年・28階116m・旧センチュリーハイアット東京・西新宿高層ホテル群",
+      "status": "done"
+    },
+    {
+      "id": 545,
+      "category": "office",
+      "title": "リッツカールトン大阪",
+      "slug": "ritz-carlton-osaka",
+      "area": "大阪市北区",
+      "angle": "1997年・ハービスOSAKA内・40階189.7m・日本初リッツカールトン",
+      "status": "done"
+    },
+    {
+      "id": 546,
+      "category": "office",
+      "title": "淀屋橋ゲートタワー",
+      "slug": "yodoyabashi-gate-tower",
+      "area": "大阪市北区",
+      "angle": "2025年・29階135m・淀屋橋駅直結・大和ハウス工業・住友商事・関電不動産開発",
+      "status": "done"
     }
   ]
 }
