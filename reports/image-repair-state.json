@@ -649,10 +649,18 @@
     "reason": "記事mdが見つからない"
   },
   "hakata-connected": {
-    "attempts": 1,
+    "attempts": 2,
     "reason": "確信できる外観画像が見つからない"
   },
   "nishikyushu-shinkansen": {
+    "attempts": 2,
+    "reason": "確信できる外観画像が見つからない"
+  },
+  "coredo-muromachi-terrace": {
+    "attempts": 1,
+    "reason": "確信できる外観画像が見つからない"
+  },
+  "shirogane-tower": {
     "attempts": 1,
     "reason": "確信できる外観画像が見つからない"
   }

@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-11T08:21:34.689890+09:00",
+  "checkedAt": "2026-12-12T08:23:56.761333+09:00",
   "pages": [
     {
       "url": "https://builtjapan.com/buildings/",
@@ -688,6 +688,76 @@
       "detail": "ヒーロー画像なし（プレースホルダ表示）"
     },
     {
+      "url": "https://builtjapan.com/buildings/coredo-muromachi-terrace/",
+      "slug": "coredo-muromachi-terrace",
+      "lang": "ja",
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/coredo-muromachi-terrace/",
+      "slug": "coredo-muromachi-terrace",
+      "lang": "en",
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/shibaura-island-air-tower/",
+      "slug": "shibaura-island-air-tower",
+      "lang": "ja",
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Shibaura_Island_Air_Tower_2012_Tokyo.jpg/1280px-Shibaura_Island_Air_Tower_2012_Tokyo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/shibaura-island-air-tower/",
+      "slug": "shibaura-island-air-tower",
+      "lang": "en",
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Shibaura_Island_Air_Tower_2012_Tokyo.jpg/1280px-Shibaura_Island_Air_Tower_2012_Tokyo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/shirogane-tower/",
+      "slug": "shirogane-tower",
+      "lang": "ja",
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/shirogane-tower/",
+      "slug": "shirogane-tower",
+      "lang": "en",
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/sossei-square-sapporo/",
+      "slug": "sossei-square-sapporo",
+      "lang": "ja",
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/sossei-square-sapporo/",
+      "slug": "sossei-square-sapporo",
+      "lang": "en",
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/yebisu-garden-place/",
+      "slug": "yebisu-garden-place",
+      "lang": "ja",
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Yebisu_Garden_Place.jpg/1280px-Yebisu_Garden_Place.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/yebisu-garden-place/",
+      "slug": "yebisu-garden-place",
+      "lang": "en",
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Yebisu_Garden_Place.jpg/1280px-Yebisu_Garden_Place.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
       "url": "https://builtjapan.com/buildings/hakata-connected/",
       "slug": "hakata-connected",
       "lang": "ja",
@@ -915,15 +985,15 @@
       "url": "https://builtjapan.com/buildings/coredo-nihonbashi/",
       "slug": "coredo-nihonbashi",
       "lang": "ja",
-      "state": "ok",
-      "src": "https://upload.wikimedia.org/wikipedia/commons/2/2e/COREDO_Nihonbashi.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
     },
     {
       "url": "https://builtjapan.com/en/buildings/coredo-nihonbashi/",
       "slug": "coredo-nihonbashi",
       "lang": "en",
-      "state": "ok",
-      "src": "https://upload.wikimedia.org/wikipedia/commons/2/2e/COREDO_Nihonbashi.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
     },
     {
       "url": "https://builtjapan.com/buildings/nhk-broadcasting-center/",

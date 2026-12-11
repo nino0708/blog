@@ -1,9 +1,9 @@
 # Built Japan 画像ヘルスチェック
 
-- 実行: 2026-12-11 08:21 JST
-- 対象: 公開済み記事 1118 ページ（https://builtjapan.com）
-- 正常表示: 878 / 1118（78.5%）
-- **要対応: 240 件**（画像なし 240 / 壊れ 0 / ページ異常 0）
+- 実行: 2026-12-12 08:23 JST
+- 対象: 公開済み記事 1128 ページ（https://builtjapan.com）
+- 正常表示: 880 / 1128（78.0%）
+- **要対応: 248 件**（画像なし 248 / 壊れ 0 / ページ異常 0）
 
 ## 画像なし（heroImage未設定 → グレーのプレースホルダ）
 
@@ -20,6 +20,8 @@
 | [city-tower-osaka-tenma（JA）](https://builtjapan.com/buildings/city-tower-osaka-tenma/) | ヒーロー画像なし（プレースホルダ表示） |
 | [commore-yotsuya（JA）](https://builtjapan.com/buildings/commore-yotsuya/) | ヒーロー画像なし（プレースホルダ表示） |
 | [conforia-shinjuku-eastside-tower（JA）](https://builtjapan.com/buildings/conforia-shinjuku-eastside-tower/) | ヒーロー画像なし（プレースホルダ表示） |
+| [coredo-muromachi-terrace（JA）](https://builtjapan.com/buildings/coredo-muromachi-terrace/) | ヒーロー画像なし（プレースホルダ表示） |
+| [coredo-nihonbashi（JA）](https://builtjapan.com/buildings/coredo-nihonbashi/) | ヒーロー画像なし（プレースホルダ表示） |
 | [d-tower-nishi-shinjuku（JA）](https://builtjapan.com/buildings/d-tower-nishi-shinjuku/) | ヒーロー画像なし（プレースホルダ表示） |
 | [daikanyama-address-tower（JA）](https://builtjapan.com/buildings/daikanyama-address-tower/) | ヒーロー画像なし（プレースホルダ表示） |
 | [elsa-tower-55（JA）](https://builtjapan.com/buildings/elsa-tower-55/) | ヒーロー画像なし（プレースホルダ表示） |
@@ -106,7 +108,9 @@
 | [shin-tomei-expressway（JA）](https://builtjapan.com/buildings/shin-tomei-expressway/) | ヒーロー画像なし（プレースホルダ表示） |
 | [shinjuku-takashimaya-times-square（JA）](https://builtjapan.com/buildings/shinjuku-takashimaya-times-square/) | ヒーロー画像なし（プレースホルダ表示） |
 | [shinonome-canal-court-codan（JA）](https://builtjapan.com/buildings/shinonome-canal-court-codan/) | ヒーロー画像なし（プレースホルダ表示） |
+| [shirogane-tower（JA）](https://builtjapan.com/buildings/shirogane-tower/) | ヒーロー画像なし（プレースホルダ表示） |
 | [skyz-tower-garden-toyosu（JA）](https://builtjapan.com/buildings/skyz-tower-garden-toyosu/) | ヒーロー画像なし（プレースホルダ表示） |
+| [sossei-square-sapporo（JA）](https://builtjapan.com/buildings/sossei-square-sapporo/) | ヒーロー画像なし（プレースホルダ表示） |
 | [sumitomo-fudosan-shinjuku-grand-tower（JA）](https://builtjapan.com/buildings/sumitomo-fudosan-shinjuku-grand-tower/) | ヒーロー画像なし（プレースホルダ表示） |
 | [sumitomo-iidabashi-first-tower（JA）](https://builtjapan.com/buildings/sumitomo-iidabashi-first-tower/) | ヒーロー画像なし（プレースホルダ表示） |
 | [sumitomo-mita-twin-building（JA）](https://builtjapan.com/buildings/sumitomo-mita-twin-building/) | ヒーロー画像なし（プレースホルダ表示） |
@@ -140,6 +144,8 @@
 | [city-tower-osaka-tenma（EN）](https://builtjapan.com/en/buildings/city-tower-osaka-tenma/) | ヒーロー画像なし（プレースホルダ表示） |
 | [commore-yotsuya（EN）](https://builtjapan.com/en/buildings/commore-yotsuya/) | ヒーロー画像なし（プレースホルダ表示） |
 | [conforia-shinjuku-eastside-tower（EN）](https://builtjapan.com/en/buildings/conforia-shinjuku-eastside-tower/) | ヒーロー画像なし（プレースホルダ表示） |
+| [coredo-muromachi-terrace（EN）](https://builtjapan.com/en/buildings/coredo-muromachi-terrace/) | ヒーロー画像なし（プレースホルダ表示） |
+| [coredo-nihonbashi（EN）](https://builtjapan.com/en/buildings/coredo-nihonbashi/) | ヒーロー画像なし（プレースホルダ表示） |
 | [d-tower-nishi-shinjuku（EN）](https://builtjapan.com/en/buildings/d-tower-nishi-shinjuku/) | ヒーロー画像なし（プレースホルダ表示） |
 | [daikanyama-address-tower（EN）](https://builtjapan.com/en/buildings/daikanyama-address-tower/) | ヒーロー画像なし（プレースホルダ表示） |
 | [elsa-tower-55（EN）](https://builtjapan.com/en/buildings/elsa-tower-55/) | ヒーロー画像なし（プレースホルダ表示） |
@@ -226,7 +232,9 @@
 | [shin-tomei-expressway（EN）](https://builtjapan.com/en/buildings/shin-tomei-expressway/) | ヒーロー画像なし（プレースホルダ表示） |
 | [shinjuku-takashimaya-times-square（EN）](https://builtjapan.com/en/buildings/shinjuku-takashimaya-times-square/) | ヒーロー画像なし（プレースホルダ表示） |
 | [shinonome-canal-court-codan（EN）](https://builtjapan.com/en/buildings/shinonome-canal-court-codan/) | ヒーロー画像なし（プレースホルダ表示） |
+| [shirogane-tower（EN）](https://builtjapan.com/en/buildings/shirogane-tower/) | ヒーロー画像なし（プレースホルダ表示） |
 | [skyz-tower-garden-toyosu（EN）](https://builtjapan.com/en/buildings/skyz-tower-garden-toyosu/) | ヒーロー画像なし（プレースホルダ表示） |
+| [sossei-square-sapporo（EN）](https://builtjapan.com/en/buildings/sossei-square-sapporo/) | ヒーロー画像なし（プレースホルダ表示） |
 | [sumitomo-fudosan-shinjuku-grand-tower（EN）](https://builtjapan.com/en/buildings/sumitomo-fudosan-shinjuku-grand-tower/) | ヒーロー画像なし（プレースホルダ表示） |
 | [sumitomo-iidabashi-first-tower（EN）](https://builtjapan.com/en/buildings/sumitomo-iidabashi-first-tower/) | ヒーロー画像なし（プレースホルダ表示） |
 | [sumitomo-mita-twin-building（EN）](https://builtjapan.com/en/buildings/sumitomo-mita-twin-building/) | ヒーロー画像なし（プレースホルダ表示） |

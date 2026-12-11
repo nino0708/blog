@@ -15,6 +15,9 @@ architect: "日本設計、東急設計コンサルタント（外装デザイ�
 tags: ["中央区", "日本橋", "複合施設", "再開発"]
 publishedAt: 2026-12-07
 summary: "2004年1月竣工、東京都中央区日本橋一丁目に立つ地上20階・地下4階・高さ約121mの複合ビル。三井不動産・東急電鉄・東急不動産の3社が共同開発し、日本橋再開発の先陣を切った。2026年10月に商業部分が閉館し、次の変貌が始まっている。"
+heroImage: "https://upload.wikimedia.org/wikipedia/commons/2/2e/COREDO_Nihonbashi.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+heroImageCredit: "Kakidai / CC BY-SA 3.0"
+heroImageLink: "https://commons.wikimedia.org/wiki/File:COREDO_Nihonbashi.JPG"
 verified: true
 sources:
   - "COREDO日本橋 Wikipedia（竣工2004年1月・地上20階地下4階・高さ120.818m・延床98,063m²・三井不動産・東急電鉄・東急不動産共同開発・設計日本設計・東急設計コンサルタント・外装KPF）"

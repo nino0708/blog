@@ -13,6 +13,9 @@ architect: "日建設計"
 tags: ["札幌市", "超高層ビル", "再開発", "北海道"]
 publishedAt: 2026-12-11
 summary: "札幌市中心部に2018年竣工した地上28階・高さ約124mの複合ビル。北海道新聞社本社や劇場・ホールを擁する文化・業務複合施設として、創成川東側の更新を牽引する。"
+heroImage: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/SAPPORO_SOSEI_SQUARE_-_01.jpg/1280px-SAPPORO_SOSEI_SQUARE_-_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+heroImageCredit: "Endou subaru / CC0"
+heroImageLink: "https://commons.wikimedia.org/wiki/File:SAPPORO_SOSEI_SQUARE_-_01.jpg"
 verified: true
 sources: ["Skyscraper Center（CTBUH）Sapporo Sosei Square", "札幌市都市局 再開発事業事例 創世スクエア"]
 ---
