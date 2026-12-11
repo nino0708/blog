@@ -1313,5 +1313,30 @@
     "slug": "shinjuku-nomura-building",
     "postedAt": "2026-12-10",
     "type": "quiz"
+  },
+  {
+    "slug": "coredo-muromachi-terrace",
+    "postedAt": "2026-12-12",
+    "type": "intro"
+  },
+  {
+    "slug": "hakata-connected",
+    "postedAt": "2026-12-12",
+    "type": "intro"
+  },
+  {
+    "slug": "hiroshima-peace-memorial-museum",
+    "postedAt": "2026-12-12",
+    "type": "intro"
+  },
+  {
+    "slug": "hyatt-regency-tokyo",
+    "postedAt": "2026-12-12",
+    "type": "intro"
+  },
+  {
+    "slug": "kanagawa-prefectural-government",
+    "postedAt": "2026-12-12",
+    "type": "quiz"
   }
 ]
