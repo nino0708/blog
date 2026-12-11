@@ -4857,6 +4857,51 @@
       "area": "大阪市北区",
       "angle": "2025年・29階135m・淀屋橋駅直結・大和ハウス工業・住友商事・関電不動産開発",
       "status": "done"
+    },
+    {
+      "id": 547,
+      "category": "residence",
+      "title": "白金タワー",
+      "slug": "shirogane-tower",
+      "area": "港区",
+      "angle": "白金アエルシティ内42階タワーマンション。白金高輪駅直結・2005年竣工・旧工業用地の再開発",
+      "status": "done"
+    },
+    {
+      "id": 548,
+      "category": "residence",
+      "title": "芝浦アイランド エアタワー",
+      "slug": "shibaura-island-air-tower",
+      "area": "港区",
+      "angle": "UR主導の芝浦アイランド再開発の住宅棟。48階・170m・2007年竣工・湾岸タワマンの先駆け",
+      "status": "done"
+    },
+    {
+      "id": 549,
+      "category": "office",
+      "title": "さっぽろ創世スクエア",
+      "slug": "sossei-square-sapporo",
+      "area": "札幌市中央区",
+      "angle": "北海道新聞社本社・劇場・市民交流施設を集積。28階・124m・2018年竣工・日建設計",
+      "status": "done"
+    },
+    {
+      "id": 550,
+      "category": "office",
+      "title": "COREDO室町テラス（日本橋室町三井タワー）",
+      "slug": "coredo-muromachi-terrace",
+      "area": "中央区",
+      "angle": "三井不動産COREDOシリーズ第三弾。26階・140.5m・2019年竣工・ペリ クラーク ペリ設計",
+      "status": "done"
+    },
+    {
+      "id": 551,
+      "category": "office",
+      "title": "恵比寿ガーデンプレイス",
+      "slug": "yebisu-garden-place",
+      "area": "渋谷区",
+      "angle": "サッポロビール恵比寿工場跡地。1994年開業・延床約47.7万㎡・商業・オフィス・美術館・ホテルの複合開発",
+      "status": "done"
     }
   ]
 }
