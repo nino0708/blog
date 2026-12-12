@@ -4902,6 +4902,51 @@
       "area": "渋谷区",
       "angle": "サッポロビール恵比寿工場跡地。1994年開業・延床約47.7万㎡・商業・オフィス・美術館・ホテルの複合開発",
       "status": "done"
+    },
+    {
+      "id": 552,
+      "category": "office",
+      "title": "ニュー新橋ビル",
+      "slug": "new-shimbashi-building",
+      "area": "港区",
+      "angle": "1971年竣工、新橋駅西口目前の大型複合ビル。サラリーマンの聖地として知られ建替え計画も進む",
+      "status": "done"
+    },
+    {
+      "id": 553,
+      "category": "office",
+      "title": "横浜スカイビル",
+      "slug": "yokohama-sky-building",
+      "area": "横浜市西区",
+      "angle": "1996年竣工、地上30階・高さ約132m。横浜駅東口を代表するオフィスタワー",
+      "status": "done"
+    },
+    {
+      "id": 554,
+      "category": "office",
+      "title": "六本木ファーストビル",
+      "slug": "roppongi-first-building",
+      "area": "港区",
+      "angle": "1993年竣工、地上20階・高さ91m。六本木一丁目駅近接、アークヒルズ界隈のオフィスビル",
+      "status": "done"
+    },
+    {
+      "id": 555,
+      "category": "office",
+      "title": "みなとみらいグランドセントラルタワー",
+      "slug": "minato-mirai-grand-central-tower",
+      "area": "横浜市西区",
+      "angle": "2011年竣工、地上26階・高さ約120m。みなとみらい21地区の中核オフィスタワー",
+      "status": "done"
+    },
+    {
+      "id": 556,
+      "category": "residence",
+      "title": "豊洲シエルタワー",
+      "slug": "toyosu-ciel-tower",
+      "area": "江東区",
+      "angle": "2006年竣工、地上40階。豊洲5丁目の超高層タワーマンション。湾岸タワマン隆盛の先駆け",
+      "status": "done"
     }
   ]
 }
