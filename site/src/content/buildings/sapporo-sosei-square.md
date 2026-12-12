@@ -11,6 +11,9 @@ architect: "日建設計・北海道日建設計JV"
 tags: ["札幌市", "オフィス", "文化施設", "再開発"]
 publishedAt: 2026-11-29
 summary: "札幌市中央区に2018年竣工した地上27階・高さ131メートルの大規模複合タワー。劇場・HTBスタジオ・図書館・オフィスが同居する再開発の核として、札幌中心部の景観を新たな章へ導いた。"
+heroImage: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/SAPPORO_SOSEI_SQUARE_-_01.jpg/1280px-SAPPORO_SOSEI_SQUARE_-_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+heroImageCredit: "Endou subaru / CC0"
+heroImageLink: "https://commons.wikimedia.org/wiki/File:SAPPORO_SOSEI_SQUARE_-_01.jpg"
 verified: true
 sources: ["日建設計 プロジェクト情報", "札幌市 都市計画・再開発 さっぽろ創世スクエア", "日経クロステック 2018年"]
 ---

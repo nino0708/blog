@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-12T08:23:56.761333+09:00",
+  "checkedAt": "2026-12-13T08:26:00.724396+09:00",
   "pages": [
     {
       "url": "https://builtjapan.com/buildings/",
@@ -352,6 +352,13 @@
       "detail": "ヒーロー画像なし（プレースホルダ表示）"
     },
     {
+      "url": "https://builtjapan.com/buildings/page/50/",
+      "slug": "50",
+      "lang": "ja",
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
       "url": "https://builtjapan.com/en/buildings/page/2/",
       "slug": "2",
       "lang": "en",
@@ -688,6 +695,83 @@
       "detail": "ヒーロー画像なし（プレースホルダ表示）"
     },
     {
+      "url": "https://builtjapan.com/en/buildings/page/50/",
+      "slug": "50",
+      "lang": "en",
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/minato-mirai-grand-central-tower/",
+      "slug": "minato-mirai-grand-central-tower",
+      "lang": "ja",
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/MM_-_Grand_Central_Tower_10.jpg/1280px-MM_-_Grand_Central_Tower_10.jpg"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/minato-mirai-grand-central-tower/",
+      "slug": "minato-mirai-grand-central-tower",
+      "lang": "en",
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/MM_-_Grand_Central_Tower_10.jpg/1280px-MM_-_Grand_Central_Tower_10.jpg"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/new-shimbashi-building/",
+      "slug": "new-shimbashi-building",
+      "lang": "ja",
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/New_Shimbashi_Building_April_03_2019_150PM.jpeg/1280px-New_Shimbashi_Building_April_03_2019_150PM.jpeg"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/new-shimbashi-building/",
+      "slug": "new-shimbashi-building",
+      "lang": "en",
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/New_Shimbashi_Building_April_03_2019_150PM.jpeg/1280px-New_Shimbashi_Building_April_03_2019_150PM.jpeg"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/roppongi-first-building/",
+      "slug": "roppongi-first-building",
+      "lang": "ja",
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Roppongi-First-Building-01.jpg/1280px-Roppongi-First-Building-01.jpg"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/roppongi-first-building/",
+      "slug": "roppongi-first-building",
+      "lang": "en",
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Roppongi-First-Building-01.jpg/1280px-Roppongi-First-Building-01.jpg"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/toyosu-ciel-tower/",
+      "slug": "toyosu-ciel-tower",
+      "lang": "ja",
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Toyosu_Ciel_Tower.jpg/1280px-Toyosu_Ciel_Tower.jpg"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/toyosu-ciel-tower/",
+      "slug": "toyosu-ciel-tower",
+      "lang": "en",
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Toyosu_Ciel_Tower.jpg/1280px-Toyosu_Ciel_Tower.jpg"
+    },
+    {
+      "url": "https://builtjapan.com/buildings/yokohama-sky-building/",
+      "slug": "yokohama-sky-building",
+      "lang": "ja",
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/2/27/Yokohama-SkyBLDG.JPG"
+    },
+    {
+      "url": "https://builtjapan.com/en/buildings/yokohama-sky-building/",
+      "slug": "yokohama-sky-building",
+      "lang": "en",
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/2/27/Yokohama-SkyBLDG.JPG"
+    },
+    {
       "url": "https://builtjapan.com/buildings/coredo-muromachi-terrace/",
       "slug": "coredo-muromachi-terrace",
       "lang": "ja",
@@ -733,15 +817,15 @@
       "url": "https://builtjapan.com/buildings/sossei-square-sapporo/",
       "slug": "sossei-square-sapporo",
       "lang": "ja",
-      "state": "missing",
-      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/SAPPORO_SOSEI_SQUARE_-_01.jpg/1280px-SAPPORO_SOSEI_SQUARE_-_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     },
     {
       "url": "https://builtjapan.com/en/buildings/sossei-square-sapporo/",
       "slug": "sossei-square-sapporo",
       "lang": "en",
-      "state": "missing",
-      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+      "state": "ok",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/SAPPORO_SOSEI_SQUARE_-_01.jpg/1280px-SAPPORO_SOSEI_SQUARE_-_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     },
     {
       "url": "https://builtjapan.com/buildings/yebisu-garden-place/",
@@ -985,15 +1069,15 @@
       "url": "https://builtjapan.com/buildings/coredo-nihonbashi/",
       "slug": "coredo-nihonbashi",
       "lang": "ja",
-      "state": "missing",
-      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/2/2e/COREDO_Nihonbashi.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
     },
     {
       "url": "https://builtjapan.com/en/buildings/coredo-nihonbashi/",
       "slug": "coredo-nihonbashi",
       "lang": "en",
-      "state": "missing",
-      "detail": "ヒーロー画像なし（プレースホルダ表示）"
+      "state": "ok",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/2/2e/COREDO_Nihonbashi.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
     },
     {
       "url": "https://builtjapan.com/buildings/nhk-broadcasting-center/",
@@ -1419,15 +1503,15 @@
       "url": "https://builtjapan.com/buildings/sapporo-sosei-square/",
       "slug": "sapporo-sosei-square",
       "lang": "ja",
-      "state": "ok",
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/SAPPORO_SOSEI_SQUARE_-_01.jpg/1280px-SAPPORO_SOSEI_SQUARE_-_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
     },
     {
       "url": "https://builtjapan.com/en/buildings/sapporo-sosei-square/",
       "slug": "sapporo-sosei-square",
       "lang": "en",
-      "state": "ok",
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/SAPPORO_SOSEI_SQUARE_-_01.jpg/1280px-SAPPORO_SOSEI_SQUARE_-_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "state": "missing",
+      "detail": "ヒーロー画像なし（プレースホルダ表示）"
     },
     {
       "url": "https://builtjapan.com/buildings/sendai-first-tower/",
@@ -2148,14 +2232,14 @@
       "slug": "kanda-square",
       "lang": "ja",
       "state": "ok",
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/KANDA_SQUARE-2.jpg/1280px-KANDA_SQUARE-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/KANDA_SQUARE-3.jpg/1280px-KANDA_SQUARE-3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     },
     {
       "url": "https://builtjapan.com/en/buildings/kanda-square/",
       "slug": "kanda-square",
       "lang": "en",
       "state": "ok",
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/KANDA_SQUARE-2.jpg/1280px-KANDA_SQUARE-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/KANDA_SQUARE-3.jpg/1280px-KANDA_SQUARE-3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     },
     {
       "url": "https://builtjapan.com/buildings/osaki-bright-tower/",
