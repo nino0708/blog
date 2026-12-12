@@ -1338,5 +1338,30 @@
     "slug": "kanagawa-prefectural-government",
     "postedAt": "2026-12-12",
     "type": "quiz"
+  },
+  {
+    "slug": "new-shimbashi-building",
+    "postedAt": "2026-12-13",
+    "type": "intro"
+  },
+  {
+    "slug": "yokohama-sky-building",
+    "postedAt": "2026-12-13",
+    "type": "intro"
+  },
+  {
+    "slug": "roppongi-first-building",
+    "postedAt": "2026-12-13",
+    "type": "intro"
+  },
+  {
+    "slug": "minato-mirai-grand-central-tower",
+    "postedAt": "2026-12-13",
+    "type": "intro"
+  },
+  {
+    "slug": "toyosu-ciel-tower",
+    "postedAt": "2026-12-13",
+    "type": "quiz"
   }
 ]
