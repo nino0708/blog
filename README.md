@@ -19,7 +19,7 @@
 ```
 
 ポイント:
-- **事実とAIの分離**: 竣工年・高さ等の数値は `tools/data/buildings.json`（seed）・記事のfront matter・`site/src/data/buildings-registry.json` にある値だけを使い、創作しない（実在建物の誤情報・ハルシネーション対策）。`verified:false` の記事には「未検証」バッジが付く。
+- **事実とAIの分離**: 竣工年・高さ等の数値は `generator/data/buildings.json`（seed）・記事のfront matter・`site/src/data/buildings-registry.json` にある値だけを使い、創作しない（実在建物の誤情報・ハルシネーション対策）。`verified:false` の記事には「未検証」バッジが付く。
 - **多言語(i18n)**: 日本語をルート(`/`)、英語を `/en/` 配下に配信。数値の事実は日本語版が唯一の出典で、英語ページは同一slugのJP記事から数値を補い、言語依存テキスト(タイトル・要約・本文・タグ)だけを英語版に持つ（数値の二重管理を避ける）。UI文言は `site/src/i18n/ui.ts` に集約。
 - **SEO**: 各ページに canonical / OGP / Twitterカード / JSON-LD構造化データ、自前 `sitemap.xml`、`robots.txt` を出力。日英の対訳ページは `hreflang`（`ja`/`en`/`x-default`）で相互リンクし、sitemapにも `xhtml:link` で対訳を明示。
 - **アフィリエイト**: 記事下に文脈リンク（楽天トラベル/楽天ブックス/Amazon）。ステマ規制対応のPR表記つき。IDは環境変数で注入（公開リポジトリに直書きしない）。
@@ -37,7 +37,7 @@ blog/
 │   ├── src/lib/content.ts # 記事データの入口（日英を同じ形で返す）
 │   ├── src/pages/[...lang]/ # 全ページ。日英を1ファイルで生成（/xxx/ と /en/xxx/）
 │   └── src/components, layouts, styles
-├── tools/                # 記事写真の自動補完・修復（Python・標準ライブラリのみ）
+├── generator/            # 記事写真の自動補完・修復と数値seed（Python・標準ライブラリのみ。記事生成Lambdaは廃止）
 │   ├── data/buildings.json   # 建物seed（数値の事実の出典）。*_en に英語の固有名詞
 │   ├── data/hero-image-block.json # 自動で付けてはいけない写真・記事
 │   └── backfill_images.py / repair_images.py / commons.py

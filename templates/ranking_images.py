@@ -14,7 +14,7 @@
   - Commons の検索(英語名・日本語名)。ファイル名に建物名が入っているものだけ。内観・眺望・工事中・夜景・空撮などは除く
   - templates/rankings/photo-picks.json で建物ごとに写真を指定・探し直しの検索語を足せる(人が見て決めたもの)
   - templates/rankings/redo.txt があれば、そこに書いた建物だけ切り抜き直す(ほかは reuse-run.txt の回の結果を使う。一時的なファイルなので用が済んだら消す)
-  使ってはいけない写真(tools/data/hero-image-block.json の files)は使わない。
+  使ってはいけない写真(generator/data/hero-image-block.json の files)は使わない。
 
 切り抜きの点数(高いほど良い): 背景除去のあと最大のまとまりだけを残し、
   写真の縦に対する高さ・外形をどれだけ埋めているか(クレーンや街灯は低い)・左右や上の端で切れていないか、で決める。
@@ -148,7 +148,7 @@ def excluded(fname: str, e: dict) -> bool:
 
 
 def blocked_files() -> set:
-    p = ROOT / "tools" / "data" / "hero-image-block.json"
+    p = ROOT / "generator" / "data" / "hero-image-block.json"
     try:
         return {f.replace(" ", "_") for f in json.loads(p.read_text(encoding="utf-8")).get("files", [])}
     except FileNotFoundError:

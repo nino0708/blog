@@ -9,7 +9,7 @@
   reports/people-check/<slug>.jpg  … 疑わしい写真の縮小版(検出した位置に赤枠)。リポジトリには入れず、
                                       GitHub Actions の Artifacts(people-check-thumbs)として残す
 
-使ってはいけない写真は tools/data/hero-image-block.json に登録する。
+使ってはいけない写真は generator/data/hero-image-block.json に登録する。
 依存: opencv-python-headless, numpy(GitHub Actions の people-check ワークフローで入れる)。
 Wikimedia に到達できない環境(Claude Code セッション等)では動かない。
 """
@@ -152,7 +152,7 @@ def main():
     L.append(f"- 人が写っていそうな写真: **{len(flagged)} 枚**（顔を検出 {sum(1 for x in flagged if x['faces'])} 枚）")
     L.append("")
     L.append("> 機械の検出なので誤検知(窓や看板を人と判定)も見逃しもある。縮小版(赤枠=検出位置)を人が見て判断し、")
-    L.append("> 使えない写真は tools/data/hero-image-block.json に登録する。")
+    L.append("> 使えない写真は generator/data/hero-image-block.json に登録する。")
     L.append("")
     if flagged:
         L.append("| 記事 | 顔 | 人物 | 縮小版 |")

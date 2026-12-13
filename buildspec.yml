@@ -2,7 +2,7 @@ version: 0.2
 
 # CodeBuild: Astroをビルドして S3 へ同期し CloudFront を無効化する。
 # 環境変数 SITE_BUCKET / DISTRIBUTION_ID / SITE_URL は 02-pipeline スタックが注入。
-# 前提: このリポジトリ(nino0708/blog)のルートに site/ tools/ infra/ がある構成。
+# 前提: このリポジトリ(nino0708/blog)のルートに site/ generator/ infra/ がある構成。
 env:
   variables:
     SITE_SUBDIR: "site"
@@ -19,7 +19,7 @@ phases:
       # heroImage 欠落記事に Commons の外観写真を自動補完(毎ビルドで自己修復)。
       # 標準ライブラリのみ・非致命(失敗してもビルドは続行)。誤画像より画像なしを優先。
       - cd "$CODEBUILD_SRC_DIR"
-      - python3 tools/backfill_images.py || echo "backfill skipped (non-fatal)"
+      - python3 generator/backfill_images.py || echo "backfill skipped (non-fatal)"
       - cd "$CODEBUILD_SRC_DIR/$SITE_SUBDIR"
   build:
     commands:
