@@ -1,8 +1,8 @@
 AWSTemplateFormatVersion: '2010-09-09'
 Description: >
-  Tokyo Building Blog - CI/CD と記事自動生成。
-  CodeBuild(GitHub webhook)でAstroをビルドしS3へデプロイ + CloudFront無効化。
-  EventBridge(定時) -> Lambda が seed から記事を生成し GitHub にコミット -> webhookでビルドが走る。
+  Tokyo Building Blog - CI/CD。
+  CodeBuild でAstroをビルドしS3へデプロイ + CloudFront無効化。
+  記事は毎朝のクラウドルーティン(編集部)が GitHub に push する。ここにはビルド/デプロイだけを置く。
   ※ 01-hosting と別リージョン/別アカウントでも動くよう、バケット名と配信IDはパラメータ受け取り。
 
 Parameters:
@@ -33,31 +33,9 @@ Parameters:
   GitHubBranch:
     Type: String
     Default: main
-  ContentDir:
-    Type: String
-    Default: site/src/content/buildings
   BuildSpecPath:
     Type: String
     Default: buildspec.yml
-  Model:
-    Type: String
-    Default: claude-sonnet-4-6
-  AnthropicSecretArn:
-    Type: String
-    Description: ANTHROPIC_API_KEY を格納した Secrets Manager の ARN
-  GitHubTokenSecretArn:
-    Type: String
-    Description: コミット用 GitHub PAT を格納した Secrets Manager の ARN
-  LambdaCodeS3Bucket:
-    Type: String
-    Description: generator のzipを置いたS3バケット
-  LambdaCodeS3Key:
-    Type: String
-    Default: tokyo-building-blog/generator.zip
-  ScheduleExpression:
-    Type: String
-    Default: cron(30 21 * * ? *)
-    Description: UTC。既定は毎日 朝6:30 JST(=前日21:30 UTC)に1記事を生成・公開。
 
 Resources:
   # ---------- CodeBuild (build & deploy) ----------
@@ -109,82 +87,8 @@ Resources:
         Type: GITHUB
         Location: !Sub 'https://github.com/${GitHubOwner}/${GitHubRepo}.git'
         BuildSpec: !Ref BuildSpecPath
-      # Webhookは使わず、記事生成Lambdaがコミット後に StartBuild で起動する
-
-  # ---------- Lambda (記事自動生成) ----------
-  GeneratorRole:
-    Type: AWS::IAM::Role
-    Properties:
-      AssumeRolePolicyDocument:
-        Version: '2012-10-17'
-        Statement:
-          - Effect: Allow
-            Principal: { Service: lambda.amazonaws.com }
-            Action: sts:AssumeRole
-      ManagedPolicyArns:
-        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
-      Policies:
-        - PolicyName: read-secrets
-          PolicyDocument:
-            Version: '2012-10-17'
-            Statement:
-              - Effect: Allow
-                Action: secretsmanager:GetSecretValue
-                Resource: [!Ref AnthropicSecretArn, !Ref GitHubTokenSecretArn]
-        - PolicyName: start-build
-          PolicyDocument:
-            Version: '2012-10-17'
-            Statement:
-              - Effect: Allow
-                Action: codebuild:StartBuild
-                Resource: !GetAtt BuildProject.Arn
-
-  GeneratorFunction:
-    Type: AWS::Lambda::Function
-    Properties:
-      FunctionName: !Sub '${ProjectName}-generator'
-      # 2026-06-10 Node.js(nodejs20.x)からPythonへ移植。依存ゼロ(標準ライブラリのみ)、boto3はランタイム同梱。
-      Runtime: python3.13
-      Handler: index.handler
-      Role: !GetAtt GeneratorRole.Arn
-      Timeout: 300
-      MemorySize: 512
-      Code:
-        S3Bucket: !Ref LambdaCodeS3Bucket
-        S3Key: !Ref LambdaCodeS3Key
-      Environment:
-        Variables:
-          GITHUB_OWNER: !Ref GitHubOwner
-          GITHUB_REPO: !Ref GitHubRepo
-          GITHUB_BRANCH: !Ref GitHubBranch
-          CONTENT_DIR: !Ref ContentDir
-          MODEL: !Ref Model
-          ANTHROPIC_SECRET_ARN: !Ref AnthropicSecretArn
-          GITHUB_TOKEN_SECRET_ARN: !Ref GitHubTokenSecretArn
-          BUILD_PROJECT_NAME: !Ref BuildProject
-
-  ScheduleRule:
-    Type: AWS::Events::Rule
-    Properties:
-      Name: !Sub '${ProjectName}-daily'
-      ScheduleExpression: !Ref ScheduleExpression
-      # 2026-06-10 毎日の投稿はネタ帳ベースのクラウドルーティン(builtjapan-daily-article)に一本化。
-      # このLambda自動投稿は停止中。再デプロイで二重投稿に戻さないため DISABLED 固定。
-      State: DISABLED
-      Targets:
-        - Id: generator
-          Arn: !GetAtt GeneratorFunction.Arn
-
-  SchedulePermission:
-    Type: AWS::Lambda::Permission
-    Properties:
-      FunctionName: !Ref GeneratorFunction
-      Action: lambda:InvokeFunction
-      Principal: events.amazonaws.com
-      SourceArn: !GetAtt ScheduleRule.Arn
+      # Webhookは使わない
 
 Outputs:
   BuildProjectName:
     Value: !Ref BuildProject
-  GeneratorFunctionName:
-    Value: !Ref GeneratorFunction

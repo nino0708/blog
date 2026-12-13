@@ -1,7 +1,7 @@
 # Built Japan（builtjapan.com）
 
 日本の高層建築・橋・高速道路・交通網を1件ずつ記録する日英バイリンガルの静的サイト。
-Astro（`site/`）で静的HTMLを作り、CodeBuild が S3 + CloudFront に公開する。記事は毎朝 Lambda（`generator/`）が自動で追加する。
+Astro（`site/`）で静的HTMLを作り、CodeBuild が S3 + CloudFront に公開する。記事は毎朝のクラウドルーティン「編集部」（Claude）が日英で追加する。
 
 ## いちばん大事なルール
 
@@ -12,7 +12,7 @@ Astro（`site/`）で静的HTMLを作り、CodeBuild が S3 + CloudFront に公�
    - 英語記事の本文にある内部リンクは `site/src/plugins/remark-localize-links.mjs` が英語ページへ自動で張り替える（英語版が無いページは日本語のまま）。
 2. **数値の事実を創作しない。** 竣工年・高さ・階数・座標などは `generator/data/buildings.json`（seed）と記事の front matter、`site/src/data/buildings-registry.json` にある値だけを使う。
 3. **URLを変えない。** 検索エンジンからの流入を守るため、既存ページのパスは変えない。どうしても変えるときは旧URLに転送ページを置く（例: `site/src/pages/[...lang]/page/[page].astro`）。
-4. **記事ファイルの形を変えない。** `site/src/content/**` の Markdown は generator が毎日書き込む。front matter のスキーマ（`site/src/content/config.ts`）を変えるときは `generator/` 側も合わせる。
+4. **記事ファイルの形を変えない。** `site/src/content/**` の Markdown は編集部ルーティンが毎日書き込む。front matter のスキーマ（`site/src/content/config.ts`）を変えるときは `templates/building.ja.md` / `building.en.md`（執筆テンプレ）も合わせる。
 
 ## フォルダ構成（site/src）
 

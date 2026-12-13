@@ -10,7 +10,7 @@ tags: ["＜Area＞", "Skyscraper", "Redevelopment"]
 ---
 
 <!--
-Body rules (same standard as the generator prompt):
+Body rules (these keep the article fact-check-safe):
 - Output the body only. Start from an H2 "## ". No H1, no front matter.
 - 2–3 headings (##). The final one must be "## Summary".
 - Use only the facts present in the JP version. Do not invent numbers or proper nouns.
