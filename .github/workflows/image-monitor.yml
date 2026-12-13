@@ -27,11 +27,11 @@ jobs:
         # 終了コード1=異常あり は正常終了扱い。スクリプトが reports/ に結果を書く。
         run: python3 analytics/image_health.py || true
 
-      - name: 修復 (generator/repair_images.py)
+      - name: 修復 (tools/repair_images.py)
         id: repair
         # 終了コード2=諦めあり。後のステップで gave_up フラグとして使う。
         run: |
-          python3 generator/repair_images.py
+          python3 tools/repair_images.py
           echo "exit_code=$?" >> "$GITHUB_OUTPUT"
         continue-on-error: true
 

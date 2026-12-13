@@ -1,7 +1,7 @@
 # Built Japan（builtjapan.com）
 
 日本の高層建築・橋・高速道路・交通網を1件ずつ記録する日英バイリンガルの静的サイト。
-Astro（`site/`）で静的HTMLを作り、CodeBuild が S3 + CloudFront に公開する。記事は毎朝 Lambda（`generator/`）が自動で追加する。
+Astro（`site/`）で静的HTMLを作り、CodeBuild が S3 + CloudFront に公開する。記事は毎朝のクラウドルーティン「編集部」（Claude）が日英で追加する。
 
 ## いちばん大事なルール
 
@@ -10,9 +10,9 @@ Astro（`site/`）で静的HTMLを作り、CodeBuild が S3 + CloudFront に公�
    - UI文言は `site/src/i18n/ui.ts` の `ja` と `en` の両方に同じキーで足す。片方だけに足さない。
    - 英語版をまだ作れないページは、`langPaths(['ja'])` のように理由をコメントに書いて日本語だけ生成する（現在はすべてのページが日英そろっている）。
    - 英語記事の本文にある内部リンクは `site/src/plugins/remark-localize-links.mjs` が英語ページへ自動で張り替える（英語版が無いページは日本語のまま）。
-2. **数値の事実を創作しない。** 竣工年・高さ・階数・座標などは `generator/data/buildings.json`（seed）と記事の front matter、`site/src/data/buildings-registry.json` にある値だけを使う。
+2. **数値の事実を創作しない。** 竣工年・高さ・階数・座標などは `tools/data/buildings.json`（seed）と記事の front matter、`site/src/data/buildings-registry.json` にある値だけを使う。
 3. **URLを変えない。** 検索エンジンからの流入を守るため、既存ページのパスは変えない。どうしても変えるときは旧URLに転送ページを置く（例: `site/src/pages/[...lang]/page/[page].astro`）。
-4. **記事ファイルの形を変えない。** `site/src/content/**` の Markdown は generator が毎日書き込む。front matter のスキーマ（`site/src/content/config.ts`）を変えるときは `generator/` 側も合わせる。
+4. **記事ファイルの形を変えない。** `site/src/content/**` の Markdown は編集部ルーティンが毎日書き込む。front matter のスキーマ（`site/src/content/config.ts`）を変えるときは `templates/building.ja.md` / `building.en.md`（執筆テンプレ）も合わせる。
 
 ## フォルダ構成（site/src）
 
@@ -103,7 +103,7 @@ Tempus は `tasks[].notes`（詳細欄）と `clips`（X投稿ボタンが付く
 
 ## 記事の写真（自動補完）
 
-- 写真が無い記事には、本番ビルドのたびに `generator/backfill_images.py` が Wikimedia Commons から外観写真を自動で付ける（毎日の修復は `generator/repair_images.py`）。
-- 人の顔が写り込んだ写真など、使ってはいけない写真が選ばれたら `generator/data/hero-image-block.json` に足す。`slugs` に入れた記事には自動で写真を付けない。`files` に入れたファイルはどの記事にも使わない。
+- 写真が無い記事には、本番ビルドのたびに `tools/backfill_images.py` が Wikimedia Commons から外観写真を自動で付ける（毎日の修復は `tools/repair_images.py`）。
+- 人の顔が写り込んだ写真など、使ってはいけない写真が選ばれたら `tools/data/hero-image-block.json` に足す。`slugs` に入れた記事には自動で写真を付けない。`files` に入れたファイルはどの記事にも使わない。
 - 人の写らない写真を手で選んだときは、記事の front matter に `heroImage` などを直接書く（書いてある記事は自動補完が触らない）。
 - 公開中の写真に人が写り込んでいないかは、GitHub Actions の「写真の写り込みチェック」（`.github/workflows/people-check.yml`、手動実行）で調べられる。結果の一覧は `reports/people-check-latest.md`。縮小版（赤枠つき）は容量が大きいのでリポジトリに入れず、その実行の Artifacts `people-check-thumbs` からダウンロードする（14日で消える）。機械の判定は誤検知が多いので、縮小版を目で見てから除外リストに足す。

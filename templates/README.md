@@ -47,7 +47,7 @@
 - heroImage を確信なく入れる（眺望写真・別建物の誤用に注意。怪しければ画像なし=行ごと削除）
 - slug をJP/ENで食い違わせる（英語版が数値を補完できなくなる）
 
-## 自動投稿（Lambda）との違い
+## seed（`tools/data/buildings.json`）について
 
-Lambda（`generator/`）の自動投稿は `generator/data/buildings.json` の seed を元に生成する別経路。
-手動でテンプレから書く場合は seed への追加は不要（自動投稿に載せたい建物だけ seed に足す）。
+`tools/data/buildings.json` は数値の事実（竣工年・高さ・階数など）を持つ建物マスターの元データ。
+記事はこのテンプレから書くので、新しい記事のために seed へ足す必要はない。

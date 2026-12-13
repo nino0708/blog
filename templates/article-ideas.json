@@ -1,5 +1,5 @@
 {
-  "_comment": "記事ネタのバックログ（250件・うちtodo 100件）。マンション/オフィス/首都高/鉄道など。【重要】これは未検証のネタ帳であり、自動投稿のseed(generator/data/buildings.json)とは別物。ここに数値(高さ/階数/竣工年)は持たない。執筆時に1件選び、Web等で事実を裏取りしてから templates/building.ja.md / building.en.md に流し込み、site/src/content に書く（park-city-toyosu-tower-a と同じ手順）。書いたら status を done にする。",
+  "_comment": "記事ネタのバックログ（250件・うちtodo 100件）。マンション/オフィス/首都高/鉄道など。【重要】これは未検証のネタ帳であり、自動投稿のseed(tools/data/buildings.json)とは別物。ここに数値(高さ/階数/竣工年)は持たない。執筆時に1件選び、Web等で事実を裏取りしてから templates/building.ja.md / building.en.md に流し込み、site/src/content に書く（park-city-toyosu-tower-a と同じ手順）。書いたら status を done にする。",
   "_categories": "office=オフィスビル / residence=タワマン等住宅 / expressway=首都高・高速道路 / railway=鉄道・駅・路線 / tower=塔・橋など構造物",
   "_fields": "id / category / title(正式名称の目安) / slug(推奨。重複と既存記事に注意) / area / angle(切り口・記事の軸) / status(todo|writing|done)",
   "ideas": [

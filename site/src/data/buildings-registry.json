@@ -1,6 +1,6 @@
 {
  "_comment": "全建物マスター。数値は記事front matter/seedからの転記のみ（創作しない）。lat/lng は Wikidata(P625)・OpenStreetMap・国土地理院の住所検索から取得し、coordSource/coordRef に出典を残す。pref/city は座標を国土地理院で逆ジオコーディングした結果。",
- "_source": "generator/data/buildings.json (seed, 数値あり) ∪ templates/article-ideas.json (ネタ帳, 名前/エリア/種別のみ)",
+ "_source": "tools/data/buildings.json (seed, 数値あり) ∪ templates/article-ideas.json (ネタ帳, 名前/エリア/種別のみ)",
  "buildings": [
   {
    "slug": "ark-hills-sengokuyama-mori-tower",

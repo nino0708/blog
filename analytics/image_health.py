@@ -347,7 +347,7 @@ def main():
     os.makedirs(cfg["report_dir"], exist_ok=True)
     with open(os.path.join(cfg["report_dir"], "image-health-latest.md"), "w", encoding="utf-8") as f:
         f.write(report)
-    # 修復スクリプト(generator/repair_images.py)が読む機械可読版
+    # 修復スクリプト(tools/repair_images.py)が読む機械可読版
     with open(os.path.join(cfg["report_dir"], "image-health-latest.json"), "w",
               encoding="utf-8") as f:
         json.dump({"checkedAt": datetime.now(JST).isoformat(), "pages": results},
