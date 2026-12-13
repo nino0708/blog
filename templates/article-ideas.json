@@ -4992,6 +4992,51 @@
       "area": "新宿区",
       "angle": "1994年竣工。地元の市街地再開発で生まれ、商業・住宅棟と一体の街区",
       "status": "done"
+    },
+    {
+      "id": 562,
+      "category": "office",
+      "title": "西新宿三井ビルディング",
+      "slug": "nishi-shinjuku-mitsui-building",
+      "area": "新宿区",
+      "angle": "1999年竣工。西新宿六丁目西第1地区の組合施行再開発、住宅棟・もみじ広場と一体の街区",
+      "status": "done"
+    },
+    {
+      "id": 563,
+      "category": "office",
+      "title": "京橋トラストタワー",
+      "slug": "kyobashi-trust-tower",
+      "area": "中央区",
+      "angle": "2014年竣工。中央通りの31mラインでセットバック、低層ホテル＋上層オフィス",
+      "status": "done"
+    },
+    {
+      "id": 564,
+      "category": "office",
+      "title": "NBF大崎ビル（ソニーシティ大崎）",
+      "slug": "nbf-osaki-building",
+      "area": "品川区",
+      "angle": "2011年竣工。ソニーの研究開発拠点、雨水で冷やす外装「バイオスキン」",
+      "status": "done"
+    },
+    {
+      "id": 565,
+      "category": "office",
+      "title": "室町古河三井ビルディング（COREDO室町2）",
+      "slug": "muromachi-furukawa-mitsui-building",
+      "area": "中央区",
+      "angle": "2014年竣工。日本橋室町東地区開発の第2期、商業・映画館・オフィス・住宅の縦の複合",
+      "status": "done"
+    },
+    {
+      "id": 566,
+      "category": "office",
+      "title": "目黒セントラルスクエア",
+      "slug": "meguro-central-square",
+      "area": "品川区",
+      "angle": "2017年竣工。目黒駅東口の都営バス営業所跡地を含む再開発のオフィス棟",
+      "status": "done"
     }
   ]
 }
