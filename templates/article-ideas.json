@@ -4947,6 +4947,51 @@
       "area": "江東区",
       "angle": "2006年竣工、地上40階。豊洲5丁目の超高層タワーマンション。湾岸タワマン隆盛の先駆け",
       "status": "done"
+    },
+    {
+      "id": 557,
+      "category": "office",
+      "title": "東京サンケイビル",
+      "slug": "tokyo-sankei-building",
+      "area": "千代田区",
+      "angle": "2000年竣工の大手町のオフィスビル。地下広場メトロスクエアで大手町駅と直結",
+      "status": "done"
+    },
+    {
+      "id": 558,
+      "category": "office",
+      "title": "秋葉原ダイビル",
+      "slug": "akihabara-daibiru",
+      "area": "千代田区",
+      "angle": "2005年竣工。秋葉原クロスフィールドの中核で、UDXと歩行者デッキでつながる",
+      "status": "done"
+    },
+    {
+      "id": 559,
+      "category": "office",
+      "title": "大手町パークビルディング",
+      "slug": "otemachi-park-building",
+      "area": "千代田区",
+      "angle": "2017年竣工。皇居のお濠に面した大手町ホトリアの一棟、上層にホテル",
+      "status": "done"
+    },
+    {
+      "id": 560,
+      "category": "office",
+      "title": "品川イーストワンタワー",
+      "slug": "shinagawa-east-one-tower",
+      "area": "港区",
+      "angle": "2003年竣工。品川グランドコモンズの一棟でオフィスと上層ホテルの複合",
+      "status": "done"
+    },
+    {
+      "id": 561,
+      "category": "office",
+      "title": "新宿スクエアタワー",
+      "slug": "shinjuku-square-tower",
+      "area": "新宿区",
+      "angle": "1994年竣工。地元の市街地再開発で生まれ、商業・住宅棟と一体の街区",
+      "status": "done"
     }
   ]
 }
