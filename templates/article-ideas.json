@@ -5037,6 +5037,51 @@
       "area": "品川区",
       "angle": "2017年竣工。目黒駅東口の都営バス営業所跡地を含む再開発のオフィス棟",
       "status": "done"
+    },
+    {
+      "id": 567,
+      "category": "office",
+      "title": "日比谷国際ビル",
+      "slug": "hibiya-kokusai-building",
+      "area": "千代田区",
+      "angle": "1981年竣工。NHK東京放送会館の跡地、富国生命ビル・日本プレスセンタービルと「日比谷シティ」を構成",
+      "status": "done"
+    },
+    {
+      "id": 568,
+      "category": "office",
+      "title": "日本橋室町野村ビル",
+      "slug": "nihonbashi-muromachi-nomura-building",
+      "area": "中央区",
+      "angle": "2010年竣工。日本橋室町東地区開発の第1期、商業ゾーン「YUITO」の上にオフィスを重ねる",
+      "status": "done"
+    },
+    {
+      "id": 569,
+      "category": "office",
+      "title": "神保町三井ビルディング",
+      "slug": "jimbocho-mitsui-building",
+      "area": "千代田区",
+      "angle": "2003年竣工。借地人が主導した神保町一丁目南部地区の再開発「ジェイシティ東京」の東街区",
+      "status": "done"
+    },
+    {
+      "id": 570,
+      "category": "office",
+      "title": "三井住友銀行本店ビルディング",
+      "slug": "smbc-head-office-building",
+      "area": "千代田区",
+      "angle": "2010年竣工。旧日本鋼管本社（JFEビル）からの建て替え、外に出した柱と割肌の石張り",
+      "status": "done"
+    },
+    {
+      "id": 571,
+      "category": "office",
+      "title": "天王洲オーシャンスクエア",
+      "slug": "tennoz-ocean-square",
+      "area": "品川区",
+      "angle": "旧天王洲郵船ビル。第四台場の跡から始まった天王洲アイル再開発の一棟",
+      "status": "done"
     }
   ]
 }
