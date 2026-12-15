@@ -5082,6 +5082,51 @@
       "area": "品川区",
       "angle": "旧天王洲郵船ビル。第四台場の跡から始まった天王洲アイル再開発の一棟",
       "status": "done"
+    },
+    {
+      "id": 572,
+      "category": "office",
+      "title": "城山トラストタワー",
+      "slug": "shiroyama-trust-tower",
+      "area": "港区",
+      "angle": "1991年竣工。旧専売公社総裁公舎・旧スウェーデン大使館の跡を再開発した「城山ガーデン」の中心の塔",
+      "status": "done"
+    },
+    {
+      "id": 573,
+      "category": "office",
+      "title": "明治安田生命ビル",
+      "slug": "meiji-yasuda-life-building",
+      "area": "千代田区",
+      "angle": "2004年竣工。重要文化財の明治生命館を保存し、重要文化財特別型特定街区で容積率1,500%を得た超高層",
+      "status": "done"
+    },
+    {
+      "id": 574,
+      "category": "office",
+      "title": "経団連会館",
+      "slug": "keidanren-kaikan",
+      "area": "千代田区",
+      "angle": "2009年竣工。JAビル・日経ビルとともに大手町連鎖型再開発の第1弾として合同庁舎跡地に移転",
+      "status": "done"
+    },
+    {
+      "id": 575,
+      "category": "office",
+      "title": "大手町野村ビル",
+      "slug": "otemachi-nomura-building",
+      "area": "千代田区",
+      "angle": "1994年竣工。1932年の日清生命館→丸ノ内野村ビルディング→東京生命大手町野村ビルと名前を重ねた敷地",
+      "status": "done"
+    },
+    {
+      "id": 576,
+      "category": "office",
+      "title": "シーバンス",
+      "slug": "seavans",
+      "area": "港区",
+      "angle": "1991年竣工。斜めのアトリウム「ア・モール」と敷地の約7割の公開空地をもつ芝浦のツインタワー",
+      "status": "done"
     }
   ]
 }
