@@ -5127,6 +5127,51 @@
       "area": "港区",
       "angle": "1991年竣工。斜めのアトリウム「ア・モール」と敷地の約7割の公開空地をもつ芝浦のツインタワー",
       "status": "done"
+    },
+    {
+      "id": 577,
+      "category": "office",
+      "title": "東京ガスビルディング",
+      "slug": "tokyo-gas-building",
+      "area": "港区",
+      "angle": "1984年竣工。東京ガス最初の工場跡地に立つ本社。コージェネの蒸気を東芝ビルやシーバンスへ送る",
+      "status": "done"
+    },
+    {
+      "id": 578,
+      "category": "office",
+      "title": "太陽生命品川ビル",
+      "slug": "taiyo-life-shinagawa-building",
+      "area": "港区",
+      "angle": "2003年竣工。旧国鉄用地の品川グランドコモンズに並ぶ地上30階のオフィスビル",
+      "status": "done"
+    },
+    {
+      "id": 579,
+      "category": "office",
+      "title": "新宿グリーンタワービル",
+      "slug": "shinjuku-green-tower-building",
+      "area": "新宿区",
+      "angle": "1986年竣工。浄風寺と住宅を含む地権者組合の再開発。公園に合わせた緑の外装",
+      "status": "done"
+    },
+    {
+      "id": 580,
+      "category": "office",
+      "title": "三田国際ビル",
+      "slug": "mita-kokusai-building",
+      "area": "港区",
+      "angle": "1975年竣工。済生会中央病院の跡地に三菱地所と済生会が建てた桜田通りのオフィスビル",
+      "status": "done"
+    },
+    {
+      "id": 581,
+      "category": "office",
+      "title": "オリナスタワー",
+      "slug": "olinas-tower",
+      "area": "墨田区",
+      "angle": "2006年竣工。精工舎の工場跡地に生まれた複合施設オリナスのオフィス棟",
+      "status": "done"
     }
   ]
 }
