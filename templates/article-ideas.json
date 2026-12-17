@@ -5172,6 +5172,51 @@
       "area": "墨田区",
       "angle": "2006年竣工。精工舎の工場跡地に生まれた複合施設オリナスのオフィス棟",
       "status": "done"
+    },
+    {
+      "id": 582,
+      "category": "office",
+      "title": "富国生命ビル",
+      "slug": "fukoku-seimei-building",
+      "area": "千代田区",
+      "angle": "1980年竣工。内幸町・日比谷エリア初の超高層ビル。公園側ホールの彫刻・絵画と公開空地",
+      "status": "done"
+    },
+    {
+      "id": 583,
+      "category": "office",
+      "title": "鉃鋼ビルディング",
+      "slug": "tekko-building",
+      "area": "千代田区",
+      "angle": "2015年竣工。江戸城外堀の埋立地に戦後建った旧第一・第二鉃鋼ビルの建て替え。八重洲のバスターミナル",
+      "status": "done"
+    },
+    {
+      "id": 584,
+      "category": "office",
+      "title": "ソリッドスクエア",
+      "slug": "solid-square",
+      "area": "川崎市幸区",
+      "angle": "1995年竣工。明治製菓川崎工場跡のツインタワー。ガラスドームと池のアトリウム",
+      "status": "done"
+    },
+    {
+      "id": 585,
+      "category": "office",
+      "title": "大手門タワー・ENEOSビル",
+      "slug": "otemon-tower-eneos-building",
+      "area": "千代田区",
+      "angle": "2015年竣工。大手町ホトリアの一棟。地下で皇居外苑濠の水を浄化",
+      "status": "done"
+    },
+    {
+      "id": 586,
+      "category": "office",
+      "title": "日本プレスセンタービル",
+      "slug": "nippon-press-center-building",
+      "area": "千代田区",
+      "angle": "1976年竣工。NHK旧東京放送会館跡地に建った記者会見の拠点",
+      "status": "done"
     }
   ]
 }
