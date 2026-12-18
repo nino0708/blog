@@ -5217,6 +5217,51 @@
       "area": "千代田区",
       "angle": "1976年竣工。NHK旧東京放送会館跡地に建った記者会見の拠点",
       "status": "done"
+    },
+    {
+      "id": 587,
+      "category": "office",
+      "title": "BLUE FRONT SHIBAURA TOWER S",
+      "slug": "blue-front-shibaura-tower-s",
+      "area": "港区",
+      "angle": "2025年竣工。旧浜松町ビルディング（東芝本社）一帯のツインタワー計画の一棟目。フェアモント東京",
+      "status": "done"
+    },
+    {
+      "id": 588,
+      "category": "office",
+      "title": "虎ノ門アルセアタワー",
+      "slug": "toranomon-alcea-tower",
+      "area": "港区",
+      "angle": "2025年竣工。旧虎の門病院跡地、病院を動かしながら進んだ虎ノ門二丁目地区再開発の中核",
+      "status": "done"
+    },
+    {
+      "id": 589,
+      "category": "office",
+      "title": "TOFROM YAESU TOWER",
+      "slug": "tofrom-yaesu-tower",
+      "area": "中央区",
+      "angle": "2026年竣工。八重洲口正面の約250m。劇場とバスターミナル東京八重洲第2期",
+      "status": "done"
+    },
+    {
+      "id": 590,
+      "category": "office",
+      "title": "住友不動産東京三田ガーデンタワー",
+      "slug": "sumitomo-fudosan-tokyo-mita-garden-tower",
+      "area": "港区",
+      "angle": "2023年竣工。住宅・学校・幼稚園と一体の三田三・四丁目地区再開発",
+      "status": "done"
+    },
+    {
+      "id": 591,
+      "category": "residence",
+      "title": "グランドシティタワー月島",
+      "slug": "grand-city-tower-tsukishima",
+      "area": "中央区",
+      "angle": "2026年竣工。月島三丁目北地区の再開発、路地の街に立つ58階",
+      "status": "done"
     }
   ]
 }
