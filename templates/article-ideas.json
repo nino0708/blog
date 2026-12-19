@@ -5262,6 +5262,51 @@
       "area": "中央区",
       "angle": "2026年竣工。月島三丁目北地区の再開発、路地の街に立つ58階",
       "status": "done"
+    },
+    {
+      "id": 592,
+      "category": "residence",
+      "title": "WORLD TOWER RESIDENCE",
+      "slug": "world-tower-residence",
+      "area": "港区",
+      "angle": "2024年竣工。世界貿易センタービル建て替えを軸にした浜松町二丁目地区再開発の第一期、駅前の46階",
+      "status": "done"
+    },
+    {
+      "id": 593,
+      "category": "residence",
+      "title": "シティタワー神戸三宮",
+      "slug": "city-tower-kobe-sannomiya",
+      "area": "神戸市中央区",
+      "angle": "2013年竣工。30年近く動かなかった旭通4丁目地区の再開発、竣工時に兵庫県で最も高いとされた54階",
+      "status": "done"
+    },
+    {
+      "id": 594,
+      "category": "residence",
+      "title": "シティタワー広島",
+      "slug": "city-tower-hiroshima",
+      "area": "広島市南区",
+      "angle": "2016年竣工。広島駅南口再開発Bブロック、BIG FRONTひろしまの西棟となる52階",
+      "status": "done"
+    },
+    {
+      "id": 595,
+      "category": "residence",
+      "title": "CAPITAL GATE PLACE THE TOWER",
+      "slug": "capital-gate-place-the-tower",
+      "area": "中央区",
+      "angle": "2015年竣工。月島一丁目の三街区をまとめた再開発、月島駅直結の53階",
+      "status": "done"
+    },
+    {
+      "id": 596,
+      "category": "residence",
+      "title": "シエリアタワー千里中央",
+      "slug": "cielia-tower-senri-chuo",
+      "area": "豊中市",
+      "angle": "2019年竣工。よみうり文化センター跡地の再開発SENRITO、千里ニュータウン中心の52階",
+      "status": "done"
     }
   ]
 }
