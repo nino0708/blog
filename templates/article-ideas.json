@@ -5307,6 +5307,51 @@
       "area": "豊中市",
       "angle": "2019年竣工。よみうり文化センター跡地の再開発SENRITO、千里ニュータウン中心の52階",
       "status": "done"
+    },
+    {
+      "id": 597,
+      "category": "office",
+      "title": "中之島三井ビルディング",
+      "slug": "nakanoshima-mitsui-building",
+      "area": "大阪市北区",
+      "angle": "2002年竣工。シーザー・ペリのデザインで、1933年の旧ビルの縦線基調の外観を受け継ぐ31階",
+      "status": "done"
+    },
+    {
+      "id": 598,
+      "category": "office",
+      "title": "新ダイビル",
+      "slug": "shin-daibiru",
+      "area": "大阪市北区",
+      "angle": "2015年竣工。旧・新大阪ビルヂングの建て替え、屋上緑化の思いを足もとの「堂島の杜」に受け継ぐ31階",
+      "status": "done"
+    },
+    {
+      "id": 599,
+      "category": "office",
+      "title": "ダイビル本館",
+      "slug": "daibiru-honkan",
+      "area": "大阪市北区",
+      "angle": "2013年竣工。渡辺節設計の旧ダイビルのレンガと石を低層部に再利用した22階",
+      "status": "done"
+    },
+    {
+      "id": 600,
+      "category": "office",
+      "title": "堂島アバンザ",
+      "slug": "dojima-avanza",
+      "area": "大阪市北区",
+      "angle": "1999・2000年竣工。毎日新聞大阪本社跡地、43階計画を縮小した23階、旧社屋の玄関ポーチを保存",
+      "status": "done"
+    },
+    {
+      "id": 601,
+      "category": "office",
+      "title": "新神戸オリエンタルシティ",
+      "slug": "shin-kobe-oriental-city",
+      "area": "神戸市中央区",
+      "angle": "1988年竣工。新神戸駅直結のホテル・商業・劇場の複合施設、37階",
+      "status": "done"
     }
   ]
 }
