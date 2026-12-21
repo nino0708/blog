@@ -5352,6 +5352,51 @@
       "area": "神戸市中央区",
       "angle": "1988年竣工。新神戸駅直結のホテル・商業・劇場の複合施設、37階",
       "status": "done"
+    },
+    {
+      "id": 602,
+      "category": "office",
+      "title": "名古屋クロスコートタワー",
+      "slug": "nagoya-crosscourt-tower",
+      "area": "名古屋市中村区",
+      "angle": "2012年竣工。中経ビルの建て替え、地下1階で名古屋駅への地下通路とつながる17階のオフィスビル",
+      "status": "done"
+    },
+    {
+      "id": 603,
+      "category": "office",
+      "title": "愛知県産業労働センター（ウインクあいち）",
+      "slug": "aichi-industry-labor-center",
+      "area": "名古屋市中村区",
+      "angle": "2009年竣工。3つの県施設をまとめたPFI方式の複合施設、18階・高さ約90m",
+      "status": "done"
+    },
+    {
+      "id": 604,
+      "category": "office",
+      "title": "仙台マークワン",
+      "slug": "sendai-mark-one",
+      "area": "仙台市青葉区",
+      "angle": "2008年竣工。仙台駅西口の再開発ビル、環境アセス回避の100m未満と仙台PARCOの天井高",
+      "status": "done"
+    },
+    {
+      "id": 605,
+      "category": "office",
+      "title": "札幌三井JPビルディング",
+      "slug": "sapporo-mitsui-jp-building",
+      "area": "札幌市中央区",
+      "angle": "2014年竣工。185m計画から99.95mへ、北3条広場と赤れんがテラス",
+      "status": "done"
+    },
+    {
+      "id": 606,
+      "category": "office",
+      "title": "ミューザ川崎セントラルタワー",
+      "slug": "muza-kawasaki-central-tower",
+      "area": "川崎市幸区",
+      "angle": "2003年竣工。川崎駅西口再開発、音楽ホールと一体の27階・128.34m、航空制限の下の高さ",
+      "status": "done"
     }
   ]
 }
