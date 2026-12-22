@@ -5397,6 +5397,51 @@
       "area": "川崎市幸区",
       "angle": "2003年竣工。川崎駅西口再開発、音楽ホールと一体の27階・128.34m、航空制限の下の高さ",
       "status": "done"
+    },
+    {
+      "id": 607,
+      "category": "office",
+      "title": "神戸商工貿易センタービル",
+      "slug": "kobe-commerce-industry-trade-center",
+      "area": "神戸市中央区",
+      "angle": "1969年竣工。霞が関ビルに次ぐ日本2棟目の100m超の高層ビル、26階・約107m、震災を越えた昭和の超高層",
+      "status": "done"
+    },
+    {
+      "id": 608,
+      "category": "office",
+      "title": "新潟日報メディアシップ",
+      "slug": "niigata-nippo-media-ship",
+      "area": "新潟市中央区",
+      "angle": "2013年完成。萬代橋のたもと、北前船の帆をかたどった20階・105mの新聞社本社と展望スペース「そらの広場」",
+      "status": "done"
+    },
+    {
+      "id": 609,
+      "category": "office",
+      "title": "大阪富国生命ビル",
+      "slug": "osaka-fukoku-seimei-building",
+      "area": "大阪市北区",
+      "angle": "2010年竣工。1964年の旧ビルを建て替えた28階・約132m、ドミニク・ペローがデザインアーキテクト",
+      "status": "done"
+    },
+    {
+      "id": 610,
+      "category": "office",
+      "title": "JRJP博多ビル",
+      "slug": "jrjp-hakata-building",
+      "area": "福岡市博多区",
+      "angle": "2016年開業。JR九州と日本郵便の共同開発、博多郵便局が入る12階・約59m、KITTE博多とデッキで一体",
+      "status": "done"
+    },
+    {
+      "id": 611,
+      "category": "office",
+      "title": "博多リバレイン",
+      "slug": "hakata-riverain",
+      "area": "福岡市博多区",
+      "angle": "1999年開業。下川端地区・下川端東地区の再開発、博多座・福岡アジア美術館・ホテルを抱える13階の複合施設",
+      "status": "done"
     }
   ]
 }
