@@ -1363,5 +1363,230 @@
     "slug": "toyosu-ciel-tower",
     "postedAt": "2026-12-13",
     "type": "quiz"
+  },
+  {
+    "slug": "akihabara-daibiru",
+    "postedAt": "2026-12-14",
+    "type": "intro"
+  },
+  {
+    "slug": "kyobashi-trust-tower",
+    "postedAt": "2026-12-14",
+    "type": "intro"
+  },
+  {
+    "slug": "marine-messe-fukuoka",
+    "postedAt": "2026-12-14",
+    "type": "intro"
+  },
+  {
+    "slug": "marunouchi-trust-city",
+    "postedAt": "2026-12-14",
+    "type": "intro"
+  },
+  {
+    "slug": "marunouchi-eiraku-building",
+    "postedAt": "2026-12-14",
+    "type": "quiz"
+  },
+  {
+    "slug": "akihabara-daibiru",
+    "postedAt": "2026-12-15",
+    "type": "intro"
+  },
+  {
+    "slug": "jimbocho-mitsui-building",
+    "postedAt": "2026-12-15",
+    "type": "intro"
+  },
+  {
+    "slug": "kyobashi-trust-tower",
+    "postedAt": "2026-12-15",
+    "type": "intro"
+  },
+  {
+    "slug": "marine-messe-fukuoka",
+    "postedAt": "2026-12-15",
+    "type": "intro"
+  },
+  {
+    "slug": "hibiya-kokusai-building",
+    "postedAt": "2026-12-15",
+    "type": "quiz"
+  },
+  {
+    "slug": "akihabara-daibiru",
+    "postedAt": "2026-12-16",
+    "type": "intro"
+  },
+  {
+    "slug": "jimbocho-mitsui-building",
+    "postedAt": "2026-12-16",
+    "type": "intro"
+  },
+  {
+    "slug": "keidanren-kaikan",
+    "postedAt": "2026-12-16",
+    "type": "intro"
+  },
+  {
+    "slug": "kyobashi-trust-tower",
+    "postedAt": "2026-12-16",
+    "type": "intro"
+  },
+  {
+    "slug": "hibiya-kokusai-building",
+    "postedAt": "2026-12-16",
+    "type": "quiz"
+  },
+  {
+    "slug": "akihabara-daibiru",
+    "postedAt": "2026-12-17",
+    "type": "intro"
+  },
+  {
+    "slug": "jimbocho-mitsui-building",
+    "postedAt": "2026-12-17",
+    "type": "intro"
+  },
+  {
+    "slug": "keidanren-kaikan",
+    "postedAt": "2026-12-17",
+    "type": "intro"
+  },
+  {
+    "slug": "kyobashi-trust-tower",
+    "postedAt": "2026-12-17",
+    "type": "intro"
+  },
+  {
+    "slug": "hibiya-kokusai-building",
+    "postedAt": "2026-12-17",
+    "type": "quiz"
+  },
+  {
+    "slug": "akihabara-daibiru",
+    "postedAt": "2026-12-18",
+    "type": "intro"
+  },
+  {
+    "slug": "hibiya-kokusai-building",
+    "postedAt": "2026-12-18",
+    "type": "intro"
+  },
+  {
+    "slug": "jimbocho-mitsui-building",
+    "postedAt": "2026-12-18",
+    "type": "intro"
+  },
+  {
+    "slug": "keidanren-kaikan",
+    "postedAt": "2026-12-18",
+    "type": "intro"
+  },
+  {
+    "slug": "kyobashi-trust-tower",
+    "postedAt": "2026-12-18",
+    "type": "quiz"
+  },
+  {
+    "slug": "akihabara-daibiru",
+    "postedAt": "2026-12-19",
+    "type": "intro"
+  },
+  {
+    "slug": "blue-front-shibaura-tower-s",
+    "postedAt": "2026-12-19",
+    "type": "intro"
+  },
+  {
+    "slug": "fukoku-seimei-building",
+    "postedAt": "2026-12-19",
+    "type": "intro"
+  },
+  {
+    "slug": "grand-city-tower-tsukishima",
+    "postedAt": "2026-12-19",
+    "type": "intro"
+  },
+  {
+    "slug": "hibiya-kokusai-building",
+    "postedAt": "2026-12-19",
+    "type": "quiz"
+  },
+  {
+    "slug": "blue-front-shibaura-tower-s",
+    "postedAt": "2026-12-20",
+    "type": "intro"
+  },
+  {
+    "slug": "capital-gate-place-the-tower",
+    "postedAt": "2026-12-20",
+    "type": "intro"
+  },
+  {
+    "slug": "cielia-tower-senri-chuo",
+    "postedAt": "2026-12-20",
+    "type": "intro"
+  },
+  {
+    "slug": "city-tower-hiroshima",
+    "postedAt": "2026-12-20",
+    "type": "intro"
+  },
+  {
+    "slug": "akihabara-daibiru",
+    "postedAt": "2026-12-20",
+    "type": "quiz"
+  },
+  {
+    "slug": "akihabara-daibiru",
+    "postedAt": "2026-12-21",
+    "type": "intro"
+  },
+  {
+    "slug": "blue-front-shibaura-tower-s",
+    "postedAt": "2026-12-21",
+    "type": "intro"
+  },
+  {
+    "slug": "cielia-tower-senri-chuo",
+    "postedAt": "2026-12-21",
+    "type": "intro"
+  },
+  {
+    "slug": "city-tower-hiroshima",
+    "postedAt": "2026-12-21",
+    "type": "intro"
+  },
+  {
+    "slug": "capital-gate-place-the-tower",
+    "postedAt": "2026-12-21",
+    "type": "quiz"
+  },
+  {
+    "slug": "aichi-industry-labor-center",
+    "postedAt": "2026-12-22",
+    "type": "intro"
+  },
+  {
+    "slug": "blue-front-shibaura-tower-s",
+    "postedAt": "2026-12-22",
+    "type": "intro"
+  },
+  {
+    "slug": "capital-gate-place-the-tower",
+    "postedAt": "2026-12-22",
+    "type": "intro"
+  },
+  {
+    "slug": "cielia-tower-senri-chuo",
+    "postedAt": "2026-12-22",
+    "type": "intro"
+  },
+  {
+    "slug": "akihabara-daibiru",
+    "postedAt": "2026-12-22",
+    "type": "quiz"
   }
 ]
