@@ -1588,5 +1588,30 @@
     "slug": "akihabara-daibiru",
     "postedAt": "2026-12-22",
     "type": "quiz"
+  },
+  {
+    "slug": "daibiru-honkan",
+    "postedAt": "2026-12-23",
+    "type": "intro"
+  },
+  {
+    "slug": "dojima-avanza",
+    "postedAt": "2026-12-23",
+    "type": "intro"
+  },
+  {
+    "slug": "hakata-riverain",
+    "postedAt": "2026-12-23",
+    "type": "intro"
+  },
+  {
+    "slug": "jrjp-hakata-building",
+    "postedAt": "2026-12-23",
+    "type": "intro"
+  },
+  {
+    "slug": "city-tower-kobe-sannomiya",
+    "postedAt": "2026-12-23",
+    "type": "quiz"
   }
 ]
