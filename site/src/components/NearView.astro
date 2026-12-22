@@ -106,6 +106,8 @@ const labels = {
   .near-attr { margin: 6px 0 0; font-size: 0.76rem; color: var(--text-muted); }
   /* 地図は国土地理院の淡色地図を白黒反転して、夜の街に合わせる */
   .near-map .leaflet-tile-pane { filter: invert(1) grayscale(1) contrast(0.85) brightness(0.62); }
+  /* 画面の拡大率によってタイルの継ぎ目が線に見えるのを、わずかに重ねて防ぐ */
+  .near-map .leaflet-tile { width: 257px !important; height: 257px !important; mix-blend-mode: normal !important; }
   .near-map.leaflet-container { font: inherit; font-size: 0.86rem; }
   .near-map .leaflet-bar { border: 1px solid var(--rule); border-radius: 0; box-shadow: none; }
   .near-map .leaflet-bar a { background: var(--bg); color: var(--text); border-color: var(--line); border-radius: 0; }
