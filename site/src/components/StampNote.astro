@@ -45,7 +45,7 @@ const t = useT(lang);
   .bj-field-label { display: block; font-size: 0.78rem; font-weight: 800; color: var(--text-muted); margin-bottom: 5px; }
   .bj-editor textarea {
     width: 100%; padding: 10px 12px; font-size: 0.88rem; font-family: inherit;
-    border: 1px solid var(--line); border-radius: 10px;
+    border: 1px solid var(--line-strong); border-radius: 0;
     background: var(--surface); color: var(--text); resize: vertical;
   }
   .bj-editor textarea:focus { outline: none; border-color: var(--brand); }
@@ -58,19 +58,19 @@ const t = useT(lang);
   .bj-photos :global(.bj-photo) { position: relative; width: 84px; height: 84px; }
   .bj-photos :global(.bj-photo img) {
     width: 100%; height: 100%; object-fit: cover;
-    border-radius: 10px; border: 1px solid var(--line); background: var(--bg);
+    border: 1px solid var(--line); background: var(--bg);
   }
   .bj-photos :global(.bj-photo-del) {
     position: absolute; top: -6px; right: -6px; width: 22px; height: 22px;
     border-radius: 50%; cursor: pointer; line-height: 1; font-weight: 800;
     border: 1px solid var(--line); background: var(--surface); color: var(--text-muted);
   }
-  .bj-photos :global(.bj-photo-del:hover) { background: #a2373a; border-color: #a2373a; color: #fff; }
+  .bj-photos :global(.bj-photo-del:hover) { background: var(--accent); border-color: var(--accent); color: #fff; }
 
   .bj-photo-actions { display: flex; align-items: center; gap: 10px; }
   .bj-photo-add {
-    padding: 7px 16px; border-radius: 999px; cursor: pointer; font-weight: 700; font-size: 0.8rem;
-    border: 1.5px solid var(--line); background: var(--surface); color: var(--text);
+    padding: 9px 16px; cursor: pointer; font-weight: 700; font-size: 0.8rem;
+    border: 1px solid var(--line-strong); background: transparent; color: var(--text);
   }
   .bj-photo-add:hover:not(:disabled) { border-color: var(--brand); color: var(--brand); }
   .bj-photo-add:disabled { opacity: 0.45; cursor: not-allowed; }

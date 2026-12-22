@@ -117,7 +117,7 @@ const related = all
   })
   .sort((a, b) => b.score - a.score) // 同点は新しい記事が先(入力が新着順・安定ソート)
   .slice(0, 4)
-  .map(({ p }) => ({ title: p.title, area: p.area, href: p.href }));
+  .map(({ p }) => ({ title: p.title, area: p.area, href: p.href, slug: p.slug, heroImage: p.heroImage, heightM: p.facts.heightM, floors: p.facts.floorsAbove }));
 
 // 近くの建物: 図鑑と同じ全建物(記事未執筆のスタブ含む)から直線距離順に。座標が無ければ何も出さない。
 // この言語の記事が無い建物はリンクを張らず「準備中」扱いにする。
@@ -157,6 +157,8 @@ const nearHref = hasCoords
     lat={f.lat}
     lng={f.lng}
     slug={post.slug}
+    heightM={f.heightM}
+    floors={f.floorsAbove}
     nearby={nearby}
     nearHref={nearHref}
     mapLabel={f.title}

@@ -1,7 +1,7 @@
 ---
-// カテゴリ横断の「新着」カード。建物カード(BuildingCard)と同じ .card の見た目のまま、
-// バッジをカテゴリ名にできる・建物固有の数値(竣工年/高さ)が無くても成立する点だけが違う。
-import { useT, buildCardMeta, buildingTypeLabel, type Lang } from '../i18n/ui';
+// カテゴリ横断の「新着」カード。見た目は CardInner が持ち、ここは記事データを渡すだけ。
+import CardInner from './CardInner.astro';
+import type { Lang } from '../i18n/ui';
 import { CATEGORIES } from '../lib/category';
 import type { AnyPost } from '../lib/content';
 
@@ -11,41 +11,21 @@ interface Props {
   priority?: boolean;
 }
 const { lang, post, priority = false } = Astro.props;
-const t = useT(lang);
-// バッジ: 建物は用途(オフィス/マンション)、それ以外はカテゴリ名。
-const isBuilding = post.kind === 'building';
-const badge = isBuilding
-  ? buildingTypeLabel(lang, post.facts.buildingType, true)
-  : CATEGORIES[post.kind].label[lang];
-const badgeClass = isBuilding ? post.facts.buildingType : 'category';
-const heightM = isBuilding ? post.facts.heightM : undefined;
-const meta = isBuilding
-  ? buildCardMeta(lang, {
-      area: post.area ?? '',
-      completedYear: post.facts.completedYear,
-      heightM,
-    })
-  : (post.area ?? '');
+const facts = post.kind === 'building' ? post.facts : undefined;
 ---
-<article class="card" data-reveal>
-  <a href={post.href}>
-    {post.heroImage
-      ? <div class="thumb thumb-img"><img src={post.heroImage} alt="" loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} /></div>
-      : (
-        <div class="thumb thumb-fallback">
-          <span class="thumb-type">{badge}</span>
-          {post.area && <span class="thumb-area">{post.area}</span>}
-          {heightM && <span class="thumb-height">{heightM}m</span>}
-        </div>
-      )}
-    <div class="body">
-      <div class="taglist">
-        <span class={`badge ${badgeClass}`}>{badge}</span>
-        {!post.verified && <span class="badge unverified">{t('badge.unverified.short')}</span>}
-      </div>
-      <h3>{post.title}</h3>
-      {meta && <div class="meta">{meta}</div>}
-      {post.summary && <p class="summary">{post.summary}</p>}
-    </div>
-  </a>
+<article class="card">
+  <CardInner
+    lang={lang}
+    href={post.href}
+    slug={post.slug}
+    title={post.title}
+    area={post.area}
+    kind={post.kind === 'building' ? undefined : CATEGORIES[post.kind].label[lang]}
+    completedYear={facts?.completedYear}
+    heightM={facts?.heightM}
+    floors={facts?.floorsAbove}
+    heroImage={post.heroImage}
+    verified={post.verified}
+    priority={priority}
+  />
 </article>

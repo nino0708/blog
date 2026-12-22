@@ -1,0 +1,37 @@
+---
+// 地図の帯。街路図(public/map-minato.svg)の上に、収録している建物を実際の位置に朱の点で置く。
+// 飾りの架空の地図ではなく本物の位置。街路図は scripts/build-map-strip.mjs が作る(範囲の値を揃えること)。
+import { getBuildingRows } from '../lib/buildings';
+import { useT, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+// 中心は収録数がいちばん多い港区
+const LAT = 35.6655, LNG = 139.752, ZOOM = 14, W = 720, H = 220;
+const world = 256 * 2 ** ZOOM;
+const project = (lat: number, lng: number) => {
+  const s = Math.sin((lat * Math.PI) / 180);
+  return { x: ((lng + 180) / 360) * world, y: (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * world };
+};
+const c = project(LAT, LNG);
+const dots = (await getBuildingRows(lang))
+  .filter((r) => r.hasArticle && typeof r.lat === 'number' && typeof r.lng === 'number')
+  .map((r) => project(r.lat!, r.lng!))
+  .map((p) => ({ x: p.x - c.x + W / 2, y: p.y - c.y + H / 2 }))
+  .filter((p) => p.x > 0 && p.y > 0 && p.x < W && p.y < H);
+---
+<span class="map-strip">
+  <svg class="map-strip-plane" width={W} height={H} aria-hidden="true">
+    <image href="/map-minato.svg" width={W} height={H} />
+    {dots.map((d) => <circle cx={d.x.toFixed(0)} cy={d.y.toFixed(0)} r="4.5" />)}
+  </svg>
+  <small>{t('home.map.credit')}</small>
+</span>
+
+<style>
+  .map-strip { position: relative; display: block; overflow: hidden; }
+  .map-strip-plane { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); max-width: none; }
+  .map-strip circle { fill: var(--accent-text); stroke: var(--bg); stroke-width: 1.5; }
+  .map-strip small { position: absolute; right: 0; bottom: 0; padding: 0 0 0 6px; font-size: 0.6rem; line-height: 1.5; background: var(--bg); color: var(--text-muted); }
+</style>

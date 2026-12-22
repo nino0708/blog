@@ -24,19 +24,6 @@ const ja = lang === 'ja';
     <p>{ja ? `「${tag}」に関する建築記事 ${posts.length} 件` : `${posts.length} article${posts.length === 1 ? '' : 's'} tagged “${tag}”`}</p>
   </section>
   <section class="grid">
-    {posts.map((p) => (
-      <BuildingCard
-        lang={lang}
-        url={p.href}
-        title={p.title}
-        buildingType={p.facts.buildingType}
-        area={p.area}
-        completedYear={p.facts.completedYear}
-        heightM={p.facts.heightM}
-        summary={p.summary}
-        verified={p.verified}
-        heroImage={p.heroImage}
-      />
-    ))}
+    {posts.map((p) => <BuildingCard lang={lang} post={p} />)}
   </section>
 </BaseLayout>

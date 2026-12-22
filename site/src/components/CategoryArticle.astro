@@ -3,6 +3,7 @@
 // ビル記事(BuildingArticle)と違い buildingType や諸元(高さ・階数)を持たないため、
 // 見た目を揃えつつスペック表を省いた構成にしている。本文はデフォルトスロットで受け取る。
 import AffiliateLinks from './AffiliateLinks.astro';
+import RelatedList, { type RelatedItem } from './RelatedList.astro';
 import { localizePath, useT, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -26,7 +27,7 @@ interface Props {
   /** パンくず「記事一覧」のリンク先 */
   listPath: string;
   /** 同カテゴリの関連記事（内部リンク） */
-  related?: { title: string; area: string; href: string }[];
+  related?: RelatedItem[];
   /** 楽天ブックス検索に使うキーワード */
   booksKeyword?: string;
   /** 地図の検索語。路線名など広域はピンが曖昧になるため呼び出し側で調整可能にする */
@@ -58,112 +59,82 @@ const mapsHref = `https://www.google.com/maps/search/?api=1&query=${q}`;
     {area && <li><span>{area}</span></li>}
   </ol>
 </nav>
-<article class="article">
-  <div class="taglist">
-    <span class="badge category">{categoryLabel}</span>
-    {!verified && <span class="badge unverified">{t('badge.unverified')}</span>}
-  </div>
-  <h1>{title}</h1>
-  {summary && <p class="lead">{summary}</p>}
+<article class="article record">
+  <header class:list={['rec-head', { 'no-visual': !heroImage }]}>
+    <div class="rec-title">
+      <p class="taglist">
+        <span class="badge">{categoryLabel}</span>
+        {!verified && <span class="badge unverified">{t('badge.unverified')}</span>}
+      </p>
+      <h1>{title}</h1>
+      {summary && <p class="lead">{summary}</p>}
+    </div>
+    {heroImage && (
+      <figure class="hero-figure">
+        <img src={heroImage} alt={title} loading="eager" fetchpriority="high" />
+        {heroImageCredit && (
+          <figcaption>
+            {t('photo.by')}: {heroImageLink
+              ? <a href={heroImageLink} target="_blank" rel="nofollow noopener">{heroImageCredit}</a>
+              : heroImageCredit} （{commonsLabel}）
+          </figcaption>
+        )}
+      </figure>
+    )}
+  </header>
 
-  {heroImage && (
-    <figure class="hero-figure">
-      <img src={heroImage} alt={title} loading="lazy" />
-      {heroImageCredit && (
-        <figcaption>
-          {t('photo.by')}: {heroImageLink
-            ? <a href={heroImageLink} target="_blank" rel="nofollow noopener">{heroImageCredit}</a>
-            : heroImageCredit} （{commonsLabel}）
-        </figcaption>
+  <div class="rec-body">
+    <div class="rec-side">
+      {toc.length >= 2 && (
+        <nav class="toc" aria-label={t('toc.title')}>
+          <p class="toc-title">{t('toc.title')}</p>
+          <ol>
+            {toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+          </ol>
+        </nav>
       )}
-    </figure>
-  )}
-
-  {toc.length >= 2 && (
-    <nav class="toc" aria-label={t('toc.title')}>
-      <p class="toc-title">{t('toc.title')}</p>
-      <ol>
-        {toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
-      </ol>
-    </nav>
-  )}
-
-  <slot />
-
-  {(newer || older) && (
-    <nav class="post-pager" aria-label={t('pager.label')}>
-      {older ? <a class="post-pager-older" href={older.href}><span>{t('pager.older')}</span><b>{older.title}</b></a> : <span></span>}
-      {newer ? <a class="post-pager-newer" href={newer.href}><span>{t('pager.newer')}</span><b>{newer.title}</b></a> : <span></span>}
-    </nav>
-  )}
-
-  {related.length > 0 && (
-    <nav class="related" aria-label={t('related.title')}>
-      <h2>{t('related.title')}</h2>
-      <ul class="related-list">
-        {related.map((r) => (
-          <li><a href={r.href}>{r.title}<span class="related-area">{r.area}</span></a></li>
-        ))}
-      </ul>
-    </nav>
-  )}
-
-  <AffiliateLinks lang={lang} title={title} area={area ?? ''} booksKeyword={booksKeyword} />
-
-  {tags.length > 0 && (
-    <div class="taglist" style="margin-top:28px">
-      {tags.map((tag) => (
-        linkable.has(tag)
-          ? <a class="tag" href={`${tagBase}${encodeURIComponent(tag)}/`}>#{tag}</a>
-          : <span class="tag">#{tag}</span>
-      ))}
     </div>
-  )}
+    <div class="rec-main">
+      <div class="prose"><slot /></div>
 
-  {sources.length > 0 && (
-    <section style="margin-top:24px">
-      <h2>{t('sources.title')}</h2>
-      <ul>{sources.map((s) => <li>{s.startsWith('http') ? <a href={s}>{s}</a> : s}</li>)}</ul>
+      <AffiliateLinks lang={lang} title={title} area={area ?? ''} booksKeyword={booksKeyword} />
+
+      {tags.length > 0 && (
+        <div class="taglist sub-block">
+          {tags.map((tag) => (
+            linkable.has(tag)
+              ? <a class="tag" href={`${tagBase}${encodeURIComponent(tag)}/`}>#{tag}</a>
+              : <span class="tag">#{tag}</span>
+          ))}
+        </div>
+      )}
+
+      {sources.length > 0 && (
+        <section class="sub-block">
+          <h2>{t('sources.title')}</h2>
+          <ul class="sources">{sources.map((s) => <li>{s.startsWith('http') ? <a href={s}>{s}</a> : s}</li>)}</ul>
+        </section>
+      )}
+    </div>
+  </div>
+
+  <div class="rec-split is-single">
+    <section aria-label={t('map.title')}>
+      <h2>{t('map.title')}</h2>
+      <div class="map-embed">
+        <iframe
+          title={`${title} — ${t('map.title')}`}
+          src={mapEmbedSrc}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <p class="map-link">
+        <a href={mapsHref} target="_blank" rel="noopener nofollow">{t('map.open')} ↗</a>
+      </p>
     </section>
-  )}
+  </div>
 
-  <section class="map-section" aria-label={t('map.title')}>
-    <h2>{t('map.title')}</h2>
-    <div class="map-embed">
-      <iframe
-        title={`${title} — ${t('map.title')}`}
-        src={mapEmbedSrc}
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
-        allowfullscreen
-      ></iframe>
-    </div>
-    <p class="map-link">
-      <a href={mapsHref} target="_blank" rel="noopener nofollow">{t('map.open')} ↗</a>
-    </p>
-  </section>
+  <RelatedList lang={lang} items={related} newer={newer} older={older} />
 </article>
-
-<style>
-  .map-section { margin-top: 32px; }
-  .map-embed {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    border-radius: 12px;
-    overflow: hidden;
-    border: 1px solid var(--line-soft);
-    background: var(--wash);
-  }
-  .map-embed iframe {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-  }
-  .map-link {
-    margin-top: 10px;
-    font-size: 0.9rem;
-  }
-</style>

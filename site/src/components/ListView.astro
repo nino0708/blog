@@ -58,32 +58,22 @@ const title = first
     />
   ) : (
     <>
-      <div class="section-head section-head-sub" data-reveal>
-        {first
-          ? <p class="crumb"><a href={localizePath(lang, '/')}>{t('breadcrumb.home')}</a></p>
-          : <p class="crumb"><a href={basePath}>{label}</a></p>}
+      <nav class="breadcrumb" aria-label={t('breadcrumb.label')}>
+        <ol>
+          <li><a href={localizePath(lang, '/')}>{t('breadcrumb.home')}</a></li>
+          <li>{first ? <span>{label}</span> : <a href={basePath}>{label}</a>}</li>
+        </ol>
+      </nav>
+      <div class="page-head">
         <h1>{label}</h1>
         <p>{first ? description : lang === 'ja' ? `${page} / ${totalPages} ページ` : `Page ${page} / ${totalPages}`}</p>
       </div>
 
       {first && <AreaFilter lang={lang} facets={areaFacets!} total={all.length} perPage={PER_PAGE} />}
 
-      <section class="grid grid-2">
+      <section class="grid grid-list">
         {posts.map((p, i) => p.kind === 'building' && (
-          <BuildingCard
-            lang={lang}
-            url={p.href}
-            title={p.title}
-            buildingType={p.facts.buildingType}
-            area={p.area}
-            completedYear={p.facts.completedYear}
-            heightM={p.facts.heightM}
-            summary={p.summary}
-            verified={p.verified}
-            heroImage={p.heroImage}
-            areas={first ? p.areas : undefined}
-            areaExtra={first && i >= PER_PAGE}
-          />
+          <BuildingCard lang={lang} post={p} areas={first ? p.areas : undefined} areaExtra={first && i >= PER_PAGE} />
         ))}
       </section>
 

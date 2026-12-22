@@ -40,7 +40,7 @@ const comingSoon = lang === 'ja'
   ? 'このカテゴリの記事は準備中です。順次公開していきます。'
   : 'Articles in this category are on the way.';
 ---
-<p class="breadcrumb"><a href={lang === 'ja' ? '/' : '/en/'}>{listLabel}</a> ／ {title}</p>
+<p class="breadcrumb"><a href={lang === 'ja' ? '/' : '/en/'}>{listLabel}</a><span class="crumb-sep">&gt;</span>{title}</p>
 <article class="article">
   <h1>{title}</h1>
   <p class="lead">{description}</p>
@@ -62,7 +62,7 @@ const comingSoon = lang === 'ja'
           href={p.href ?? `${basePath}${p.slug}/`}
           data-areas={areaFacets ? p.areas?.join(' ') : undefined}
         >
-          {(p.heroImage ?? (p.data as { heroImage?: string }).heroImage) && (
+          {(p.heroImage ?? (p.data as { heroImage?: string }).heroImage) ? (
             <div class="cat-card-thumb">
               <img
                 src={p.heroImage ?? (p.data as { heroImage?: string }).heroImage}
@@ -70,6 +70,8 @@ const comingSoon = lang === 'ja'
                 loading="lazy"
               />
             </div>
+          ) : (
+            <div class="cat-card-thumb is-empty">{lang === 'ja' ? '写真は準備中' : 'Photo to follow'}</div>
           )}
           <div class="cat-card-body">
             <span class="cat-card-title">{p.data.title}</span>

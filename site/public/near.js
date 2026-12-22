@@ -120,13 +120,15 @@
     markers.clearLayers();
     if (originMarker) map.removeLayer(originMarker);
     originMarker = L.circleMarker([lat, lng], {
-      radius: 9, color: '#c0392b', weight: 3, fillColor: '#c0392b', fillOpacity: 0.5,
+      radius: 10, color: '#f6f5f1', weight: 3, fillColor: '#f6f5f1', fillOpacity: 0.25,
     }).addTo(map).bindPopup((originName ? originName : L10N.origin));
 
     var bounds = [[lat, lng]];
     found.forEach(function (x) {
       var p = x.p;
-      var m = L.marker([p.lat, p.lng]);
+      var m = L.circleMarker([p.lat, p.lng], {
+        radius: 7, weight: 2, color: '#08090b', fillColor: '#f0593f', fillOpacity: 1,
+      });
       var html = '<b>' + escapeHtml(p.n) + '</b><br>' + escapeHtml(p.a) + ' ・ ' + fmtDist(x.d);
       if (p.u) html += '<br><a href="' + p.u + '">' + (IS_JA ? '記事を読む →' : 'Read article →') + '</a>';
       m.bindPopup(html);
@@ -160,7 +162,7 @@
     POINTS.forEach(function (p) {
       // 全件表示では100棟以上が都心に固まるので、雫型ピンだと重なって潰れる。小さい円で密度が見えるようにする。
       var m = L.circleMarker([p.lat, p.lng], {
-        radius: 5, weight: 1.5, color: '#14365f', fillColor: '#1f5fae', fillOpacity: 0.75,
+        radius: 5, weight: 1.5, color: '#08090b', fillColor: '#f0593f', fillOpacity: 0.95,
       });
       var html = '<b>' + escapeHtml(p.n) + '</b><br>' + escapeHtml(p.a || '');
       if (p.h) html += ' ・ ' + p.h + 'm';

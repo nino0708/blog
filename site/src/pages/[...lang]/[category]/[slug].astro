@@ -23,7 +23,7 @@ export async function getStaticPaths() {
           })
           .sort((a, b) => b.score - a.score)
           .slice(0, 4)
-          .map(({ p }) => ({ title: p.title, area: p.area ?? '', href: p.href }));
+          .map(({ p }) => ({ title: p.title, area: p.area ?? '', href: p.href, heroImage: p.heroImage }));
         // 前後の記事(posts は新着順)
         const i = posts.indexOf(post);
         const pick = (p?: CategoryPost) => (p ? { title: p.title, href: p.href } : undefined);
@@ -39,7 +39,7 @@ export async function getStaticPaths() {
 interface Props {
   lang: Lang;
   post: CategoryPost;
-  related: { title: string; area: string; href: string }[];
+  related: { title: string; area: string; href: string; heroImage?: string }[];
   newer?: { title: string; href: string };
   older?: { title: string; href: string };
 }

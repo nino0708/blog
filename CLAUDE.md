@@ -33,7 +33,7 @@ Astro（`site/`）で静的HTMLを作り、CodeBuild が S3 + CloudFront に公�
 | `pages/[...lang]/` | 全ページ（日英を1ファイルで生成） |
 | `pages/sitemap.xml.ts` | sitemap。記事・一覧はデータ層から自動で載る。固定ページを足したら `STATIC_PAGES` にも足す |
 | `components/` | 表示部品。`ListView`（一覧）、`BuildingArticle` / `CategoryArticle`（記事詳細）など |
-| `styles/global.css` | サイト全体のスタイル。色は冒頭の `:root` のトークンだけで決める（紙の白・墨・朱のアクセント・藍のリンク） |
+| `styles/global.css` | サイト全体のスタイル。色は冒頭の `:root` のトークンだけで決める（夜の都市の黒・白い文字・細い罫線・朱は点だけ。明るい表示は持たない。影・角丸・グラデーションは使わない） |
 
 ### ページの書き方
 

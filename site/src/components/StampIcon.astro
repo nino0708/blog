@@ -1,0 +1,8 @@
+---
+// スタンプ(判子)の線画。記事のボタンと図鑑の「スタンプ」列で使う。
+interface Props { size?: number }
+const { size = 28 } = Astro.props;
+---
+<svg width={size} height={size} viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+  <path d="M11.2 15.5c.3-2.6-1.9-4-1.9-7a4.7 4.7 0 0 1 9.4 0c0 3-2.2 4.4-1.9 7M5 21v-2.6a2.9 2.9 0 0 1 2.9-2.9h12.2a2.9 2.9 0 0 1 2.9 2.9V21zM4 24.5h20" />
+</svg>

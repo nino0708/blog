@@ -1,0 +1,42 @@
+---
+// 記事カードの中身(写真＋名前＋市区・竣工年・高さ)。BuildingCard と PostCard が共用する。
+import Elevation from './Elevation.astro';
+import { useT, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  href: string;
+  slug: string;
+  title: string;
+  /** 市区など。無ければ種別名を渡す */
+  area?: string;
+  /** 建物以外(高速道路など)のカテゴリ名 */
+  kind?: string;
+  completedYear?: number;
+  heightM?: number;
+  floors?: number;
+  heroImage?: string;
+  verified: boolean;
+  priority?: boolean;
+}
+const { lang, href, slug, title, area, kind, completedYear, heightM, floors, heroImage, verified, priority = false } = Astro.props;
+const t = useT(lang);
+---
+<a href={href}>
+  {heroImage ? (
+    <div class="thumb thumb-img"><img src={heroImage} alt="" loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} /></div>
+  ) : (
+    <div class="thumb thumb-draw">
+      <b>{heightM ? `${heightM}m` : (kind ?? area)}</b>
+      {heightM && <Elevation slug={slug} heightM={heightM} floors={floors} />}
+    </div>
+  )}
+  <h3>{title}</h3>
+  <div class="meta">
+    {area && <span>{area}</span>}
+    {kind && <span>{kind}</span>}
+    {completedYear && <span>{lang === 'ja' ? `${completedYear}年` : completedYear}</span>}
+    {!verified && <span class="badge unverified">{t('badge.unverified.short')}</span>}
+    {heightM && <b>{heightM}m</b>}
+  </div>
+</a>

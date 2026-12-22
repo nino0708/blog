@@ -31,17 +31,18 @@ const FLOOR = [
 
 const posts = new Map((await getBuildingPosts(lang)).map((p) => [p.slug, p]));
 const num = (n: number) => n.toLocaleString(ja ? 'ja-JP' : 'en-US');
-const row = (slug: string, meta: string, year: number) => {
+const row = (slug: string, meta: string, year: number, ratio: number) => {
   const p = posts.get(slug);
   return {
+    pct: Math.round(ratio * 100),
     name: p?.title ?? slug,
     area: p?.area ?? '',
     href: p?.href ?? localizePath(lang, '/database/'),
     line: ja ? `${meta} ・ ${year}年竣工 ・ ${p?.area ?? ''}` : `${meta} · completed ${year} · ${p?.area ?? ''}`,
   };
 };
-const heightRanking = HEIGHT.map((r, i) => ({ rank: i + 1, ...row(r.slug, ja ? `高さ ${r.m}m` : `${r.m} m tall`, r.year) }));
-const floorRanking = FLOOR.map((r, i) => ({ rank: i + 1, ...row(r.slug, ja ? `延床 ${num(r.m2)}㎡` : `${num(r.m2)} m² floor area`, r.year) }));
+const heightRanking = HEIGHT.map((r, i) => ({ rank: i + 1, ...row(r.slug, ja ? `高さ ${r.m}m` : `${r.m} m tall`, r.year, r.m / HEIGHT[0].m) }));
+const floorRanking = FLOOR.map((r, i) => ({ rank: i + 1, ...row(r.slug, ja ? `延床 ${num(r.m2)}㎡` : `${num(r.m2)} m² floor area`, r.year, r.m2 / FLOOR[0].m2) }));
 
 const copy = ja
   ? {
@@ -86,11 +87,12 @@ const jsonLd = {
 };
 ---
 <BaseLayout title={copy.title} description={copy.description} lang={lang} altPath={localizePath(ja ? 'en' : 'ja', '/rankings/')} appendSiteName={false} jsonLd={jsonLd}>
-  <p class="breadcrumb"><a href={localizePath(lang, '/')}>{copy.crumb}</a> ／ {copy.here}</p>
+  <p class="breadcrumb"><a href={localizePath(lang, '/')}>{copy.crumb}</a><span class="crumb-sep">&gt;</span>{copy.here}</p>
   <article class="article">
     <h1>{copy.h1}</h1>
     <p class="lead">{copy.description}</p>
 
+    <section class="rank-section" style="margin-top:36px">
     <h2>{copy.h2Height}</h2>
     <ol class="ranking-list">
       {heightRanking.map((r) => (
@@ -100,12 +102,15 @@ const jsonLd = {
             <a class="rank-name" href={r.href}>{r.name}</a>
             <span class="rank-meta">{r.line}</span>
           </div>
+          <span class="h-bar" aria-hidden="true"><span style={`width:${r.pct}%`}></span></span>
         </li>
       ))}
     </ol>
     <p class="rank-note">{copy.noteHeight}</p>
 
-    <h2 style="margin-top:40px">{copy.h2Floor}</h2>
+    </section>
+    <section class="rank-section">
+    <h2>{copy.h2Floor}</h2>
     <p class="lead">{copy.floorLead}</p>
     <ol class="ranking-list">
       {floorRanking.map((r) => (
@@ -115,9 +120,11 @@ const jsonLd = {
             <a class="rank-name" href={r.href}>{r.name}</a>
             <span class="rank-meta">{r.line}</span>
           </div>
+          <span class="h-bar" aria-hidden="true"><span style={`width:${r.pct}%`}></span></span>
         </li>
       ))}
     </ol>
     <p class="rank-note">{copy.noteFloor}</p>
+    </section>
   </article>
 </BaseLayout>

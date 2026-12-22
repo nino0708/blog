@@ -2,8 +2,9 @@
 // 記事詳細の本体マークアップ（日本語/英語ページで共用）。
 // 本文(レンダリング済みMarkdown)はデフォルトスロットで受け取る。
 import AffiliateLinks from './AffiliateLinks.astro';
-import AffiliateRail from './AffiliateRail.astro';
 import StampButton from './StampButton.astro';
+import Elevation from './Elevation.astro';
+import RelatedList, { type RelatedItem } from './RelatedList.astro';
 import { useT, buildingTypeLabel, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -27,7 +28,10 @@ interface Props {
   searchTitle?: string;
   searchArea?: string;
   /** 関連記事（内部リンク）。同エリア・近い竣工年の記事を呼び出し側で算出して渡す */
-  related?: { title: string; area: string; href: string }[];
+  related?: RelatedItem[];
+  /** 写真が無いときに立面の模式図を描くための値 */
+  heightM?: number;
+  floors?: number;
   /** 記事末の地図用。lat/lng があればピン精度、無ければ mapLabel(建物名)でジオコーディングする */
   lat?: number;
   lng?: number;
@@ -52,7 +56,7 @@ const {
   specs, tags, tagBase, sources, listPath, searchTitle, searchArea,
   related = [],
   lat, lng, mapLabel, slug,
-  nearby = [], nearHref, crumbs, newer, older, toc = [],
+  nearby = [], nearHref, heightM, floors, crumbs, newer, older, toc = [],
 } = Astro.props;
 const t = useT(lang);
 const typeLabel = buildingTypeLabel(lang, buildingType);
@@ -77,192 +81,110 @@ const mapsHref = `https://www.google.com/maps/search/?api=1&query=${q}`;
       <ol>{crumbs.map((c) => <li>{c.href ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}</li>)}</ol>
     </nav>
   )
-  : <p class="breadcrumb"><a href={listPath}>{t('breadcrumb.list')}</a> ／ {area}</p>}
-<article class="article">
-  <div class="taglist">
-    <span class={`badge ${buildingType}`}>{typeLabel}</span>
-    {!verified && <span class="badge unverified">{t('badge.unverified')}</span>}
-  </div>
-  <h1>{title}</h1>
-  {summary && <p class="lead">{summary}</p>}
+  : <p class="breadcrumb"><a href={listPath}>{t('breadcrumb.list')}</a><span class="crumb-sep">&gt;</span>{area}</p>}
+<article class="article record">
+  {/* 記録票: 左に名前とデータ、右に写真。スマホは 名前 → 写真 → データ の順 */}
+  <header class:list={['rec-head', { 'no-visual': !heroImage && !(heightM && slug) }]}>
+    <div class="rec-title">
+      {!verified && <p class="taglist"><span class="badge unverified">{t('badge.unverified')}</span></p>}
+      <h1>{title}</h1>
+      {summary && <p class="lead">{summary}</p>}
+    </div>
 
-  {heroImage && (
-    <figure class="hero-figure">
-      <img src={heroImage} alt={title} loading="eager" fetchpriority="high" />
-      {heroImageCredit && (
-        <figcaption>
-          {t('photo.by')}: {heroImageLink
-            ? <a href={heroImageLink} target="_blank" rel="nofollow noopener">{heroImageCredit}</a>
-            : heroImageCredit} （{commonsLabel}）
-        </figcaption>
-      )}
-    </figure>
-  )}
+    {heroImage ? (
+      <figure class="hero-figure">
+        <img src={heroImage} alt={title} loading="eager" fetchpriority="high" />
+        {heroImageCredit && (
+          <figcaption>
+            {t('photo.by')}: {heroImageLink
+              ? <a href={heroImageLink} target="_blank" rel="nofollow noopener">{heroImageCredit}</a>
+              : heroImageCredit} （{commonsLabel}）
+          </figcaption>
+        )}
+      </figure>
+    ) : heightM && slug && (
+      <figure class="hero-figure">
+        <div class="hero-draw"><Elevation slug={slug} heightM={heightM} floors={floors} /></div>
+        <figcaption>{t('elevation.caption')}</figcaption>
+      </figure>
+    )}
 
-  <dl class="spec">
-    {specs.map(([k, v]) => (
-      <div><dt>{k}</dt><dd>{v}</dd></div>
-    ))}
-  </dl>
-
-  {toc.length >= 2 && (
-    <nav class="toc" aria-label={t('toc.title')}>
-      <p class="toc-title">{t('toc.title')}</p>
-      <ol>
-        {toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
-      </ol>
-    </nav>
-  )}
-
-  <slot />
-
-  {slug && <StampButton lang={lang} slug={slug} />}
-
-  {(newer || older) && (
-    <nav class="post-pager" aria-label={t('pager.label')}>
-      {older ? <a class="post-pager-older" href={older.href}><span>{t('pager.older')}</span><b>{older.title}</b></a> : <span></span>}
-      {newer ? <a class="post-pager-newer" href={newer.href}><span>{t('pager.newer')}</span><b>{newer.title}</b></a> : <span></span>}
-    </nav>
-  )}
-
-  {related.length > 0 && (
-    <nav class="related" aria-label={t('related.title')}>
-      <h2>{t('related.title')}</h2>
-      <ul class="related-list">
-        {related.map((r) => (
-          <li><a href={r.href}>{r.title}<span class="related-area">{r.area}</span></a></li>
+    <div class="rec-data">
+      <dl class="spec">
+        {specs.map(([k, v]) => (
+          <div class:list={{ 'is-height': k === t('spec.height'), 'is-year': k === t('spec.completed') }}><dt>{k}</dt><dd>{v}</dd></div>
         ))}
-      </ul>
-    </nav>
-  )}
-
-  <AffiliateLinks lang={lang} title={title} area={area} buildingType={buildingType} searchTitle={searchTitle} searchArea={searchArea} />
-
-  {tags.length > 0 && (
-    <div class="taglist" style="margin-top:28px">
-      {tags.map((tag) => <a class="tag" href={`${tagBase}${encodeURIComponent(tag)}/`}>#{tag}</a>)}
+      </dl>
+      {slug && <StampButton lang={lang} slug={slug} />}
     </div>
-  )}
+  </header>
 
-  {sources.length > 0 && (
-    <section style="margin-top:24px">
-      <h2>{t('sources.title')}</h2>
-      <ul>{sources.map((s) => <li>{s.startsWith('http') ? <a href={s}>{s}</a> : s}</li>)}</ul>
+  <div class="rec-body">
+    <div class="rec-side">
+      {toc.length >= 2 && (
+        <nav class="toc" aria-label={t('toc.title')}>
+          <p class="toc-title">{t('toc.title')}</p>
+          <ol>
+            {toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+          </ol>
+        </nav>
+      )}
+    </div>
+    <div class="rec-main">
+      <div class="prose"><slot /></div>
+
+      <AffiliateLinks lang={lang} title={title} area={area} buildingType={buildingType} searchTitle={searchTitle} searchArea={searchArea} />
+
+      {tags.length > 0 && (
+        <div class="taglist sub-block">
+          {tags.map((tag) => <a class="tag" href={`${tagBase}${encodeURIComponent(tag)}/`}>#{tag}</a>)}
+        </div>
+      )}
+
+      {sources.length > 0 && (
+        <section class="sub-block">
+          <h2>{t('sources.title')}</h2>
+          <ul class="sources">{sources.map((s) => <li>{s.startsWith('http') ? <a href={s}>{s}</a> : s}</li>)}</ul>
+        </section>
+      )}
+    </div>
+  </div>
+
+  <div class:list={['rec-split', { 'is-single': nearby.length === 0 }]}>
+    <section aria-label={t('map.title')}>
+      <h2>{t('map.title')}</h2>
+      <div class="map-embed">
+        <iframe
+          title={`${title}${hasCoords ? '' : ` — ${t('map.title')}`}`}
+          src={mapEmbedSrc}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <p class="map-link">
+        <a href={mapsHref} target="_blank" rel="noopener nofollow">{t('map.open')} ↗</a>
+      </p>
     </section>
-  )}
 
-  <section class="map-section" aria-label={t('map.title')}>
-    <h2>{t('map.title')}</h2>
-    <div class="map-embed">
-      <iframe
-        title={`${title}${hasCoords ? '' : ` — ${t('map.title')}`}`}
-        src={mapEmbedSrc}
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
-        allowfullscreen
-      ></iframe>
-    </div>
-    <p class="map-link">
-      <a href={mapsHref} target="_blank" rel="noopener nofollow">{t('map.open')} ↗</a>
-    </p>
-  </section>
-
-  {nearby.length > 0 && (
-    <section class="nearby" aria-label={t('nearby.title')}>
-      <h2>{t('nearby.title')}</h2>
-      <p class="nearby-lead">{t('nearby.lead')}</p>
-      <ul class="nearby-list">
-        {nearby.map((n) => (
-          <li class="nearby-item">
-            <span class="nearby-dist">{fmtDistance(n.distanceM)}</span>
-            <span class="nearby-body">
+    {nearby.length > 0 && (
+      <section aria-label={t('nearby.title')}>
+        <h2>{t('nearby.title')}</h2>
+        <p class="nearby-lead">{t('nearby.lead')}</p>
+        <ul class="nearby-list">
+          {nearby.map((n) => (
+            <li class="nearby-item">
               {n.href
                 ? <a class="nearby-name" href={n.href}>{n.title}</a>
                 : <span class="nearby-name is-stub">{n.title}<span class="nearby-badge">{t('nearby.stub')}</span></span>}
-              <span class="nearby-meta">
-                {n.area} ・ {t('nearby.walkAbout')}{walkMin(n.distanceM)}{t('nearby.min')}
-              </span>
-            </span>
-          </li>
-        ))}
-      </ul>
-      {nearHref && <p class="map-link"><a href={nearHref}>{t('nearby.more')}</a></p>}
-    </section>
-  )}
+              <span class="nearby-dist">{fmtDistance(n.distanceM)}<span>{t('nearby.walkAbout')}{walkMin(n.distanceM)}{t('nearby.min')}</span></span>
+            </li>
+          ))}
+        </ul>
+        {nearHref && <p class="map-link"><a href={nearHref}>{t('nearby.more')}</a></p>}
+      </section>
+    )}
+  </div>
+
+  <RelatedList lang={lang} items={related} newer={newer} older={older} />
 </article>
-
-<AffiliateRail lang={lang} area={area} buildingType={buildingType} searchArea={searchArea} />
-
-<style>
-  .map-section { margin-top: 32px; }
-  .map-embed {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    border-radius: 12px;
-    overflow: hidden;
-    border: 1px solid var(--line-soft);
-    background: var(--wash);
-  }
-  .map-embed iframe {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-  }
-  .map-link {
-    margin-top: 10px;
-    font-size: 0.9rem;
-  }
-
-  .nearby { margin-top: 32px; }
-  .nearby-lead {
-    margin: 4px 0 14px;
-    font-size: 0.9rem;
-    opacity: 0.75;
-  }
-  .nearby-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 8px;
-  }
-  .nearby-item {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-    padding: 10px 14px;
-    border: 1px solid var(--line-soft);
-    border-radius: 10px;
-    background: var(--wash-faint);
-  }
-  .nearby-dist {
-    flex: none;
-    min-width: 4.2em;
-    font-variant-numeric: tabular-nums;
-    font-weight: 700;
-    color: var(--brand);
-  }
-  .nearby-body {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    min-width: 0;
-  }
-  .nearby-name { font-weight: 600; }
-  .nearby-name.is-stub { opacity: 0.6; }
-  .nearby-badge {
-    margin-left: 8px;
-    padding: 1px 7px;
-    border-radius: 999px;
-    font-size: 0.72rem;
-    font-weight: 600;
-    background: var(--wash-chip);
-  }
-  .nearby-meta {
-    font-size: 0.82rem;
-    opacity: 0.7;
-  }
-</style>

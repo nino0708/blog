@@ -1,0 +1,41 @@
+---
+// 記事末の「関連記事」(写真つきの行)と、前後の記事。建物記事とカテゴリ記事で共用する。
+import Elevation from './Elevation.astro';
+import { useT, type Lang } from '../i18n/ui';
+
+export interface RelatedItem { title: string; area: string; href: string; slug?: string; heroImage?: string; heightM?: number; floors?: number }
+interface Props {
+  lang: Lang;
+  items: RelatedItem[];
+  newer?: { title: string; href: string };
+  older?: { title: string; href: string };
+}
+const { lang, items, newer, older } = Astro.props;
+const t = useT(lang);
+---
+{items.length > 0 && (
+  <nav class="related" aria-label={t('related.title')}>
+    <h2>{t('related.title')}</h2>
+    <ul class="related-list">
+      {items.map((r) => (
+        <li>
+          <a href={r.href}>
+            <span class="related-thumb">
+              {r.heroImage
+                ? <img src={r.heroImage} alt="" loading="lazy" />
+                : r.heightM && r.slug && <Elevation slug={r.slug} heightM={r.heightM} floors={r.floors} />}
+            </span>
+            <span>{r.title}<span class="related-area">{r.area}</span></span>
+            <i class="arrow" aria-hidden="true">→</i>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
+{(newer || older) && (
+  <nav class="post-pager" aria-label={t('pager.label')}>
+    {older ? <a class="post-pager-older" href={older.href}><span>{t('pager.older')}</span><b>{older.title}</b></a> : <span></span>}
+    {newer ? <a class="post-pager-newer" href={newer.href}><span>{t('pager.newer')}</span><b>{newer.title}</b></a> : <span></span>}
+  </nav>
+)}

@@ -25,6 +25,6 @@ const copy = {
 }[lang];
 ---
 <BaseLayout title={copy.title} description={copy.description} lang={lang} altPath={localizePath(lang === 'ja' ? 'en' : 'ja', '/stamps/')} appendSiteName={false}>
-  <p class="breadcrumb"><a href={localizePath(lang, '/')}>{copy.crumb[0]}</a> ／ {copy.crumb[1]}</p>
+  <p class="breadcrumb"><a href={localizePath(lang, '/')}>{copy.crumb[0]}</a><span class="crumb-sep">&gt;</span>{copy.crumb[1]}</p>
   <StampBook lang={lang} />
 </BaseLayout>

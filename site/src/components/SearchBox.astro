@@ -9,8 +9,10 @@ interface Props {
   /** 同じページに複数置くときに id が重ならないよう付ける */
   id?: string;
   class?: string;
+  /** 右端に「検索 →」ボタンを付ける */
+  submit?: boolean;
 }
-const { lang, id = 'site-search', class: className } = Astro.props;
+const { lang, id = 'site-search', class: className, submit = false } = Astro.props;
 const t = useT(lang);
 const labels = {
   empty: t('search.empty'),
@@ -44,6 +46,7 @@ const labels = {
     aria-expanded="false"
     aria-controls={`${id}-list`}
   />
+  {submit && <button type="submit" class="search-submit">{t('nav.search')}<span aria-hidden="true"> →</span></button>}
   <div id={`${id}-list`} class="search-suggest" role="listbox" hidden></div>
 </form>
 

@@ -4,6 +4,7 @@
 // 検索・種別フィルタ・並べ替えできる引きやすい一覧にする。数値は既存データの転記のみ（創作しない）。
 import { useT, localizePath, type Lang } from '../i18n/ui';
 import { getBuildingRows, type BType } from '../lib/buildings';
+import StampIcon from './StampIcon.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -11,7 +12,6 @@ const t = useT(lang);
 
 const rows = await getBuildingRows(lang);
 const total = rows.length;
-const withArticle = rows.filter((r) => r.hasArticle).length;
 
 const typeLabel = (ty: BType, short = false) =>
   t(`type.${ty}${short ? '.short' : ''}`);
@@ -19,10 +19,8 @@ const dash = '—';
 const fmtHeight = (m?: number) => (m ? (lang === 'ja' ? `${m}m` : `${m} m`) : dash);
 const fmtYear = (y?: number) => (y ? (lang === 'ja' ? `${y}年` : `${y}`) : dash);
 
-const countLine =
-  lang === 'ja'
-    ? `収録 ${total} 棟 ・ 記事 ${withArticle} 本`
-    : `${total} buildings · ${withArticle} articles`;
+const ja = lang === 'ja';
+const countParts = ja ? ['収録', '棟'] : ['', 'buildings'];
 const note =
   lang === 'ja'
     ? '※ 数値（高さ・竣工年・階数）は各種公開情報をもとにした目安です。「準備中」の建物は順次、記事と詳細データを追加していきます。'
@@ -42,48 +40,45 @@ const cities = [...cityCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].loca
 ---
 <section class="db" id="db">
   <header class="db-head">
-    <h1>{t('db.title')}</h1>
+    <div class="db-title">
+      <h1>{t('db.title')}</h1>
+      <p class="db-count" id="db-count">{countParts[0]}<b>{total}</b>{countParts[1]}</p>
+      <p class="db-progress">
+        {t('stamp.rate')} <b><span data-stamp-pct={total}>0</span>%</b>
+        <a href={localizePath(lang, '/stamps/')}>{t('stamp.goBook')}</a>
+      </p>
+    </div>
     <p class="lead">{t('db.lead')}</p>
-    <p class="db-count" id="db-count" data-total={total}>{countLine}</p>
-    <p class="db-progress">
-      {t('stamp.rate')} <b><span data-stamp-pct={total}>0</span>%</b>
-      <span class="db-progress-sub">（<span data-stamp-count>0</span> / {total} {t('stamp.unit')}）</span>
-      <a href={localizePath(lang, '/stamps/')}>{t('stamp.goBook')}</a>
-    </p>
   </header>
 
   <div class="db-controls">
     <input
       type="search"
       id="db-search"
-      class="db-search"
+      class="field db-search"
       placeholder={t('db.search.placeholder')}
       autocomplete="off"
       aria-label={t('db.search.placeholder')}
     />
-    <div class="db-filters" role="group" aria-label={t('db.filter.label')}>
-      <button class="db-chip is-active" data-type="all">{t('db.filter.all')}</button>
-      <button class="db-chip" data-type="office">{typeLabel('office', true)}</button>
-      <button class="db-chip" data-type="residence">{typeLabel('residence', true)}</button>
-      <button class="db-chip" data-type="tower">{typeLabel('tower', true)}</button>
-      <button class="db-chip" data-type="bridge">{typeLabel('bridge', true)}</button>
-      <button class="db-chip db-chip-visited" id="db-visited" aria-pressed="false">{t('stamp.filter.visited')}</button>
+    <div class="tabs db-filters" role="group" aria-label={t('db.filter.label')}>
+      <button type="button" class="tab db-chip is-active" data-type="all">{t('db.filter.all')}</button>
+      <button type="button" class="tab db-chip" data-type="office">{typeLabel('office', true)}</button>
+      <button type="button" class="tab db-chip" data-type="residence">{typeLabel('residence', true)}</button>
+      <button type="button" class="tab db-chip" data-type="tower">{typeLabel('tower', true)}</button>
+      <button type="button" class="tab db-chip" data-type="bridge">{typeLabel('bridge', true)}</button>
+      <button type="button" class="tab db-chip db-chip-visited" id="db-visited" aria-pressed="false">{t('stamp.filter.visited')}</button>
     </div>
-    <label class="db-sort">
-      <span>{t('db.col.city')}</span>
-      <select id="db-city">
+    <div class="db-selects">
+      <select id="db-city" class="select" aria-label={t('db.col.city')}>
         <option value="all">{t('db.filter.cityAll')}</option>
         {cities.map(([c, n]) => <option value={c}>{c}（{n}）</option>)}
       </select>
-    </label>
-    <label class="db-sort">
-      <span>{t('db.sort.label')}</span>
-      <select id="db-sort">
+      <select id="db-sort" class="select" aria-label={t('db.sort.label')}>
         <option value="height">{t('db.sort.height')}</option>
         <option value="year">{t('db.sort.year')}</option>
         <option value="name">{t('db.sort.name')}</option>
       </select>
-    </label>
+    </div>
   </div>
 
   <div class="db-table-wrap">
@@ -121,12 +116,12 @@ const cities = [...cityCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].loca
             </td>
             <td class="c-area" data-label={t('db.col.area')}>{r.area || dash}</td>
             <td class="c-type" data-label={t('db.col.type')}>
-              <span class={`badge ${r.buildingType}`}>{typeLabel(r.buildingType, true)}</span>
+              {typeLabel(r.buildingType, true)}
             </td>
             <td class="c-year" data-label={t('db.col.year')}>{fmtYear(r.completedYear)}</td>
             <td class="c-height" data-label={t('db.col.height')}>
-              <span class="h-val">{fmtHeight(r.heightM)}</span>
-              {r.heightM && <span class="h-bar" aria-hidden="true"><span style={`width:${Math.round((r.heightM / maxHeight) * 100)}%`}></span></span>}
+              <div><span class="h-val">{fmtHeight(r.heightM)}</span>
+              {r.heightM && <span class="h-bar" aria-hidden="true"><span style={`width:${Math.round((r.heightM / maxHeight) * 100)}%`}></span></span>}</div>
             </td>
             <td class="c-status" data-label={t('db.col.status')}>
               {r.hasArticle ? (
@@ -144,7 +139,7 @@ const cities = [...cityCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].loca
                 data-stamp-slug={r.slug}
                 data-label-on={t('stamp.pushed.short')}
                 data-label-off={t('stamp.push.short')}
-              ><span data-stamp-label>{t('stamp.push.short')}</span></button>
+              ><StampIcon size={28} /><span class="visually-hidden" data-stamp-label>{t('stamp.push.short')}</span></button>
             </td>
           </tr>
         ))}
@@ -153,10 +148,15 @@ const cities = [...cityCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].loca
     <p class="db-empty" id="db-empty" hidden>{t('db.empty')}</p>
   </div>
 
+  <div class="db-foot">
+    <p id="db-range" aria-live="polite"></p>
+    <nav class="pager-list" id="db-pager" aria-label={ja ? 'ページ送り' : 'Pagination'}></nav>
+  </div>
+
   <p class="rank-note">{note}</p>
 </section>
 
-<script is:inline define:vars={{ countLabel: lang === 'ja' ? '棟' : '', lang }}>
+<script is:inline define:vars={{ lang }}>
   (function () {
     const root = document.getElementById('db');
     if (!root) return;
@@ -167,9 +167,12 @@ const cities = [...cityCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].loca
     const citySel = root.querySelector('#db-city');
     const tbody = root.querySelector('#db-rows');
     const empty = root.querySelector('#db-empty');
-    const countEl = root.querySelector('#db-count');
-    const total = Number(countEl?.dataset.total || '0');
-    const rows = [...tbody.querySelectorAll('.db-row')];
+    const range = root.querySelector('#db-range');
+    const pager = root.querySelector('#db-pager');
+    const rows = [...tbody.querySelectorAll('.db-row')]; // 並べ替えるとこの順番も入れ替える
+    const total = rows.length;
+    const PER = 30; // 1ページの行数。JSが無いときは全行がそのまま見える
+    let page = 1;
 
     let activeType = 'all';
     let activeCity = 'all';
@@ -192,46 +195,86 @@ const cities = [...cityCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].loca
       history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
     }
 
-    function apply() {
+    // 条件に合う行だけを数え、そのうち今のページの分だけを見せる。
+    // 条件を変えたら1ページ目に戻す(keepPage はページ送りのときだけ true)。
+    function apply(keepPage) {
+      if (keepPage !== true) page = 1;
       const q = (search.value || '').trim().toLowerCase();
-      let shown = 0;
+      let hits = 0;
+      const from = (page - 1) * PER;
       for (const tr of rows) {
-        const matchType = activeType === 'all' || tr.dataset.type === activeType;
-        const matchText = !q || tr.dataset.name.includes(q) || tr.dataset.area.includes(q);
-        const matchCity = activeCity === 'all' || tr.dataset.city === activeCity;
-        const matchVisited =
-          !visitedOnly || (window.BJStamp ? window.BJStamp.has(tr.dataset.slug) : false);
-        const show = matchType && matchText && matchCity && matchVisited;
-        tr.hidden = !show;
-        if (show) shown++;
+        const hit =
+          (activeType === 'all' || tr.dataset.type === activeType) &&
+          (!q || tr.dataset.name.includes(q) || tr.dataset.area.includes(q)) &&
+          (activeCity === 'all' || tr.dataset.city === activeCity) &&
+          (!visitedOnly || (window.BJStamp ? window.BJStamp.has(tr.dataset.slug) : false));
+        tr.hidden = !(hit && hits >= from && hits < from + PER);
+        if (hit) hits++;
       }
-      empty.hidden = shown !== 0;
-      saveUrl();
-      if (countEl) {
-        countEl.textContent =
-          lang === 'ja'
-            ? (shown === total ? `収録 ${total} 棟` : `表示 ${shown} / ${total} 棟`)
-            : (shown === total ? `${total} buildings` : `${shown} / ${total} buildings`);
+      empty.hidden = hits !== 0;
+      const to = Math.min(from + PER, hits);
+      range.textContent = !hits ? '' : lang === 'ja'
+        ? `${hits === total ? `${total}棟中` : `該当${hits}棟中`} ${from + 1}–${to}棟を表示`
+        : `Showing ${from + 1}–${to} of ${hits}${hits === total ? '' : ` (${total} in total)`}`;
+      drawPager(Math.ceil(hits / PER));
+    }
+
+    function drawPager(pages) {
+      pager.textContent = '';
+      if (pages < 2) return;
+      const add = (label, target, name) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pager-num' + (target === page && !name ? ' is-current' : '');
+        b.textContent = label;
+        if (name) b.setAttribute('aria-label', name);
+        if (target === page && !name) b.setAttribute('aria-current', 'page');
+        b.disabled = target < 1 || target > pages;
+        b.addEventListener('click', () => {
+          page = target;
+          apply(true);
+          root.querySelector('.db-controls').scrollIntoView();
+        });
+        pager.appendChild(b);
+      };
+      add('‹', page - 1, lang === 'ja' ? '前へ' : 'Previous');
+      let last = 0;
+      for (let n = 1; n <= pages; n++) {
+        if (n !== 1 && n !== pages && Math.abs(n - page) > 1) continue;
+        if (n - last > 1) {
+          const gap = document.createElement('span');
+          gap.className = 'pager-ellipsis';
+          gap.textContent = '…';
+          pager.appendChild(gap);
+        }
+        add(String(n), n);
+        last = n;
       }
+      add('›', page + 1, lang === 'ja' ? '次へ' : 'Next');
     }
 
     function sortRows(mode) {
-      const sorted = rows.slice().sort((a, b) => {
+      rows.sort((a, b) => {
         if (mode === 'name') {
           return a.dataset.name.localeCompare(b.dataset.name, lang === 'ja' ? 'ja' : 'en');
         }
         const key = mode === 'year' ? 'year' : 'height';
         return num(b.dataset[key]) - num(a.dataset[key]);
       });
-      for (const tr of sorted) tbody.appendChild(tr);
+      for (const tr of rows) tbody.appendChild(tr);
     }
 
-    search.addEventListener('input', apply);
+    function refresh() {
+      apply();
+      saveUrl();
+    }
+
+    search.addEventListener('input', refresh);
 
     if (citySel) {
       citySel.addEventListener('change', () => {
         activeCity = citySel.value;
-        apply();
+        refresh();
       });
     }
     chips.forEach((c) =>
@@ -239,12 +282,12 @@ const cities = [...cityCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].loca
         chips.forEach((x) => x.classList.remove('is-active'));
         c.classList.add('is-active');
         activeType = c.dataset.type;
-        apply();
+        refresh();
       })
     );
     sortSel.addEventListener('change', () => {
       sortRows(sortSel.value);
-      saveUrl();
+      refresh();
     });
 
     // URL の状態を復元(トップの「エリアから探す」やサイト内検索からのリンク)
@@ -267,7 +310,7 @@ const cities = [...cityCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].loca
       sortRows(initSort);
     }
     if (params.get('q')) search.value = params.get('q');
-    if ([...params.keys()].length) apply();
+    apply();
 
     if (visitedChip) {
       visitedChip.addEventListener('click', () => {
@@ -279,131 +322,87 @@ const cities = [...cityCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].loca
     }
     // スタンプを押したら「訪問済みのみ」表示中の絞り込みも追従させる
     document.addEventListener('bj:stamp-change', () => {
-      if (visitedOnly) apply();
+      if (visitedOnly) apply(true);
     });
   })();
 </script>
 
 <style>
-  .db { margin: 28px 0 48px; }
-  .db-head h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); margin: 8px 0 8px; }
-  .db-head .lead { color: var(--text-muted); margin: 0 0 6px; max-width: 70ch; }
-  .db-count { color: var(--brand); font-weight: 700; font-size: 0.92rem; margin: 6px 0 0; }
+  .db { padding: 30px 0 48px; }
+  .db-title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 36px; }
+  .db-title h1 { font-size: clamp(2rem, 4.6vw, 3.7rem); line-height: 1.2; margin: 0; }
+  .db-count { margin: 0; padding-left: 36px; border-left: 1px solid var(--rule); font-size: 1.3rem; }
+  .db-count b { font-family: var(--font-display); font-size: clamp(2.2rem, 4.2vw, 3.5rem); font-weight: 900; line-height: 1.2; margin: 0 10px; }
+  .db-head .lead { color: var(--text-muted); font-size: 0.92rem; margin: 10px 0 0; max-width: 80ch; }
 
-  .db-controls {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
-    margin: 22px 0 14px;
-    position: sticky; top: calc(var(--header-h) + 8px); z-index: 5;
-    padding: 12px; border-radius: 14px;
-    background: var(--surface-glass);
-    backdrop-filter: saturate(1.4) blur(10px);
-    border: 1px solid var(--line);
-  }
-  .db-search {
-    flex: 1 1 220px; min-width: 180px;
-    padding: 10px 14px; font-size: 0.95rem;
-    border: 1px solid var(--line); border-radius: 10px;
-    background: var(--surface); color: var(--text);
-  }
-  .db-search:focus { outline: none; border-color: var(--brand); }
-  .db-filters { display: flex; flex-wrap: wrap; gap: 8px; }
-  .db-chip {
-    border: 1px solid var(--line); background: var(--surface);
-    color: var(--text-muted); font-weight: 700; font-size: 0.82rem;
-    padding: 7px 14px; border-radius: 999px; cursor: pointer;
-    transition: all 0.15s ease;
-  }
-  .db-chip:hover { border-color: var(--brand); color: var(--brand); }
-  .db-chip.is-active { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
-  .db-sort { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--text-muted); }
-  .db-sort select {
-    border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px;
-    background: var(--surface); color: var(--text); font-size: 0.85rem;
-  }
+  .db-controls { display: grid; grid-template-columns: minmax(240px, 1.1fr) auto auto; align-items: center; gap: 16px 34px; margin: 24px 0 14px; scroll-margin-top: calc(var(--header-h) + 16px); }
+  .db-search { width: 100%; }
+  .db-selects { display: flex; gap: 14px; }
+  #db-city { width: 11.5em; }
 
-  .db-table-wrap {
-    background: var(--surface); border: 1px solid var(--line);
-    border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;
-  }
-  .db-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-  .db-table thead th {
-    text-align: left; font-size: 0.76rem; color: var(--text-muted);
-    font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase;
-    padding: 14px 16px; background: var(--bg); border-bottom: 1px solid var(--line);
-    white-space: nowrap;
-  }
-  .db-table tbody td { padding: 13px 16px; border-bottom: 1px solid var(--line); vertical-align: middle; }
-  .db-table tbody tr:last-child td { border-bottom: none; }
-  .db-table tbody tr:hover { background: var(--brand-soft); }
-  .c-name a { font-weight: 700; color: var(--text); }
-  .c-name a:hover { color: var(--brand); }
-  .c-name span { font-weight: 700; color: var(--text); }
-  .c-area { color: var(--text-muted); white-space: nowrap; }
-  .c-year, .c-height { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--text-muted); }
-  .c-status { white-space: nowrap; }
-  .c-height { min-width: 120px; }
-  .h-val { display: block; }
-  .h-bar { display: block; height: 4px; margin-top: 4px; border-radius: 2px; background: var(--brand-soft); overflow: hidden; }
-  .h-bar span { display: block; height: 100%; background: var(--brand); border-radius: 2px; }
-  .badge.tower { background: var(--badge-tower-bg); color: var(--badge-tower-fg); }
-  .db-read { font-weight: 700; font-size: 0.85rem; color: var(--brand); }
-  .db-stub {
-    font-size: 0.74rem; font-weight: 700; color: var(--text-muted);
-    background: var(--bg); border: 1px dashed var(--line);
-    padding: 3px 10px; border-radius: 999px;
-  }
-  .db-empty { text-align: center; color: var(--text-muted); padding: 32px 16px; margin: 0; }
+  .db-table { width: 100%; border-collapse: collapse; }
+  .db-table thead th { text-align: left; font-size: 0.97rem; font-weight: 700; padding: 13px 12px 13px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+  .db-table tbody td { padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line); vertical-align: middle; font-size: 0.97rem; }
+  .db-table tbody tr:hover { background: var(--hover-bg); }
+  .c-name { font-weight: 700; }
+  .db-table .c-name { font-size: 1.05rem; }
+  .c-name a:hover { color: var(--accent-text); text-decoration: none; }
+  .c-type, .c-year, .c-status { white-space: nowrap; }
+  .c-year { font-variant-numeric: tabular-nums; }
+  .c-height { width: 27%; }
+  td.c-height > div { display: grid; grid-template-columns: 6.6em 1fr; align-items: center; }
+  .h-val { font-weight: 700; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+  .db-read { font-weight: 600; }
+  .db-stub { font-size: 0.86rem; color: var(--text-muted); }
+  .db-empty { color: var(--text-muted); padding: 36px 0; margin: 0; }
+
+  .db-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px; margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--rule); }
+  .db-foot p { margin: 0; }
 
   /* スタンプラリー（自己申告制）。JS無効では押せないので出さない */
   .db-progress, .c-stamp, th.c-stamp, .db-chip-visited { display: none; }
   :global(html.js) .db-progress { display: block; }
   :global(html.js) .c-stamp, :global(html.js) th.c-stamp { display: table-cell; }
   :global(html.js) .db-chip-visited { display: inline-block; }
-  .db-progress {
-    margin: 8px 0 0; font-size: 0.88rem; color: var(--text-muted);
-  }
-  .db-progress b { color: var(--brand); font-size: 1.05rem; }
-  .db-progress-sub { margin-right: 10px; }
-  .db-progress a { font-weight: 700; font-size: 0.82rem; white-space: nowrap; }
-  th.c-stamp { text-align: center; }
-  .c-stamp { text-align: center; white-space: nowrap; }
-  .db-stamp-btn {
-    min-width: 46px; padding: 5px 12px; cursor: pointer;
-    border: 1.5px solid var(--line); border-radius: 999px;
-    background: var(--surface); color: var(--text-muted);
-    font-weight: 800; font-size: 0.78rem; transition: all 0.15s ease;
-  }
-  .db-stamp-btn:hover { border-color: var(--brand); color: var(--brand); }
-  .db-stamp-btn.is-stamped {
-    background: var(--brand); border-color: var(--brand); color: var(--on-brand);
-  }
-  .rank-note { font-size: 0.78rem; color: var(--text-muted); margin-top: 16px; }
+  .db-progress { margin: 0 0 0 auto; font-size: 0.92rem; color: var(--text-muted); }
+  .db-progress b { color: var(--text); font-size: 1.1rem; }
+  .db-progress a { margin-left: 14px; font-weight: 600; white-space: nowrap; }
+  .db-table .c-stamp { text-align: center; width: 72px; padding-right: 0; }
+  .db-stamp-btn { display: inline-grid; place-items: center; width: 44px; height: 40px; padding: 0; border: 0; background: none; color: var(--text); cursor: pointer; }
+  .db-stamp-btn:hover, .db-stamp-btn.is-stamped { color: var(--accent-text); }
 
-  /* モバイル: 1棟を1枚のカードに。名前を大きく、数値は2列に詰めて縦に長くならないようにする */
-  @media (max-width: 640px) {
-    .db-controls { position: static; top: auto; padding: 10px; }
-    .db-search { flex-basis: 100%; }
-    .db-table-wrap { background: none; border: 0; box-shadow: none; }
+  @media (max-width: 1180px) {
+    .db-controls { grid-template-columns: 1fr auto; }
+    .db-filters { grid-row: 2; grid-column: 1 / -1; }
+  }
+
+  /* スマホ: 名前と高さを1行目、市区・種別・竣工を2行目に詰める。記事へは名前から入れるので記事の列は省く */
+  @media (max-width: 760px) {
+    .db { padding-top: 18px; }
+    .db-title { gap: 4px 18px; }
+    .db-count { padding-left: 18px; font-size: 1rem; }
+    .db-progress { width: 100%; }
+    .db-controls { grid-template-columns: 1fr; gap: 12px; }
+    .db-filters { grid-row: auto; }
+    .db-selects > * { flex: 1 1 0; min-width: 0; }
     .db-table thead { display: none; }
-    .db-table, .db-table tbody { display: block; width: 100%; }
-    .db-table tbody { display: grid; gap: 10px; }
+    .db-table, .db-table tbody { display: block; }
+    .db-table tbody { border-top: 1px solid var(--rule); }
     .db-table tbody tr {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px;
-      padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      display: grid; grid-template-columns: auto auto 1fr 44px; column-gap: 12px; align-items: center;
+      grid-template-areas: "name name name stamp" "height height height stamp" "area type year stamp";
+      padding: 12px 0; border-bottom: 1px solid var(--line);
     }
     .db-table tbody tr[hidden] { display: none; }
-    .db-table tbody tr:hover { background: var(--surface); }
-    .db-table tbody td { display: block; border: none; padding: 0; font-size: 0.85rem; }
-    .db-table tbody td::before {
-      content: attr(data-label); display: block; color: var(--text-muted);
-      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.02em;
-    }
-    .db-table tbody td.c-name { grid-column: 1 / -1; }
-    .db-table tbody td.c-name::before, .db-table tbody td.c-status::before, .db-table tbody td.c-stamp::before { display: none; }
-    .db-table tbody td.c-status { align-self: center; }
-    :global(html.js) .db-table tbody td.c-stamp { display: block; text-align: right; }
-    .c-name a, .c-name span { font-size: 1.05rem; }
-    .c-area { white-space: normal; }
-    .h-bar { width: 100%; max-width: 140px; }
+    .db-table tbody td { display: block; border: 0; padding: 0; width: auto; }
+    .db-table tbody td.c-name { grid-area: name; font-size: 1.06rem; }
+    .db-table tbody td.c-height { grid-area: height; }
+    .db-table tbody td.c-area { grid-area: area; }
+    .db-table tbody td.c-type { grid-area: type; }
+    .db-table tbody td.c-year { grid-area: year; }
+    .db-table tbody td.c-area, .db-table tbody td.c-type, .db-table tbody td.c-year { font-size: 0.82rem; color: var(--text-muted); }
+    .db-table tbody td.c-status { display: none; }
+    :global(html.js) .db-table tbody td.c-stamp { display: block; grid-area: stamp; }
+    .db-foot { flex-direction: column; align-items: flex-start; }
   }
 </style>

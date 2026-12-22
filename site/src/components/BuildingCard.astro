@@ -1,56 +1,31 @@
 ---
-import { useT, buildingTypeLabel, buildCardMeta, type Lang } from '../i18n/ui';
+// 建物一覧・タグ一覧のカード。見た目は CardInner が持ち、ここは絞り込み用の data 属性を足す。
+import CardInner from './CardInner.astro';
+import type { Lang } from '../i18n/ui';
+import type { BuildingPost } from '../lib/content';
 
 interface Props {
   lang: Lang;
-  url: string;
-  title: string;
-  buildingType: 'office' | 'residence' | 'bridge';
-  area: string;
-  completedYear?: number;
-  heightM?: number;
-  summary?: string;
-  verified: boolean;
-  heroImage?: string;
+  post: BuildingPost;
   /** エリア絞り込み用のキー(例: ['東京都', '東京都/港区'])。一覧ページだけが渡す。 */
   areas?: string[];
   /** 絞り込み無しのときは隠しておくカード(1ページ目より後ろの分) */
   areaExtra?: boolean;
 }
-const {
-  lang, url, title, buildingType, area, completedYear, heightM, summary, verified, heroImage,
-  areas, areaExtra = false,
-} = Astro.props;
-const t = useT(lang);
-const typeLabel = buildingTypeLabel(lang, buildingType, true);
-const meta = buildCardMeta(lang, { area, completedYear, heightM });
+const { lang, post, areas, areaExtra = false } = Astro.props;
+const f = post.facts;
 ---
-<article
-  class:list={['card', { 'area-extra': areaExtra }]}
-  data-reveal
-  data-areas={areas?.join(' ')}
-  data-name={title.toLowerCase()}
-  data-year={completedYear ?? ''}
-  data-height={heightM ?? ''}
->
-  <a href={url}>
-    {heroImage
-      ? <div class="thumb thumb-img"><img src={heroImage} alt="" loading="lazy" /></div>
-      : (
-        <div class="thumb thumb-fallback">
-          <span class="thumb-type">{typeLabel}</span>
-          <span class="thumb-area">{area}</span>
-          {heightM && <span class="thumb-height">{heightM}m</span>}
-        </div>
-      )}
-    <div class="body">
-      <div class="taglist">
-        <span class={`badge ${buildingType}`}>{typeLabel}</span>
-        {!verified && <span class="badge unverified">{t('badge.unverified.short')}</span>}
-      </div>
-      <h3>{title}</h3>
-      <div class="meta">{meta}</div>
-      {summary && <p class="summary">{summary}</p>}
-    </div>
-  </a>
+<article class:list={['card', { 'area-extra': areaExtra }]} data-areas={areas?.join(' ')}>
+  <CardInner
+    lang={lang}
+    href={post.href}
+    slug={post.slug}
+    title={post.title}
+    area={post.area}
+    completedYear={f.completedYear}
+    heightM={f.heightM}
+    floors={f.floorsAbove}
+    heroImage={post.heroImage}
+    verified={post.verified}
+  />
 </article>

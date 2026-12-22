@@ -43,25 +43,25 @@ const labels = {
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
 
 <section class="near">
-  <header class="near-head">
+  <header class="page-head">
     <h1>{t('near.title')}</h1>
-    <p class="lead">{t('near.lead')}</p>
+    <p>{t('near.lead')}</p>
   </header>
 
   <form class="near-form" id="near-form" role="search">
     <input
       type="search"
       id="near-q"
-      class="near-q"
+      class="field near-q"
       placeholder={t('near.placeholder')}
       autocomplete="off"
       aria-label={t('near.placeholder')}
     />
-    <button type="submit" class="near-btn is-primary">{t('near.search')}</button>
-    <button type="button" class="near-btn" id="near-geo">{t('near.useGeo')}</button>
+    <button type="submit" class="btn btn-primary">{t('near.search')}</button>
+    <button type="button" class="btn btn-line" id="near-geo">{t('near.useGeo')}</button>
     <label class="near-radius">
       <span>{t('near.radius')}</span>
-      <select id="near-radius">
+      <select id="near-radius" class="select">
         <option value="500">500m</option>
         <option value="1000">1km</option>
         <option value="2000">2km</option>
@@ -91,130 +91,52 @@ const labels = {
   window.__NEAR__ = { points, labels, lang };
 </script>
 <script is:inline src="/vendor/leaflet/leaflet.js"></script>
-<script is:inline src="/near.js"></script>
+<script is:inline src="/near.js?v=2"></script>
 
 {/* 一覧はクライアントJSが生成するため、Astroのスコープ付きCSSでは当たらない。
     セレクタはすべて .near* 前置きなので is:global でも他へ漏れない。 */}
 <style is:global>
-  .near { max-width: 900px; margin: 0 auto; }
-  .near-head h1 { margin-bottom: 6px; }
-  .near-head .lead { opacity: 0.8; margin-bottom: 18px; }
+  .near-form { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 14px; }
+  .near-q { flex: 1 1 340px; }
+  .near-form .btn { min-height: 52px; }
+  .near-radius { display: inline-flex; align-items: center; gap: 12px; font-size: 0.92rem; }
+  .near-status { min-height: 1.4em; margin: 0 0 12px; font-size: 0.9rem; color: var(--text-muted); }
+  .near-map-wrap { margin-bottom: 30px; }
+  .near-map { width: 100%; height: min(66vh, 620px); background: var(--wash); border: 1px solid var(--rule); isolation: isolate; }
+  .near-attr { margin: 6px 0 0; font-size: 0.76rem; color: var(--text-muted); }
+  /* 地図は国土地理院の淡色地図を白黒反転して、夜の街に合わせる */
+  .near-map .leaflet-tile-pane { filter: invert(1) grayscale(1) contrast(0.85) brightness(0.62); }
+  .near-map.leaflet-container { font: inherit; font-size: 0.86rem; }
+  .near-map .leaflet-bar { border: 1px solid var(--rule); border-radius: 0; box-shadow: none; }
+  .near-map .leaflet-bar a { background: var(--bg); color: var(--text); border-color: var(--line); border-radius: 0; }
+  .near-map .leaflet-bar a:hover { background: var(--accent); }
+  .near-map .leaflet-popup-content-wrapper, .near-map .leaflet-popup-tip { background: var(--bg); color: var(--text); border: 1px solid var(--rule); border-radius: 0; box-shadow: none; }
+  .near-map .leaflet-popup-content { line-height: 1.7; margin: 12px 18px 12px 14px; }
+  .near-map .leaflet-popup-content a { color: var(--accent-text); font-weight: 700; }
+  .near-map .leaflet-popup-close-button { color: var(--text) !important; }
+  .near-map .leaflet-control-attribution { background: rgba(8, 9, 11, 0.85); color: var(--text-muted); }
+  .near-map .leaflet-control-attribution a { color: var(--text); }
 
-  .near-form {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-    margin-bottom: 12px;
-  }
-  .near-q {
-    flex: 1 1 260px;
-    min-width: 0;
-    padding: 10px 14px;
-    font-size: 1rem;
-    border: 1px solid var(--line-strong);
-    border-radius: 10px;
-    background: var(--surface);
-    color: inherit;
-  }
-  .near-btn {
-    padding: 10px 16px;
-    font-size: 0.95rem;
-    font-weight: 600;
-    border: 1px solid var(--line-strong);
-    border-radius: 10px;
-    background: transparent;
-    color: inherit;
-    cursor: pointer;
-  }
-  .near-btn.is-primary {
-    background: var(--brand);
-    border-color: var(--brand);
-    color: var(--on-brand);
-  }
-  .near-btn:hover { opacity: 0.85; }
-  .near-radius {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.9rem;
-  }
-  .near-radius select {
-    padding: 8px 10px;
-    border-radius: 8px;
-    border: 1px solid var(--line-strong);
-    background: var(--surface);
-    color: inherit;
-  }
+  .near-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 1fr 1fr; column-gap: 44px; }
+  .near-item { display: flex; align-items: baseline; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .near-rank { flex: none; width: 5.4em; font-size: 1.1rem; font-variant-numeric: tabular-nums; font-weight: 700; }
+  .near-body { display: grid; min-width: 0; }
+  .near-name { font-weight: 700; }
+  a.near-name:hover { color: var(--accent-text); text-decoration: none; }
+  .near-name.is-stub { color: var(--text-muted); }
+  .near-badge { margin-left: 10px; font-size: 0.76rem; font-weight: 500; }
+  .near-meta { font-size: 0.84rem; color: var(--text-muted); }
+  .near-meta a { margin-left: 12px; text-decoration: underline; }
+  .near-hint { margin: 28px 0 48px; font-size: 0.88rem; color: var(--text-muted); }
+  .near-hint summary { cursor: pointer; font-weight: 700; color: var(--text); }
+  .near-hint p { margin: 8px 0 0; max-width: 70ch; }
 
-  .near-status {
-    min-height: 1.4em;
-    margin: 0 0 12px;
-    font-size: 0.9rem;
-    opacity: 0.8;
-  }
-
-  .near-map-wrap { margin-bottom: 18px; }
-  .near-map {
-    width: 100%;
-    height: 380px;
-    border-radius: 12px;
-    border: 1px solid var(--line-soft);
-    background: var(--wash);
-  }
-  .near-attr {
-    margin: 6px 0 0;
-    font-size: 0.75rem;
-    opacity: 0.6;
-  }
-
-  .near-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 8px;
-  }
-  .near-item {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-    padding: 12px 14px;
-    border: 1px solid var(--line-soft);
-    border-radius: 10px;
-    background: var(--wash-faint);
-  }
-  .near-rank {
-    flex: none;
-    min-width: 4.6em;
-    font-variant-numeric: tabular-nums;
-    font-weight: 700;
-    color: var(--brand);
-  }
-  .near-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-  .near-name { font-weight: 600; }
-  .near-name.is-stub { opacity: 0.6; }
-  .near-badge {
-    margin-left: 8px;
-    padding: 1px 7px;
-    border-radius: 999px;
-    font-size: 0.72rem;
-    font-weight: 600;
-    background: var(--wash-chip);
-  }
-  .near-meta { font-size: 0.82rem; opacity: 0.7; }
-  .near-meta a { margin-left: 10px; }
-
-  .near-hint {
-    margin-top: 22px;
-    font-size: 0.85rem;
-    opacity: 0.8;
-  }
-  .near-hint summary { cursor: pointer; font-weight: 600; }
-  .near-hint p { margin: 8px 0 0; }
-
-  @media (max-width: 640px) {
-    .near-map { height: 300px; }
+  @media (max-width: 760px) {
+    .near-list { grid-template-columns: 1fr; }
+    .near-map { height: 56vh; }
+    .near-q { flex: 1 1 100%; }
+    .near-form .btn { flex: 1 1 0; padding: 0 12px; }
     .near-radius { flex: 1 1 100%; }
+    .near-radius select { flex: 1; }
   }
 </style>
