@@ -1613,5 +1613,30 @@
     "slug": "city-tower-kobe-sannomiya",
     "postedAt": "2026-12-23",
     "type": "quiz"
+  },
+  {
+    "slug": "kobe-commerce-industry-trade-center",
+    "postedAt": "2026-12-24",
+    "type": "intro"
+  },
+  {
+    "slug": "mazda-zoom-zoom-stadium",
+    "postedAt": "2026-12-24",
+    "type": "intro"
+  },
+  {
+    "slug": "meiji-yasuda-life-building",
+    "postedAt": "2026-12-24",
+    "type": "intro"
+  },
+  {
+    "slug": "meiko-triton",
+    "postedAt": "2026-12-24",
+    "type": "intro"
+  },
+  {
+    "slug": "meguro-central-square",
+    "postedAt": "2026-12-24",
+    "type": "quiz"
   }
 ]
