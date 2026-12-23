@@ -5442,6 +5442,51 @@
       "area": "福岡市博多区",
       "angle": "1999年開業。下川端地区・下川端東地区の再開発、博多座・福岡アジア美術館・ホテルを抱える13階の複合施設",
       "status": "done"
+    },
+    {
+      "id": 612,
+      "category": "office",
+      "title": "ナディアパーク",
+      "slug": "nadya-park",
+      "area": "名古屋市中区",
+      "angle": "1996年完成。デザイン都市宣言を受けた国際デザインセンター事業、23階・約108mのビジネスセンタービルとデザインセンタービルをアトリウムで結ぶ",
+      "status": "done"
+    },
+    {
+      "id": 613,
+      "category": "office",
+      "title": "梅田センタービル",
+      "slug": "umeda-center-building",
+      "area": "大阪市北区",
+      "angle": "1987年竣工。竹中工務店の設計・施工、ゴルフ練習場跡の32階・約134.7m、ダイキン工業本社が入っていたオフィスビル",
+      "status": "done"
+    },
+    {
+      "id": 614,
+      "category": "office",
+      "title": "中野坂上サンブライトツイン",
+      "slug": "nakano-sakaue-sun-bright-twin",
+      "area": "中野区",
+      "angle": "1996年竣工。住宅・都市整備公団の再開発、30階と27階をアトリウムで結ぶ134mのツインビル、駅直結",
+      "status": "done"
+    },
+    {
+      "id": 615,
+      "category": "residence",
+      "title": "アーバンビューグランドタワー",
+      "slug": "urban-view-grand-tower",
+      "area": "広島市中区",
+      "angle": "2004年完成。広島グランドホテル跡、商業・オフィス・住まいを重ねた43階・166mの超高層",
+      "status": "done"
+    },
+    {
+      "id": 616,
+      "category": "office",
+      "title": "センテラス天文館",
+      "slug": "centerrace-tenmonkan",
+      "area": "鹿児島市",
+      "angle": "2022年開業。タカプラ跡の再開発、図書館・ホテル・展望エリアを重ねた15階・約60mの複合ビル",
+      "status": "done"
     }
   ]
 }
