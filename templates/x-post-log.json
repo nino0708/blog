@@ -1638,5 +1638,30 @@
     "slug": "meguro-central-square",
     "postedAt": "2026-12-24",
     "type": "quiz"
+  },
+  {
+    "slug": "centerrace-tenmonkan",
+    "postedAt": "2026-12-25",
+    "type": "intro"
+  },
+  {
+    "slug": "gifu-city-tower-43",
+    "postedAt": "2026-12-25",
+    "type": "intro"
+  },
+  {
+    "slug": "gunma-prefectural-office",
+    "postedAt": "2026-12-25",
+    "type": "intro"
+  },
+  {
+    "slug": "meishin-expressway",
+    "postedAt": "2026-12-25",
+    "type": "intro"
+  },
+  {
+    "slug": "matsushita-imp-building",
+    "postedAt": "2026-12-25",
+    "type": "quiz"
   }
 ]
