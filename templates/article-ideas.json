@@ -5487,6 +5487,51 @@
       "area": "鹿児島市",
       "angle": "2022年開業。タカプラ跡の再開発、図書館・ホテル・展望エリアを重ねた15階・約60mの複合ビル",
       "status": "done"
+    },
+    {
+      "id": 617,
+      "category": "office",
+      "title": "群馬県庁舎",
+      "slug": "gunma-prefectural-office",
+      "area": "前橋市",
+      "angle": "1999年竣工。佐藤総合計画設計、33階・153.8mの県庁舎。32階の無料展望ホールと足元の昭和庁舎",
+      "status": "done"
+    },
+    {
+      "id": 618,
+      "category": "office",
+      "title": "高崎市庁舎",
+      "slug": "takasaki-city-hall",
+      "area": "高崎市",
+      "angle": "1998年竣工。久米設計、21階・102.5mで県内初の100m超。21階展望ロビーから白衣観音と上毛三山",
+      "status": "done"
+    },
+    {
+      "id": 619,
+      "category": "residence",
+      "title": "岐阜シティ・タワー43",
+      "slug": "gifu-city-tower-43",
+      "area": "岐阜市",
+      "angle": "2007年完成。岐阜駅西の再開発、43階・約163mの県内最高層。住宅・放送局・43階無料展望室",
+      "status": "done"
+    },
+    {
+      "id": 620,
+      "category": "office",
+      "title": "大阪駅前第3ビル",
+      "slug": "osaka-ekimae-daisan-building",
+      "area": "大阪市北区",
+      "angle": "1979年竣工。大阪市の市街地改造事業で生まれた駅前ビル4棟の最高層、34階。DOCOMOMO選定",
+      "status": "done"
+    },
+    {
+      "id": 621,
+      "category": "office",
+      "title": "松下IMPビル",
+      "slug": "matsushita-imp-building",
+      "area": "大阪市中央区",
+      "angle": "1990年竣工。OBPの日建設計による26階・125m、紫の磁器タイル外装と地下の「幻のホーム」",
+      "status": "done"
     }
   ]
 }
