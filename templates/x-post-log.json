@@ -1663,5 +1663,30 @@
     "slug": "matsushita-imp-building",
     "postedAt": "2026-12-25",
     "type": "quiz"
+  },
+  {
+    "slug": "century-park-tower",
+    "postedAt": "2026-12-26",
+    "type": "intro"
+  },
+  {
+    "slug": "hilton-fukuoka-sea-hawk",
+    "postedAt": "2026-12-26",
+    "type": "intro"
+  },
+  {
+    "slug": "mita-garden-hills",
+    "postedAt": "2026-12-26",
+    "type": "intro"
+  },
+  {
+    "slug": "mito-arts-tower",
+    "postedAt": "2026-12-26",
+    "type": "intro"
+  },
+  {
+    "slug": "mita-kokusai-building",
+    "postedAt": "2026-12-26",
+    "type": "quiz"
   }
 ]
