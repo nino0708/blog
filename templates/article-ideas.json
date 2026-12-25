@@ -5532,6 +5532,51 @@
       "area": "大阪市中央区",
       "angle": "1990年竣工。OBPの日建設計による26階・125m、紫の磁器タイル外装と地下の「幻のホーム」",
       "status": "done"
+    },
+    {
+      "id": 622,
+      "category": "residence",
+      "title": "センチュリーパークタワー",
+      "slug": "century-park-tower",
+      "area": "中央区",
+      "angle": "1999年竣工。大川端リバーシティ21北ブロックの54階・180m、IHI工場跡地の水辺の超高層住宅",
+      "status": "done"
+    },
+    {
+      "id": 623,
+      "category": "office",
+      "title": "ヒルトン福岡シーホーク",
+      "slug": "hilton-fukuoka-sea-hawk",
+      "area": "福岡市中央区",
+      "angle": "1995年開業。地行浜の143m超高層ホテル、シーザー・ペリ設計とされる船のモチーフ",
+      "status": "done"
+    },
+    {
+      "id": 624,
+      "category": "office",
+      "title": "堺市役所",
+      "slug": "sakai-city-hall",
+      "area": "堺市堺区",
+      "angle": "高層館21階・最高部94.6m、21階の無料展望ロビーから百舌鳥古墳群を望む",
+      "status": "done"
+    },
+    {
+      "id": 625,
+      "category": "office",
+      "title": "沖縄県庁舎",
+      "slug": "okinawa-prefectural-office",
+      "area": "那覇市",
+      "angle": "1990年竣工。黒川紀章らの設計、14階・71.7m、シーサーと三層構成、BCS賞",
+      "status": "done"
+    },
+    {
+      "id": 626,
+      "category": "office",
+      "title": "OASISひろば21",
+      "slug": "oasis-hiroba-21",
+      "area": "大分市",
+      "angle": "1998年竣工。旧県立病院跡地の21階・約101m、大分県内最高の複合施設",
+      "status": "done"
     }
   ]
 }
