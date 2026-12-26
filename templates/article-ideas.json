@@ -5577,6 +5577,51 @@
       "area": "大分市",
       "angle": "1998年竣工。旧県立病院跡地の21階・約101m、大分県内最高の複合施設",
       "status": "done"
+    },
+    {
+      "id": 627,
+      "category": "office",
+      "title": "NEXT21",
+      "slug": "next21-niigata",
+      "area": "新潟市中央区",
+      "angle": "1994年開業。旧新潟市役所跡地の21階・約125m、古町の複合ビル",
+      "status": "done"
+    },
+    {
+      "id": 628,
+      "category": "office",
+      "title": "幕張テクノガーデン",
+      "slug": "makuhari-techno-garden",
+      "area": "千葉市美浜区",
+      "angle": "1990年開業。海浜幕張駅前の24階・約106mのツインタワー",
+      "status": "done"
+    },
+    {
+      "id": 629,
+      "category": "office",
+      "title": "横浜メディアタワー",
+      "slug": "yokohama-media-tower",
+      "area": "横浜市西区",
+      "angle": "1999年竣工。22階・約105mの上に通信鉄塔、全体約253m",
+      "status": "done"
+    },
+    {
+      "id": 630,
+      "category": "office",
+      "title": "ヒルトン名古屋",
+      "slug": "hilton-nagoya",
+      "area": "名古屋市中区",
+      "angle": "1989年開業。伏見・広小路通の28階・約110m、AMMNAT SQUAREの一角",
+      "status": "done"
+    },
+    {
+      "id": 631,
+      "category": "residence",
+      "title": "D'グラフォート札幌ステーションタワー",
+      "slug": "d-grafort-sapporo-station-tower",
+      "area": "札幌市北区",
+      "angle": "2007年竣工。札幌駅北口の40階・約143m、業務棟との複合ビル",
+      "status": "done"
     }
   ]
 }
