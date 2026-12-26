@@ -1688,5 +1688,30 @@
     "slug": "mita-kokusai-building",
     "postedAt": "2026-12-26",
     "type": "quiz"
+  },
+  {
+    "slug": "d-grafort-sapporo-station-tower",
+    "postedAt": "2026-12-27",
+    "type": "intro"
+  },
+  {
+    "slug": "makuhari-techno-garden",
+    "postedAt": "2026-12-27",
+    "type": "intro"
+  },
+  {
+    "slug": "miyagi-stadium",
+    "postedAt": "2026-12-27",
+    "type": "intro"
+  },
+  {
+    "slug": "muromachi-furukawa-mitsui-building",
+    "postedAt": "2026-12-27",
+    "type": "intro"
+  },
+  {
+    "slug": "hilton-nagoya",
+    "postedAt": "2026-12-27",
+    "type": "quiz"
   }
 ]
