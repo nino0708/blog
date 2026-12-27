@@ -5,6 +5,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import CategoryArticle from '../../../components/CategoryArticle.astro';
 import { langParam, languages, localizePath, type Lang } from '../../../i18n/ui';
 import { CATEGORIES } from '../../../lib/category';
+import { resolveHotelArea } from '../../../lib/hotel-area';
 import { CATEGORY_HAS_EN, getBuildingPosts, getCategoryPosts, type CategoryKey, type CategoryPost } from '../../../lib/content';
 
 export async function getStaticPaths() {
@@ -118,6 +119,7 @@ const seoTitle = ja ? `${post.title}｜${post.area ? `${post.area}の` : ''}${la
     sources={f.sources}
     listPath={localizePath(lang, `/${key}/`)}
     related={related}
+    hotelArea={resolveHotelArea(f.area)}
     booksKeyword={meta.booksKeyword}
     mapLabel={ja ? undefined : f.title}
     newer={newer}
