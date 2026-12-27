@@ -5622,6 +5622,51 @@
       "area": "札幌市北区",
       "angle": "2007年竣工。札幌駅北口の40階・約143m、業務棟との複合ビル",
       "status": "done"
+    },
+    {
+      "id": 632,
+      "category": "office",
+      "title": "OBPキャッスルタワー",
+      "slug": "obp-castle-tower",
+      "area": "大阪市中央区",
+      "angle": "1988年竣工。住友生命・近畿銀行の共同事業、38階・約150m",
+      "status": "done"
+    },
+    {
+      "id": 633,
+      "category": "office",
+      "title": "スイスホテル南海大阪",
+      "slug": "swissotel-nankai-osaka",
+      "area": "大阪市中央区",
+      "angle": "1990年開業。南海なんば駅直上の36階・約147mのホテル",
+      "status": "todo"
+    },
+    {
+      "id": 634,
+      "category": "office",
+      "title": "NHK大阪放送会館",
+      "slug": "nhk-osaka-broadcasting-hall",
+      "area": "大阪市中央区",
+      "angle": "2001年竣工。大阪歴史博物館と一体の18階・約134m",
+      "status": "done"
+    },
+    {
+      "id": 635,
+      "category": "office",
+      "title": "仙台第一生命タワービルディング",
+      "slug": "sendai-daiichi-seimei-tower",
+      "area": "仙台市青葉区",
+      "angle": "1985年竣工。一番町の21階・約90m、完成時東北一とされた「タワービル」",
+      "status": "done"
+    },
+    {
+      "id": 636,
+      "category": "office",
+      "title": "ホテルエミシア札幌",
+      "slug": "hotel-emisia-sapporo",
+      "area": "札幌市厚別区",
+      "angle": "1996年開業。新札幌駅前の32階・約115m、開業時札幌一とされた旧シェラトンホテル札幌",
+      "status": "done"
     }
   ]
 }
