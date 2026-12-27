@@ -1713,5 +1713,30 @@
     "slug": "hilton-nagoya",
     "postedAt": "2026-12-27",
     "type": "quiz"
+  },
+  {
+    "slug": "musashino-place",
+    "postedAt": "2026-12-28",
+    "type": "intro"
+  },
+  {
+    "slug": "nadya-park",
+    "postedAt": "2026-12-28",
+    "type": "intro"
+  },
+  {
+    "slug": "nagasaki-stadium-city",
+    "postedAt": "2026-12-28",
+    "type": "intro"
+  },
+  {
+    "slug": "nagoya-crosscourt-tower",
+    "postedAt": "2026-12-28",
+    "type": "intro"
+  },
+  {
+    "slug": "muza-kawasaki-central-tower",
+    "postedAt": "2026-12-28",
+    "type": "quiz"
   }
 ]
