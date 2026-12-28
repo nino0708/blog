@@ -5639,7 +5639,7 @@
       "slug": "swissotel-nankai-osaka",
       "area": "大阪市中央区",
       "angle": "1990年開業。南海なんば駅直上の36階・約147mのホテル",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": 634,
@@ -5666,6 +5666,42 @@
       "slug": "hotel-emisia-sapporo",
       "area": "札幌市厚別区",
       "angle": "1996年開業。新札幌駅前の32階・約115m、開業時札幌一とされた旧シェラトンホテル札幌",
+      "status": "done"
+    },
+    {
+      "id": 637,
+      "category": "office",
+      "title": "ホテル日航大阪",
+      "slug": "hotel-nikko-osaka",
+      "area": "大阪市中央区",
+      "angle": "1982年竣工。御堂筋に面し心斎橋駅直結、32階・約113m、府内初の日本航空系ホテル",
+      "status": "done"
+    },
+    {
+      "id": 638,
+      "category": "residence",
+      "title": "シティタワー西梅田",
+      "slug": "city-tower-nishi-umeda",
+      "area": "大阪市福島区",
+      "angle": "2007年竣工。50階・177.40m、竣工時に免震マンション日本一とされたガラスの塔",
+      "status": "done"
+    },
+    {
+      "id": 639,
+      "category": "office",
+      "title": "アパホテル&リゾート〈東京ベイ幕張〉",
+      "slug": "apa-hotel-resort-tokyo-bay-makuhari",
+      "area": "千葉市美浜区",
+      "angle": "1993年に幕張プリンスホテルとして開業。丹下健三設計、50階・180.82mでホテル単体日本最高層",
+      "status": "done"
+    },
+    {
+      "id": 640,
+      "category": "residence",
+      "title": "I-linkタウンいちかわ ザ・タワーズ・ウエスト",
+      "slug": "i-link-town-ichikawa-the-towers-west",
+      "area": "市川市",
+      "angle": "2009年竣工。市川駅南口再開発のツインタワー西棟、45階・約160m、45階に無料展望施設",
       "status": "done"
     }
   ]
