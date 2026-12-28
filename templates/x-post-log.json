@@ -1738,5 +1738,30 @@
     "slug": "muza-kawasaki-central-tower",
     "postedAt": "2026-12-28",
     "type": "quiz"
+  },
+  {
+    "slug": "hotel-emisia-sapporo",
+    "postedAt": "2026-12-29",
+    "type": "intro"
+  },
+  {
+    "slug": "nagoya-jrg-central-towers",
+    "postedAt": "2026-12-29",
+    "type": "intro"
+  },
+  {
+    "slug": "nagoya-jrg-gate-tower",
+    "postedAt": "2026-12-29",
+    "type": "intro"
+  },
+  {
+    "slug": "nagoya-mode-gakuen-spiral-towers",
+    "postedAt": "2026-12-29",
+    "type": "intro"
+  },
+  {
+    "slug": "nagoya-lucent-tower",
+    "postedAt": "2026-12-29",
+    "type": "quiz"
   }
 ]
