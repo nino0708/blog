@@ -5703,6 +5703,51 @@
       "area": "市川市",
       "angle": "2009年竣工。市川駅南口再開発のツインタワー西棟、45階・約160m、45階に無料展望施設",
       "status": "done"
+    },
+    {
+      "id": 641,
+      "category": "office",
+      "title": "リーガロイヤルホテル広島",
+      "slug": "rihga-royal-hotel-hiroshima",
+      "area": "広島市中区",
+      "angle": "1994年開業。基町クレドの核となる地上35階・150mのホテル。前身は1955年の新広島ホテル、アジア競技大会の大会本部",
+      "status": "done"
+    },
+    {
+      "id": 642,
+      "category": "office",
+      "title": "神戸ポートピアホテル",
+      "slug": "kobe-portopia-hotel",
+      "area": "神戸市中央区",
+      "angle": "1981年開業。ポートピア'81の年に生まれた楕円形・船形の本館（約111m）。設計 日建設計",
+      "status": "done"
+    },
+    {
+      "id": 643,
+      "category": "office",
+      "title": "ホテルオークラ神戸",
+      "slug": "hotel-okura-kobe",
+      "area": "神戸市中央区",
+      "angle": "1989年開業。メリケンパークの地上35階・約135m。神戸海洋博物館・ポートタワーと並ぶ港の景色",
+      "status": "done"
+    },
+    {
+      "id": 644,
+      "category": "residence",
+      "title": "アイランドタワースカイクラブ",
+      "slug": "island-tower-sky-club",
+      "area": "福岡市東区",
+      "angle": "2008年竣工。3本の塔を空中庭園でつないだ42階・145.3m。2011年まで福岡県一の高さ",
+      "status": "done"
+    },
+    {
+      "id": 645,
+      "category": "residence",
+      "title": "小倉D.C.タワー",
+      "slug": "kokura-dc-tower",
+      "area": "北九州市小倉北区",
+      "angle": "2011年竣工。西小倉駅前の再開発で生まれた41階・145.7m。足元に長崎街道のギャラリー",
+      "status": "done"
     }
   ]
 }
