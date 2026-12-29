@@ -1763,5 +1763,30 @@
     "slug": "nagoya-lucent-tower",
     "postedAt": "2026-12-29",
     "type": "quiz"
+  },
+  {
+    "slug": "apa-hotel-resort-tokyo-bay-makuhari",
+    "postedAt": "2026-12-30",
+    "type": "intro"
+  },
+  {
+    "slug": "city-tower-nishi-umeda",
+    "postedAt": "2026-12-30",
+    "type": "intro"
+  },
+  {
+    "slug": "hotel-nikko-osaka",
+    "postedAt": "2026-12-30",
+    "type": "intro"
+  },
+  {
+    "slug": "i-link-town-ichikawa-the-towers-west",
+    "postedAt": "2026-12-30",
+    "type": "intro"
+  },
+  {
+    "slug": "nagoya-prime-central-tower",
+    "postedAt": "2026-12-30",
+    "type": "quiz"
   }
 ]
