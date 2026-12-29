@@ -5,6 +5,7 @@ import AffiliateLinks from './AffiliateLinks.astro';
 import StampButton from './StampButton.astro';
 import Elevation from './Elevation.astro';
 import RelatedList, { type RelatedItem } from './RelatedList.astro';
+import type { HotelArea } from '../lib/hotel-area';
 import { useT, buildingTypeLabel, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -27,6 +28,8 @@ interface Props {
   /** アフィリエイト検索に使うJPキーワード（英語ページ用） */
   searchTitle?: string;
   searchArea?: string;
+  /** 楽天トラベルの行き先 */
+  hotelArea: HotelArea;
   /** 関連記事（内部リンク）。同エリア・近い竣工年の記事を呼び出し側で算出して渡す */
   related?: RelatedItem[];
   /** 写真が無いときに立面の模式図を描くための値 */
@@ -53,7 +56,7 @@ interface Props {
 const {
   lang, title, summary, area, buildingType, verified,
   heroImage, heroImageCredit, heroImageLink,
-  specs, tags, tagBase, sources, listPath, searchTitle, searchArea,
+  specs, tags, tagBase, sources, listPath, searchTitle, searchArea, hotelArea,
   related = [],
   lat, lng, mapLabel, slug,
   nearby = [], nearHref, heightM, floors, crumbs, newer, older, toc = [],
@@ -133,7 +136,7 @@ const mapsHref = `https://www.google.com/maps/search/?api=1&query=${q}`;
     <div class="rec-main">
       <div class="prose"><slot /></div>
 
-      <AffiliateLinks lang={lang} title={title} area={area} buildingType={buildingType} searchTitle={searchTitle} searchArea={searchArea} />
+      <AffiliateLinks lang={lang} title={title} area={area} hotelArea={hotelArea} buildingType={buildingType} searchTitle={searchTitle} searchArea={searchArea} />
 
       {tags.length > 0 && (
         <div class="taglist sub-block">

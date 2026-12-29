@@ -4,6 +4,7 @@
 // 見た目を揃えつつスペック表を省いた構成にしている。本文はデフォルトスロットで受け取る。
 import AffiliateLinks from './AffiliateLinks.astro';
 import RelatedList, { type RelatedItem } from './RelatedList.astro';
+import type { HotelArea } from '../lib/hotel-area';
 import { localizePath, useT, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -28,7 +29,9 @@ interface Props {
   listPath: string;
   /** 同カテゴリの関連記事（内部リンク） */
   related?: RelatedItem[];
-  /** 楽天ブックス検索に使うキーワード */
+  /** 楽天トラベルの行き先 */
+  hotelArea: HotelArea;
+  /** 楽天ブックス検索に使うキーワード(地名は除く) */
   booksKeyword?: string;
   /** 地図の検索語。路線名など広域はピンが曖昧になるため呼び出し側で調整可能にする */
   mapLabel?: string;
@@ -42,7 +45,7 @@ const {
   lang, title, summary, area, categoryLabel, verified,
   heroImage, heroImageCredit, heroImageLink,
   tags, tagBase, linkableTags = [], sources, listPath,
-  related = [], booksKeyword, mapLabel, newer, older, toc = [],
+  related = [], hotelArea, booksKeyword, mapLabel, newer, older, toc = [],
 } = Astro.props;
 const t = useT(lang);
 const commonsLabel = lang === 'ja' ? 'Wikimedia Commons' : 'via Wikimedia Commons';
@@ -97,7 +100,7 @@ const mapsHref = `https://www.google.com/maps/search/?api=1&query=${q}`;
     <div class="rec-main">
       <div class="prose"><slot /></div>
 
-      <AffiliateLinks lang={lang} title={title} area={area ?? ''} booksKeyword={booksKeyword} />
+      <AffiliateLinks lang={lang} title={title} area={area ?? ''} hotelArea={hotelArea} booksKeyword={booksKeyword} />
 
       {tags.length > 0 && (
         <div class="taglist sub-block">

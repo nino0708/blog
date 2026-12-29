@@ -219,8 +219,9 @@ const ja: Dict = {
   'affiliate.aria': '関連リンク（広告）',
   'affiliate.disclosure':
     '※ 以下のリンクには広告（アフィリエイト）が含まれます。リンク先での購入・予約により当サイトが収益を得る場合があります。',
-  'affiliate.hotel': '周辺のホテルを探す',
-  'affiliate.books': '東京の建築・再開発の関連書籍',
+  'affiliate.hotel': '{area}のホテルを探す',
+  'affiliate.hotel.nationwide': 'エリアを選んでホテルを探す',
+  'affiliate.books': '{area}の建築・再開発の関連書籍',
   'affiliate.search': 'を調べる',
   'related.title': '関連記事',
   'map.title': '地図でみる',
@@ -442,8 +443,9 @@ const en: Dict = {
   'affiliate.aria': 'Related links (advertising)',
   'affiliate.disclosure':
     '* The links below include advertising (affiliate links). We may earn a commission from purchases or bookings made through them.',
-  'affiliate.hotel': 'Find hotels nearby',
-  'affiliate.books': 'Books on Tokyo architecture & redevelopment',
+  'affiliate.hotel': 'Find hotels in {area}',
+  'affiliate.hotel.nationwide': 'Find hotels by area in Japan',
+  'affiliate.books': 'Books on {area} architecture & redevelopment',
   'affiliate.search': '— search',
   'related.title': 'Related articles',
   'map.title': 'Map',
