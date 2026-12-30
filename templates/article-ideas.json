@@ -5748,6 +5748,51 @@
       "area": "北九州市小倉北区",
       "angle": "2011年竣工。西小倉駅前の再開発で生まれた41階・145.7m。足元に長崎街道のギャラリー",
       "status": "done"
+    },
+    {
+      "id": 646,
+      "category": "office",
+      "title": "中日ビル",
+      "slug": "chunichi-building",
+      "area": "名古屋市中区",
+      "angle": "2023年竣工。1966年の初代を建て替えた33階・約158m。店舗・ホール・オフィス・ホテルを縦に積み、旧ビルのモザイク画を移設",
+      "status": "done"
+    },
+    {
+      "id": 647,
+      "category": "office",
+      "title": "アプローズタワー",
+      "slug": "applause-tower",
+      "area": "大阪市北区",
+      "angle": "1992年竣工。茶屋町の34階・161m。梅田芸術劇場とホテル阪急インターナショナル、屋上ヘリポートを使った制震",
+      "status": "done"
+    },
+    {
+      "id": 648,
+      "category": "office",
+      "title": "川崎市役所本庁舎",
+      "slug": "kawasaki-city-hall",
+      "area": "川崎市川崎区",
+      "angle": "2023年竣工。25階・111.62mの新本庁舎。1938年の旧本庁舎を復元した低層棟と時計塔、25階の展望ロビー",
+      "status": "done"
+    },
+    {
+      "id": 649,
+      "category": "office",
+      "title": "中央合同庁舎第2号館",
+      "slug": "central-government-building-2",
+      "area": "千代田区",
+      "angle": "2000年竣工。旧人事院ビルを建て替えた21階・99.6mの霞が関の庁舎。屋上の無線鉄塔",
+      "status": "done"
+    },
+    {
+      "id": 650,
+      "category": "office",
+      "title": "さいたま新都心合同庁舎1号館",
+      "slug": "saitama-shintoshin-government-building-1",
+      "area": "さいたま市中央区",
+      "angle": "2000年竣工。31階・153.9m。国の機関の移転の受け皿として新都心の中心となった合同庁舎",
+      "status": "done"
     }
   ]
 }
