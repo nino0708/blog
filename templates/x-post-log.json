@@ -1788,5 +1788,30 @@
     "slug": "nagoya-prime-central-tower",
     "postedAt": "2026-12-30",
     "type": "quiz"
+  },
+  {
+    "slug": "hotel-okura-kobe",
+    "postedAt": "2026-12-31",
+    "type": "intro"
+  },
+  {
+    "slug": "island-tower-sky-club",
+    "postedAt": "2026-12-31",
+    "type": "intro"
+  },
+  {
+    "slug": "kobe-portopia-hotel",
+    "postedAt": "2026-12-31",
+    "type": "intro"
+  },
+  {
+    "slug": "kokura-dc-tower",
+    "postedAt": "2026-12-31",
+    "type": "intro"
+  },
+  {
+    "slug": "nakameguro-atlas-tower",
+    "postedAt": "2026-12-31",
+    "type": "quiz"
   }
 ]
