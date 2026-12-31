@@ -1813,5 +1813,30 @@
     "slug": "nakameguro-atlas-tower",
     "postedAt": "2026-12-31",
     "type": "quiz"
+  },
+  {
+    "slug": "applause-tower",
+    "postedAt": "2027-01-01",
+    "type": "intro"
+  },
+  {
+    "slug": "chunichi-building",
+    "postedAt": "2027-01-01",
+    "type": "intro"
+  },
+  {
+    "slug": "hankyu-terminal-building",
+    "postedAt": "2027-01-01",
+    "type": "intro"
+  },
+  {
+    "slug": "kawasaki-city-hall",
+    "postedAt": "2027-01-01",
+    "type": "intro"
+  },
+  {
+    "slug": "central-government-building-2",
+    "postedAt": "2027-01-01",
+    "type": "quiz"
   }
 ]
