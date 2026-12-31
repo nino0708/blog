@@ -5793,6 +5793,51 @@
       "area": "さいたま市中央区",
       "angle": "2000年竣工。31階・153.9m。国の機関の移転の受け皿として新都心の中心となった合同庁舎",
       "status": "done"
+    },
+    {
+      "id": 651,
+      "category": "office",
+      "title": "三田ベルジュビル",
+      "slug": "mita-bellju-building",
+      "area": "港区",
+      "angle": "2012年竣工。札の辻の33階・163.95m。下層にオフィス、上層に住宅を重ね、境目の地上約114mに中間階免震",
+      "status": "done"
+    },
+    {
+      "id": 652,
+      "category": "office",
+      "title": "名古屋国際センタービル",
+      "slug": "nagoya-international-center-building",
+      "area": "名古屋市中村区",
+      "angle": "1984年竣工。桜通の26階・102m。名古屋国際センターと米国領事館が入り、地下鉄国際センター駅に直結",
+      "status": "done"
+    },
+    {
+      "id": 653,
+      "category": "office",
+      "title": "梅田ゲートタワー",
+      "slug": "umeda-gate-tower",
+      "area": "大阪市北区",
+      "angle": "2010年竣工。鶴野町再開発の21階・91.07m。丸紅の関西初のオフィスビル",
+      "status": "done"
+    },
+    {
+      "id": 654,
+      "category": "office",
+      "title": "新宿第一生命ビルディング",
+      "slug": "shinjuku-dai-ichi-life-building",
+      "area": "新宿区",
+      "angle": "1980年竣工。西新宿の26階・約117m。三角形の平面とサンドベージュのタイル、ハイアットのビルと対をなす",
+      "status": "done"
+    },
+    {
+      "id": 655,
+      "category": "office",
+      "title": "阪急ターミナルビル",
+      "slug": "hankyu-terminal-building",
+      "area": "大阪市北区",
+      "angle": "1972年竣工。梅田・芝田の17階・76.53m。17階建てに由来する「阪急17番街」と屋上ビアガーデン",
+      "status": "done"
     }
   ]
 }
