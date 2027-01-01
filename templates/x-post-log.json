@@ -1838,5 +1838,30 @@
     "slug": "central-government-building-2",
     "postedAt": "2027-01-01",
     "type": "quiz"
+  },
+  {
+    "slug": "mita-bellju-building",
+    "postedAt": "2027-01-02",
+    "type": "intro"
+  },
+  {
+    "slug": "nagoya-international-center-building",
+    "postedAt": "2027-01-02",
+    "type": "intro"
+  },
+  {
+    "slug": "nakano-central-park",
+    "postedAt": "2027-01-02",
+    "type": "intro"
+  },
+  {
+    "slug": "nakano-sakaue-sun-bright-twin",
+    "postedAt": "2027-01-02",
+    "type": "intro"
+  },
+  {
+    "slug": "nakanoshima-daibiru",
+    "postedAt": "2027-01-02",
+    "type": "quiz"
   }
 ]
