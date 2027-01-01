@@ -5838,6 +5838,51 @@
       "area": "大阪市北区",
       "angle": "1972年竣工。梅田・芝田の17階・76.53m。17階建てに由来する「阪急17番街」と屋上ビアガーデン",
       "status": "done"
+    },
+    {
+      "id": 656,
+      "category": "office",
+      "title": "ボアソナード・タワー",
+      "slug": "boissonade-tower",
+      "area": "千代田区",
+      "angle": "2000年竣工。法政大学市ケ谷キャンパスの27階・122.43m。創立120周年記念事業と、名の由来のボアソナード",
+      "status": "done"
+    },
+    {
+      "id": 657,
+      "category": "office",
+      "title": "紀尾井町ビル",
+      "slug": "kioicho-building",
+      "area": "千代田区",
+      "angle": "1989年竣工。紀尾井町の26階・114.9m。店舗・オフィス・住宅を縦に重ねた複合ビルと、行政裁判所跡地・バブル期の入札",
+      "status": "done"
+    },
+    {
+      "id": 658,
+      "category": "office",
+      "title": "梅田DTタワー",
+      "slug": "umeda-dt-tower",
+      "area": "大阪市北区",
+      "angle": "2003年竣工。梅田の27階・130m。1993年の工事中断と2000年の再着工、地下躯体を生かした中間階免震",
+      "status": "done"
+    },
+    {
+      "id": 659,
+      "category": "office",
+      "title": "中之島セントラルタワー",
+      "slug": "nakanoshima-central-tower",
+      "area": "大阪市北区",
+      "angle": "2005年竣工。中之島の28階・141.645m。住友生命保険の開発、二つの川をつなぐ高さ13mのピロティ",
+      "status": "done"
+    },
+    {
+      "id": 660,
+      "category": "office",
+      "title": "大阪第一生命ビル",
+      "slug": "osaka-dai-ichi-life-building",
+      "area": "大阪市北区",
+      "angle": "1990年竣工。梅田の19階・88.78m。先代ビル屋上の日本初とされる本格的な屋上ビアガーデンと公示地価トップの立地",
+      "status": "done"
     }
   ]
 }
